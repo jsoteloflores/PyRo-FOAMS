@@ -219,8 +219,8 @@ def estimate_section_radius_density(
             grid = np.asarray(tuple(evaluation_radii_mm), dtype=np.float64)
         except (TypeError, ValueError, OverflowError) as exc:
             raise ValueError("evaluation radii must be finite, positive, and strictly increasing") from exc
-    if grid.ndim != 1 or grid.size < 2 or not np.all(np.isfinite(grid)) or np.any(grid <= 0) or np.any(np.diff(grid) <= 0):
-        raise ValueError("evaluation radii must contain at least two finite, positive, strictly increasing values")
+    if grid.ndim != 1 or grid.size < 1 or not np.all(np.isfinite(grid)) or np.any(grid <= 0) or np.any(np.diff(grid) <= 0):
+        raise ValueError("evaluation radii must contain finite, positive, strictly increasing values")
 
     bandwidth = explicit_bandwidth
     local_bandwidths = np.empty(0, dtype=np.float64)

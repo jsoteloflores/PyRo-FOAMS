@@ -75,6 +75,11 @@ class TestAdaptiveRadius(unittest.TestCase):
         self.assertEqual(empty.status, "empty")
         self.assertEqual(empty.intensity_per_mm2_per_mm, (0.0, 0.0, 0.0))
         self.assertEqual(empty.evaluation_interval_mass_per_mm2, 0.0)
+        for sample in ([], observations):
+            single = estimate_section_radius_density([self.field], sample, evaluation_radii_mm=[0.1],
+                                                      bandwidth_mm=0.02, **self.options)
+            self.assertEqual(len(single.intensity_per_mm2_per_mm), 1)
+            self.assertEqual(single.evaluation_interval_mass_per_mm2, 0.0)
 
     def test_numpy_scalar_identities_are_json_serializable(self):
         observation = RadiusObservation("image", "snapshot", np.int64(5), np.float64(0.1))
