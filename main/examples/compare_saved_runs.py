@@ -473,7 +473,7 @@ def _plot_selection(output, rows, provenance):
     axis.axhline(0, color="#555555", linewidth=0.7)
     axis.set_xlabel("Diameter (µm); native labels")
     axis.set_ylabel("Signed pores / mm³ / native class")
-    axis.set_title(f"{provenance}: Original selection sensitivity", fontsize=9)
+    axis.set_title(f"{provenance}: Original {rows[0]['baseline_run_id'][:8]} / {rows[0]['alternative_run_id'][:8]} selection", fontsize=9)
     axis.legend(fontsize=8)
     figure.savefig(output / "original_selection.png", dpi=150)
 
@@ -520,7 +520,7 @@ def _plot(output, comparison, cells, provenance, original_id, inverse_id):
         axis.set_xlabel("Original selected row ordinal")
         axis.set_ylabel("Pores / mm³")
         axis.legend(fontsize=8)
-        axis.set_title(f"{provenance}: verified interval totals", fontsize=9)
+        axis.set_title(f"{provenance}: Original {original_id[:8]} / inverse {inverse_id[:8]} verified intervals", fontsize=9)
         figure.savefig(output / "interval_totals.png", dpi=150)
 
 
