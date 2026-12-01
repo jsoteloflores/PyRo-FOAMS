@@ -2,6 +2,20 @@
 # Core algorithms package - pure callables with no GUI dependencies
 # Safe for headless testing, multiprocessing, and parallelism
 
+from .adaptive_radius import (
+    AREA_SEMANTICS,
+    BORDER_POLICY,
+    DEFAULT_BLOCK_SIZE,
+    INCLUSION_POLICY,
+    METHOD_VERSION,
+    AdaptiveRadiusResult,
+    RadiusBandwidth,
+    RadiusField,
+    RadiusObservation,
+    estimate_accepted_snapshot,
+    estimate_sampling_records,
+    estimate_section_radius_density,
+)
 from .batch import (
     measure_batch,
     process_batch_parallel,
@@ -467,6 +481,19 @@ from .stereology import (
 )
 
 __all__ = [
+    # adaptive section-radius intensity
+    "AREA_SEMANTICS",
+    "BORDER_POLICY",
+    "DEFAULT_BLOCK_SIZE",
+    "INCLUSION_POLICY",
+    "METHOD_VERSION",
+    "AdaptiveRadiusResult",
+    "RadiusBandwidth",
+    "RadiusField",
+    "RadiusObservation",
+    "estimate_accepted_snapshot",
+    "estimate_sampling_records",
+    "estimate_section_radius_density",
     # processing
     "DEFAULTS",
     "thresholdImageAdvanced",
