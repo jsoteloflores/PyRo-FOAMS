@@ -153,6 +153,10 @@ class TestAdaptiveRadius(unittest.TestCase):
                   for item, width in zip(result.retained, result.observation_bandwidths_mm)) / result.sampled_area_mm2
         self.assertAlmostEqual(result.below_reliable_mass_per_mm2 + trusted + result.above_reliable_mass_per_mm2,
                        result.retained_count / result.sampled_area_mm2)
+        zero_lower = estimate_section_radius_density([self.field], observations, evaluation_radii_mm=[0.01, 0.2],
+            bandwidth_mm=0.03, **dict(self.options, reliable_lower_mm=0.0))
+        self.assertEqual(zero_lower.reliable_lower_mm, 0.0)
+        self.assertEqual(zero_lower.below_reliable_mass_per_mm2, zero_lower.below_zero_mass_per_mm2)
 
     def test_invalid_identity_limits_and_measurements_are_rejected_before_filtering(self):
         observations = self.observations([0.02, 0.1])
@@ -201,6 +205,12 @@ class TestAdaptiveRadius(unittest.TestCase):
         self.assertEqual(mm.observed_count, 2)
         self.assertAlmostEqual(mm.observations[0].radius_mm, math.sqrt(9 / math.pi) * 0.001)
         np.testing.assert_allclose(mm.intensity_per_mm2_per_mm, um.intensity_per_mm2_per_mm)
+        with self.assertRaisesRegex(ValueError, "unset per-field"):
+            estimate_sampling_records([mm_record], mm_measurements, reliable_lower_radius_mm=0.0, **kwargs)
+        unset = replace(mm_record, min_detectable_diameter=None, min_detectable_diameter_mm=None)
+        common = estimate_sampling_records([unset], mm_measurements, reliable_lower_radius_mm=0.0,
+                                           reliable_upper_radius_mm=0.01, **kwargs)
+        self.assertEqual((common.reliable_lower_mm, common.reliable_upper_mm), (0.0, 0.01))
         for invalid in ([replace(mm_measurements[0], area_px=0), mm_measurements[1]],
                         [replace(mm_measurements[0], eq_diam_px=1.0), mm_measurements[1]],
                         mm_measurements[:1]):
@@ -229,6 +239,15 @@ class TestAdaptiveRadius(unittest.TestCase):
         self.assertEqual(result.observed_count, 1)
         self.assertAlmostEqual(result.sampled_area_mm2, 800 * 0.001 ** 2)
         self.assertEqual(result.observations[0].snapshot_id, snapshot.images[0].snapshot_id)
+        zero = estimate_accepted_snapshot(snapshot, min_detectable_diameter=0, max_reliable_diameter=5,
+            limit_unit="um", bandwidth_mm=0.001, inclusion_policy=INCLUSION_POLICY, border_policy=BORDER_POLICY,
+            independent_fields=True, equal_exposure=True, evaluation_radii_mm=[0.001, 0.01])
+        self.assertEqual((zero.reliable_lower_mm, zero.reliable_upper_mm), (0.0, 0.0025))
+        self.assertEqual(zero.retained_count, 1)
+        with self.assertRaisesRegex(ValueError, "underflows"):
+            estimate_accepted_snapshot(snapshot, min_detectable_diameter=5e-324, limit_unit="nm",
+                bandwidth_mm=0.001, inclusion_policy=INCLUSION_POLICY, border_policy=BORDER_POLICY,
+                independent_fields=True, equal_exposure=True, evaluation_radii_mm=[0.001])
         set_calibration(project.images[1], 0.002, "mm")
         with self.assertRaisesRegex(ValueError, "one calibrated resolution"):
             estimate_accepted_snapshot(create_analysis_snapshot(project), min_detectable_diameter=2, limit_unit="um",

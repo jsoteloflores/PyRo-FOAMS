@@ -100,6 +100,18 @@ def _positive(value, name):
     return number
 
 
+def _nonnegative(value, name):
+    if isinstance(value, (bool, np.bool_)):
+        raise ValueError(f"{name} must be finite and nonnegative")
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"{name} must be finite and nonnegative") from exc
+    if not math.isfinite(number) or number < 0:
+        raise ValueError(f"{name} must be finite and nonnegative")
+    return number
+
+
 def _identifier(value, name):
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{name} must be a non-empty string")
@@ -145,7 +157,7 @@ def estimate_section_radius_density(
         raise ValueError("declare equal_exposure=True for the entire reliable interval")
     if isinstance(block_size, bool) or not isinstance(block_size, int) or block_size < 1:
         raise ValueError("block_size must be a positive integer")
-    lower = _positive(reliable_lower_mm, "reliable_lower_mm")
+    lower = _nonnegative(reliable_lower_mm, "reliable_lower_mm")
     upper = None if reliable_upper_mm is None else _positive(reliable_upper_mm, "reliable_upper_mm")
     if upper is not None and upper <= lower:
         raise ValueError("reliable_upper_mm must exceed reliable_lower_mm")
@@ -291,6 +303,8 @@ def estimate_sampling_records(
     border_policy: str,
     independent_fields: bool,
     equal_exposure: bool,
+    reliable_lower_radius_mm: Optional[float] = None,
+    reliable_upper_radius_mm: Optional[float] = None,
     evaluation_radii_mm=None,
     bandwidth_mm=None,
     block_size: int = DEFAULT_BLOCK_SIZE,
@@ -298,16 +312,20 @@ def estimate_sampling_records(
     """Adapt full-field sampling records and measured labels to the estimator.
 
     ``source_id`` is the accepted snapshot ID. Each record must carry the same
-    calibrated resolution and diameter reliability window. The caller asserts
-    independent fields and equal exposure through separate explicit declarations.
+    calibrated resolution and diameter reliability window. Alternatively, when
+    all record limits are unset, the caller may declare a shared radius window
+    directly. Independent fields and equal exposure are separate declarations.
     """
     images = tuple(images)
     if not images:
         raise ValueError("at least one accepted image is required")
     dataset = build_sampling_dataset(images, tuple(measurements))
     first = images[0]
-    if first.min_detectable_diameter_mm is None:
-        raise ValueError("each field requires a declared minimum detectable diameter")
+    explicit_window = reliable_lower_radius_mm is not None
+    if not explicit_window and first.min_detectable_diameter_mm is None:
+        raise ValueError("each field requires a declared minimum detectable diameter or shared radius window")
+    if not explicit_window and reliable_upper_radius_mm is not None:
+        raise ValueError("a shared upper radius requires a shared lower radius")
     for image in images:
         _identifier(image.source_id, "accepted snapshot ID (source_id)")
         if image.analyzed_pixel_count != image.height_px * image.width_px:
@@ -315,8 +333,10 @@ def estimate_sampling_records(
         if (image.sample_id != first.sample_id or image.magnification_group_id != first.magnification_group_id
                 or image.calibration_mm_per_px != first.calibration_mm_per_px):
             raise ValueError("exactly one sample and one calibrated resolution group are required")
-        if (image.min_detectable_diameter_mm != first.min_detectable_diameter_mm
-                or image.max_reliable_diameter_mm != first.max_reliable_diameter_mm):
+        if explicit_window and (image.min_detectable_diameter_mm is not None or image.max_reliable_diameter_mm is not None):
+            raise ValueError("shared radius window requires unset per-field detection limits")
+        if not explicit_window and (image.min_detectable_diameter_mm != first.min_detectable_diameter_mm
+                                    or image.max_reliable_diameter_mm != first.max_reliable_diameter_mm):
             raise ValueError("all fields must declare the same reliable diameter interval")
         expected = {(image.image_index, label) for image in images for label in image.included_labels}
     actual = {(pore.measurement.image_index, pore.measurement.label) for pore in dataset.pores}
@@ -347,9 +367,13 @@ def estimate_sampling_records(
             if not math.isclose(physical_area, expected_area, rel_tol=1e-9):
                 raise ValueError("measured physical section area is inconsistent with calibration")
         observations.append(RadiusObservation(pore.image.image_id, pore.image.source_id, measured.label, radius))
+    lower = reliable_lower_radius_mm if explicit_window else first.min_detectable_diameter_mm / 2.0
+    if not explicit_window and first.min_detectable_diameter_mm > 0 and lower == 0:
+        raise ValueError("minimum detectable radius underflows in mm")
+    upper = reliable_upper_radius_mm if explicit_window else (
+        None if first.max_reliable_diameter_mm is None else first.max_reliable_diameter_mm / 2.0)
     return estimate_section_radius_density(
-        fields, observations, reliable_lower_mm=first.min_detectable_diameter_mm / 2.0,
-        reliable_upper_mm=None if first.max_reliable_diameter_mm is None else first.max_reliable_diameter_mm / 2.0,
+        fields, observations, reliable_lower_mm=lower, reliable_upper_mm=upper,
         evaluation_radii_mm=evaluation_radii_mm, bandwidth_mm=bandwidth_mm,
         inclusion_policy=inclusion_policy, border_policy=border_policy,
         independent_fields=independent_fields, equal_exposure=equal_exposure,
@@ -376,7 +400,11 @@ def estimate_accepted_snapshot(
     Diameter limits are specified in ``limit_unit`` and converted to mm before
     adapting them to radius. Accepted labels, not any newer draft, are measured.
     """
-    minimum = length_to_mm(min_detectable_diameter, limit_unit, field_name="min_detectable_diameter")
+    minimum_value = _nonnegative(min_detectable_diameter, "min_detectable_diameter")
+    unit_mm = length_to_mm(1, limit_unit, field_name="limit_unit")
+    minimum = _nonnegative(minimum_value * unit_mm, "min_detectable_diameter in mm")
+    if minimum_value > 0 and minimum == 0:
+        raise ValueError("minimum detectable diameter underflows in mm")
     maximum = None if max_reliable_diameter is None else length_to_mm(
         max_reliable_diameter, limit_unit, field_name="max_reliable_diameter")
     records = []
@@ -386,12 +414,15 @@ def estimate_accepted_snapshot(
             sample_id=snapshot.project_id, image_id=image.image_id, image_index=index,
             magnification_group_id="group-1", label_map=image.accepted_labels,
             calibration=image.mm_per_px, calibration_unit="mm",
-            min_detectable_diameter=minimum, max_reliable_diameter=maximum,
+            min_detectable_diameter=minimum if minimum else None,
+            max_reliable_diameter=maximum if minimum else None,
             source_id=image.snapshot_id,
         ))
         measurements.extend(measure_labels(image.accepted_labels, image_index=index, scale=image.scale))
     return estimate_sampling_records(
         records, measurements, inclusion_policy=inclusion_policy, border_policy=border_policy,
         independent_fields=independent_fields, equal_exposure=equal_exposure, evaluation_radii_mm=evaluation_radii_mm,
+        reliable_lower_radius_mm=0.0 if minimum == 0 else None,
+        reliable_upper_radius_mm=(None if maximum is None else maximum / 2.0) if minimum == 0 else None,
         bandwidth_mm=bandwidth_mm, block_size=block_size,
     )
