@@ -1,0 +1,6 @@
+image_id,snapshot_id,original_component_id,inverse_object_id,membership,reason,pixel_count,original_preparation_retained,original_selected,original_exclusion_reason,inverse_retained,inverse_exclusion_reason,original_diameter_mm,inverse_diameter_mm,diameter_difference_mm
+img_cf30bc13ec2e44d9b1e8ef4523e3e348,snap_2e85304dd0a64a849232924aee1950f9,1,1,exact,,16,True,True,,True,,0.013540550005146151,0.013540550005146151,0
+img_cf30bc13ec2e44d9b1e8ef4523e3e348,snap_2e85304dd0a64a849232924aee1950f9,3,2,exact,,36,True,True,,True,,0.020310825007719229,0.020310825007719229,0
+img_cf30bc13ec2e44d9b1e8ef4523e3e348,snap_2e85304dd0a64a849232924aee1950f9,4,3,exact,,64,True,True,,True,,0.027081100010292302,0.027081100010292302,0
+img_cf30bc13ec2e44d9b1e8ef4523e3e348,snap_2e85304dd0a64a849232924aee1950f9,2,4,exact,,100,True,True,,True,,0.033851375012865385,0.033851375012865378,6.9388939039072284e-18
+img_cf30bc13ec2e44d9b1e8ef4523e3e348,snap_2e85304dd0a64a849232924aee1950f9,5,5,exact,,144,True,True,,True,,0.040621650015438458,0.040621650015438458,0

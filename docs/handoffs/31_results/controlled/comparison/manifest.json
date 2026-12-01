@@ -1,0 +1,137 @@
+{
+  "provenance": "synthetic",
+  "sample_name": "SYNTHETIC matched-population controlled fixture",
+  "project_id": "sample_e89b81f5e47c4161b24e0426f9d30268",
+  "original_run_id": "c09a8787cd08425e89881d7b4256f370",
+  "inverse_run_id": "a591d1a94a8947dab5da63554650281b",
+  "reference_source_commit": "179663203f2d0f86b2863d5ea7f8f70dadca02f8",
+  "original_record_sha256": "79a61214242b8ee634cc6a60e584d52c105668b9781fd0f64add08bca3e579f9",
+  "inverse_record_sha256": "37fb36815fbe03ba34b9c3f1fc3f8098b17da60afa4cfcd89b2f3292221d3569",
+  "images": [
+    {
+      "image_id": "img_cf30bc13ec2e44d9b1e8ef4523e3e348",
+      "snapshot_id": "snap_2e85304dd0a64a849232924aee1950f9",
+      "accepted_checksum_sha256": "92679ed7cce74b079ff2b35823931d1ffa71446c1806a0b8726383984494773c",
+      "accepted_labels_checksum_sha256": "7bf5dcd4d77ffecb3eab634db74d4c32fe52c2a16705d3ff7ab01d4ccff69519",
+      "working_image_checksum_sha256": "1129bccb2a9232931271b7f81a9c99290c2d70b6f1112aef77ef23d905052971",
+      "source_checksum_sha256": "1129bccb2a9232931271b7f81a9c99290c2d70b6f1112aef77ef23d905052971",
+      "processing_roi": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "mm_per_px": 0.003,
+      "unit_name": "um",
+      "units_per_px": 3.0,
+      "source_revision": 0,
+      "accepted_revision": 1,
+      "calibration_revision": 1
+    },
+    {
+      "image_id": "img_64c4f38943f54c3f85bd9e691b0db291",
+      "snapshot_id": "snap_6330e51604594257be0cb5db5eeacf65",
+      "accepted_checksum_sha256": "1129bccb2a9232931271b7f81a9c99290c2d70b6f1112aef77ef23d905052971",
+      "accepted_labels_checksum_sha256": "966a4b25fff471fd5238209803999e97cb583e7db6ace69d7dec2e5080aef61a",
+      "working_image_checksum_sha256": "1129bccb2a9232931271b7f81a9c99290c2d70b6f1112aef77ef23d905052971",
+      "source_checksum_sha256": "1129bccb2a9232931271b7f81a9c99290c2d70b6f1112aef77ef23d905052971",
+      "processing_roi": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "mm_per_px": 0.003,
+      "unit_name": "um",
+      "units_per_px": 3.0,
+      "source_revision": 0,
+      "accepted_revision": 1,
+      "calibration_revision": 1
+    }
+  ],
+  "original_settings": {
+    "known_vesicularity_percent": null,
+    "manual_ranges": [
+      [
+        "group-1",
+        0.006,
+        150.71319
+      ]
+    ],
+    "minimum_diameter_px": 2,
+    "perimeter_profile": "matlab_perimeter_r2025b_verified_v1",
+    "selection_mode": "manual",
+    "shape_minimum_diameter_px": null,
+    "shape_statistics_mode": "initial_analysis",
+    "size_lower_cutoff_mm": 0.5,
+    "size_upper_cutoff_mm": 1.0,
+    "source_keys": [],
+    "volume_normalization_mode": "unnormalized"
+  },
+  "inverse_settings": {
+    "bandwidth_mm": null,
+    "equal_exposure": true,
+    "independent_fields": true,
+    "limit_unit": "um",
+    "max_reliable_diameter": null,
+    "min_detectable_diameter": 2,
+    "spherical_random_sections": true
+  },
+  "original_method_version": "foams_1_0_5_headless_pipeline_v1",
+  "inverse_method_version": "pyro_inverse_saltykov_radius_v1",
+  "kde_method_version": "pyro_adaptive_section_radius_v1",
+  "original_border_policy": "remove 8-connected border components; fill holes; 4-connected components",
+  "inverse_border_policy": "include",
+  "inverse_inclusion_policy": "all_accepted_labels",
+  "inverse_fields": [
+    {
+      "area_mm2": 0.082944,
+      "area_semantics": "full_field_mm2",
+      "group_id": "group-1",
+      "image_id": "img_cf30bc13ec2e44d9b1e8ef4523e3e348",
+      "sample_id": "sample_e89b81f5e47c4161b24e0426f9d30268",
+      "snapshot_id": "snap_2e85304dd0a64a849232924aee1950f9"
+    },
+    {
+      "area_mm2": 0.082944,
+      "area_semantics": "full_field_mm2",
+      "group_id": "group-1",
+      "image_id": "img_64c4f38943f54c3f85bd9e691b0db291",
+      "sample_id": "sample_e89b81f5e47c4161b24e0426f9d30268",
+      "snapshot_id": "snap_6330e51604594257be0cb5db5eeacf65"
+    }
+  ],
+  "inverse_observed_count": 5,
+  "inverse_retained_count": 5,
+  "original_component_count": 5,
+  "exact_membership_count": 5,
+  "unmatched_membership_rows": 0,
+  "all_observations_matched_retained_selected": true,
+  "original_phase_corrected_area_mm2": 0.16588800000000004,
+  "inverse_full_field_area_mm2": 0.165888,
+  "areas_numerically_equal": true,
+  "boundary_evidence_sha256": null,
+  "boundary_evidence_description": null,
+  "boundary_evidence_file_sha256": null,
+  "denominator_equivalence_justification": null,
+  "interval_comparison_status": "unavailable",
+  "interval_comparison_reason": "Original exported rows have label-only coordinates; verified class intervals were not supplied",
+  "alternative_original_run_id": "d3d084226c0a4f1190884750fadb5f31",
+  "alternative_original_record_sha256": "882ab011f6f480d2e8b2ff1fa97019f6478337a21b16172a688d203e873c56dc",
+  "detection_sensitivity_diameter_mm": 0.004,
+  "detection_sensitivity_justification": "Synthetic 2-to-4 micrometer shift exercises cutoff sensitivity.",
+  "matlab_measurement_comparison": "not performed by this export reader",
+  "interpretation": "Neither planar dataset supplies independent true 3D abundance. Original class totals and inverse continuous densities differ in dimension.",
+  "files": {
+    "comparison.csv": "49353d3966b6094f72316a0bce8c2fc3649b5ac28b4def2f7123223f106a4c1b",
+    "interpretation.md": "95dc616b3f5d5779b78142c38621f8c23cb7b383bf82b49c3daa2e0eb87c6ddf",
+    "inverse_native.csv": "60147366c15f2cbab2015752bc25037af34252ae89099c847753594b39e9082a",
+    "native_distributions.png": "e1cb699a31f4c886fc0de58b6a9f1197f6bd33361bb1890b1f6cfb0d77c1912c",
+    "native_plot_values.csv": "f8815251473f048745d73f5006564c7a79b5c742e4c4779f75ad13d6eb010dff",
+    "object_matches.csv": "ec38bd1bdfed55e7d56fc90b826f4815aa251dbb59d3c3ef0cdda605f2e25620",
+    "original_native.csv": "e132bb09ba526e478002bcf96759450c187cdbe6073bea05e3278b97c6e5ad78",
+    "original_selection.csv": "1f6a281f79a99abe2224f931f556565451f9c5be616ec694a7f917c79e3e93cf",
+    "original_selection.png": "1252b4c255a54921beb7b1537899cef11ce7c113c312b0e7106c7e4b00f43e3d",
+    "sensitivity.csv": "2f59fb7057f4807092185bfb2973c532c65bc18db1defec42f63106f78454682"
+  }
+}

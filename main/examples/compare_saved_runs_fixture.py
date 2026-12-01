@@ -30,14 +30,17 @@ from ..core.sample_project import (
 from .compare_saved_runs import compare
 
 
-def build_synthetic_exports(output: Path):
+def build_synthetic_exports(output: Path, *, controlled=False):
     output.mkdir(parents=True, exist_ok=True)
-    project = create_project("SYNTHETIC comparison fixture")
+    project = create_project("SYNTHETIC matched-population controlled fixture" if controlled else "SYNTHETIC comparison fixture")
     for index in range(2):
         image = add_image(project, np.zeros((96, 96), dtype=np.uint8), f"synthetic-{index}.png")
         mask = np.zeros((96, 96), dtype=np.uint8)
         if index == 0:
-            for top, left, size in ((4, 4, 4), (5, 25, 6), (7, 50, 8), (40, 10, 10), (50, 50, 12), (0, 76, 8)):
+            rectangles = ((4, 4, 4), (5, 25, 6), (7, 50, 8), (40, 10, 10), (50, 50, 12))
+            if not controlled:
+                rectangles += ((0, 76, 8),)
+            for top, left, size in rectangles:
                 mask[top:top + size, left:left + size] = 255
         update_draft(image, mask=mask, labels=None, settings={})
         accept_draft(image)
@@ -75,8 +78,9 @@ def build_synthetic_exports(output: Path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--controlled", action="store_true", help="use matching non-border components and exposure")
     args = parser.parse_args()
-    ids = build_synthetic_exports(args.output / "exports")
+    ids = build_synthetic_exports(args.output / "exports", controlled=args.controlled)
     result = compare(args.output / "exports" / "legacy", args.output / "exports" / "inverse_radius", args.output / "comparison",
         original_run_id=ids["legacy"], inverse_run_id=ids["inverse_radius"], provenance="synthetic",
         detection_diameter_mm=0.004, detection_justification="Synthetic 2-to-4 micrometer shift exercises cutoff sensitivity.",

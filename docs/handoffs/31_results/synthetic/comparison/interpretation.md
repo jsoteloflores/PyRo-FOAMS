@@ -1,5 +1,6 @@
 # synthetic saved-run comparison
 
+Captured sample label: SYNTHETIC comparison fixture.
 Original 0a5aeaf5aa204803b9bc2c29cb17f60c; inverse adb7b01a4b7b4f07920d20d67405097b.
 Original components: 5; inverse observed/retained: 6/6.
 Exact pixel-membership matches: 5; unmatched rows: 1.

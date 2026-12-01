@@ -118,6 +118,22 @@ class TestSavedRunComparison(unittest.TestCase):
             accepted = np.load(io.BytesIO(recorded), allow_pickle=False)
             np.testing.assert_array_equal(catalog.images[image["image_id"]].image, (accepted != 0).astype(np.uint8))
 
+    def test_controlled_synthetic_populations_and_exposure_match(self):
+        controlled = self.root / "controlled-exports"
+        with patch("main.core.sample_analysis.reconstruct_inverse_saltykov", side_effect=lambda kde: reconstruct_inverse_saltykov(kde, cell_count=40)):
+            ids = build_synthetic_exports(controlled, controlled=True)
+        result = compare(controlled / "legacy", controlled / "inverse_radius", self.root / "controlled-comparison",
+            original_run_id=ids["legacy"], inverse_run_id=ids["inverse_radius"], provenance="synthetic",
+            detection_diameter_mm=0.004, detection_justification="Synthetic controlled test")
+        self.assertIn("controlled", result["sample_name"])
+        self.assertTrue(result["areas_numerically_equal"])
+        self.assertEqual(result["original_component_count"], 5)
+        self.assertEqual(result["inverse_retained_count"], 5)
+        self.assertEqual(result["exact_membership_count"], 5)
+        self.assertEqual(result["unmatched_membership_rows"], 0)
+        self.assertEqual(result["interval_comparison_status"], "unavailable")
+        self.assertIn("label-only", result["interval_comparison_reason"])
+
     def test_explicit_synthetic_intervals_integrate_only_common_cells(self):
         original = _read_bundle(self.original, self.ids["legacy"], "legacy")
         inverse = _read_bundle(self.inverse, self.ids["inverse_radius"], "inverse_radius")

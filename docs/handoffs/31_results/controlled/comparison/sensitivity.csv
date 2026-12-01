@@ -1,0 +1,4 @@
+variant,status,reason,lower_diameter_mm,bandwidth_radius_mm,justification,retained_count,matched_lower_radius_mm,matched_upper_radius_mm,baseline_matched_abundance_per_mm3,variant_matched_abundance_per_mm3,difference_per_mm3,forward_rms
+bandwidth_0.5x,ok,,0.002,0.001636865039078347,fixed multiplier on recorded automatic bandwidth,5,0.00097491960037052292,0.030466237511578842,970.36256524482826,153.08728051750523,-817.27528472732297,0.69957726958340505
+bandwidth_2x,ok,,0.002,0.0065474601563133882,fixed multiplier on recorded automatic bandwidth,5,0.00097491960037052292,0.030466237511578842,970.36256524482826,1035.1391450042493,64.776579759420997,2.0637351122028393e-16
+shifted_detection,ok,,0.0040000000000000001,0.0032737300781566941,Synthetic 2-to-4 micrometer shift exercises cutoff sensitivity.,5,0.0020107716757642034,0.030466237511578842,954.52058855289465,954.52058855289465,0,2.0457495925676566e-16

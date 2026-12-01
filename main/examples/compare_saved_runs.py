@@ -368,6 +368,8 @@ def compare(original_directory, inverse_directory, output_directory, *, original
     original_area = _finite(original_groups[0]["area"]["phase_corrected_area_mm2"], "Original exposure")
     inverse_area = _finite(kde["sampled_area_mm2"], "inverse exposure")
     same_area = math.isclose(original_area, inverse_area, rel_tol=1e-12, abs_tol=0)
+    matched_population = bool(population) and all(row["membership"] == "exact" and row.get("inverse_retained")
+        and row.get("original_preparation_retained") and row.get("original_selected") for row in population)
     intervals, unavailable_reason = _verified_boundaries(boundaries_path, original, original_rows)
     if not same_area:
         unavailable_reason = "Original phase-corrected and inverse full-field sampled areas differ"
@@ -410,6 +412,7 @@ def compare(original_directory, inverse_directory, output_directory, *, original
         _plot_selection(output, selection_rows, provenance)
     _plot(output, comparison, cells, provenance, original_run_id, inverse_run_id)
     interpretation = [f"# {provenance} saved-run comparison", "",
+        f"Captured sample label: {original['record']['sample_name']}.",
         f"Original {original_run_id}; inverse {inverse_run_id}.",
         f"Original components: {len(original['method']['native']['objects'])}; inverse observed/retained: {kde['observed_count']}/{kde['retained_count']}.",
         f"Exact pixel-membership matches: {sum(row['membership'] == 'exact' for row in population)}; unmatched rows: {sum(row['membership'] == 'unmatched' for row in population)}.",
@@ -418,9 +421,11 @@ def compare(original_directory, inverse_directory, output_directory, *, original
         "Original removes boundary components and fills holes; inverse includes accepted boundary labels. These differences are not isolated causal corrections.",
         "Bandwidth and detection-limit sensitivity is reported on matched supported cells in sensitivity.csv; neither method supplies independent true 3D abundance.",
         "Original selection sensitivity is in original_selection.csv." if selection_rows else "Original selection sensitivity was not supplied.",
-        "A controlled matched-population reconstruction was not calculated.", ""]
+        "All captured components are pixel-matched, retained and selected, and reported areas agree numerically; exposure semantics still require review."
+        if matched_population and same_area else "A controlled matched-population reconstruction was not calculated.", ""]
     (output / "interpretation.md").write_text("\n".join(interpretation), encoding="utf-8")
-    manifest = {"provenance": provenance, "project_id": original["record"]["project_id"], "original_run_id": original_run_id,
+    manifest = {"provenance": provenance, "sample_name": original["record"]["sample_name"],
+        "project_id": original["record"]["project_id"], "original_run_id": original_run_id,
         "inverse_run_id": inverse_run_id, "reference_source_commit": SOURCE_COMMIT,
         "original_record_sha256": original["manifest"]["record_sha256"], "inverse_record_sha256": inverse["manifest"]["record_sha256"],
         "images": [{field: image.get(field) for field in IDENTITY_FIELDS} for image in images.values()],
@@ -432,6 +437,7 @@ def compare(original_directory, inverse_directory, output_directory, *, original
         "original_component_count": len(original["method"]["native"]["objects"]),
         "exact_membership_count": sum(row["membership"] == "exact" for row in population),
         "unmatched_membership_rows": sum(row["membership"] == "unmatched" for row in population),
+        "all_observations_matched_retained_selected": matched_population,
         "original_phase_corrected_area_mm2": original_area, "inverse_full_field_area_mm2": inverse_area,
         "areas_numerically_equal": same_area, "boundary_evidence_sha256": _digest(Path(boundaries_path).read_bytes()) if boundaries_path else None,
         "boundary_evidence_description": evidence["evidence"]["description"] if evidence else None,

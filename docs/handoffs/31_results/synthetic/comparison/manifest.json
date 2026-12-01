@@ -1,5 +1,6 @@
 {
   "provenance": "synthetic",
+  "sample_name": "SYNTHETIC comparison fixture",
   "project_id": "sample_c3d3b48258df40a78deb773102e20efd",
   "original_run_id": "0a5aeaf5aa204803b9bc2c29cb17f60c",
   "inverse_run_id": "adb7b01a4b7b4f07920d20d67405097b",
@@ -105,6 +106,7 @@
   "original_component_count": 5,
   "exact_membership_count": 5,
   "unmatched_membership_rows": 1,
+  "all_observations_matched_retained_selected": false,
   "original_phase_corrected_area_mm2": 0.16531200000000004,
   "inverse_full_field_area_mm2": 0.165888,
   "areas_numerically_equal": false,
@@ -122,7 +124,7 @@
   "interpretation": "Neither planar dataset supplies independent true 3D abundance. Original class totals and inverse continuous densities differ in dimension.",
   "files": {
     "comparison.csv": "aa0cdfeb18ec43dde7dfa67e15bc395e089a8c61c57045092a62347929510cbe",
-    "interpretation.md": "513c7b246ca959d9983943dd0544f1e00c4cad7e107531ef69abd1a5d768fd7e",
+    "interpretation.md": "7a36ed6bee9075b016ce27228c5c8c502bcd112aaef15446c83323f4ef4b8958",
     "inverse_native.csv": "b4da6ea3cd11476f572c46f70addb8e7034abcabf869b2ffa655ed9550732254",
     "native_distributions.png": "cbd8391d63761b2fa57d1a0fb689326d20a3260ec5325aabbb1841b2bff339d6",
     "native_plot_values.csv": "596cae19b3c24dd6ae2a3532226ab2524911b018764d521ad176147239503409",
