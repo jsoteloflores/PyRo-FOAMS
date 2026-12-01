@@ -1,0 +1,652 @@
+{
+  "study": "Brief 28a independent continuum and paired sampling diagnosis",
+  "quick": false,
+  "predeclared_seeds": [
+    2801,
+    2802,
+    2803,
+    2804,
+    2805,
+    2806,
+    2807,
+    2808,
+    2809,
+    2810,
+    2811,
+    2812,
+    2813,
+    2814,
+    2815,
+    2816,
+    2817,
+    2818,
+    2819,
+    2820
+  ],
+  "large_sample_seeds": [
+    2801,
+    2802,
+    2803
+  ],
+  "parent_log_location": -2.8134107167600364,
+  "parent_log_scale": 0.4,
+  "parent_number_density_per_mm3": 100.0,
+  "reliable_lower_mm": 0.012,
+  "fixed_sensitivity_extent_mm": 0.36,
+  "paired_bandwidth_rule": "filtered automatic h reused explicitly for all fixed-h paired KDEs within each seed",
+  "paired_extent_rule": "1.5 times the largest observed section radius, shared by every case within each seed",
+  "default_sample_count": 1500,
+  "default_cell_count": 500,
+  "large_sample_counts": [
+    1500,
+    15000
+  ],
+  "sensitivity_cell_counts": [
+    250,
+    500,
+    1000
+  ],
+  "solver_tolerance": 1e-10,
+  "solver_max_evaluations": 500,
+  "relative_floor_factor": 1e-12,
+  "python_version": "3.11.5",
+  "numpy_version": "2.4.6",
+  "scipy_version": "1.17.1",
+  "blas_thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "continuum_reference": {
+    "analytic_total_sections_per_mm2": 12.999444812099503,
+    "quadrature": {
+      "standard": {
+        "integral_per_mm2": 12.999444816414288,
+        "outer_quadrature_error": 1.33337411112322e-07,
+        "absolute_error_to_analytic": 4.3147849737579236e-09,
+        "outer_epsrel": 1e-07,
+        "outer_epsabs": 1e-07
+      },
+      "tight": {
+        "integral_per_mm2": 12.999444812099503,
+        "outer_quadrature_error": 3.818556741514076e-09,
+        "absolute_error_to_analytic": 0.0,
+        "outer_epsrel": 1e-09,
+        "outer_epsabs": 1e-09
+      }
+    },
+    "pointwise_tolerance_check": [
+      {
+        "radius_mm": 0.00036,
+        "standard": 1.2999888612774801,
+        "tight": 1.2999888612774801,
+        "absolute_difference": 0.0
+      },
+      {
+        "radius_mm": 0.012,
+        "standard": 45.21371403827766,
+        "tight": 45.21371403827767,
+        "absolute_difference": 1.4210854715202004e-14
+      },
+      {
+        "radius_mm": 0.05,
+        "standard": 196.118370824204,
+        "tight": 196.11837082420394,
+        "absolute_difference": 5.684341886080802e-14
+      },
+      {
+        "radius_mm": 0.15,
+        "standard": 6.919437033413997,
+        "tight": 6.919437033413997,
+        "absolute_difference": 0.0
+      },
+      {
+        "radius_mm": 0.3,
+        "standard": 0.023023812814685077,
+        "tight": 0.023023812814685077,
+        "absolute_difference": 0.0
+      }
+    ]
+  },
+  "paired_case_statistics": {
+    "all_auto_trusted": {
+      "signed_error_per_mm3": {
+        "count": 20,
+        "mean": -2.4131910421829383,
+        "sample_standard_deviation": 2.03129103794431,
+        "monte_carlo_standard_error": 0.4542104842929581
+      },
+      "constrained_error_per_mm3": {
+        "count": 20,
+        "mean": -2.1308747122634357,
+        "sample_standard_deviation": 2.0477017959420536,
+        "monte_carlo_standard_error": 0.45788004133748345
+      },
+      "signed_error_percent": {
+        "count": 20,
+        "mean": -2.413277394106035,
+        "sample_standard_deviation": 2.0313597474813045,
+        "monte_carlo_standard_error": 0.4542258482125004
+      },
+      "constrained_error_percent": {
+        "count": 20,
+        "mean": -2.1309512189246744,
+        "sample_standard_deviation": 2.0477698615420112,
+        "monte_carlo_standard_error": 0.4578952612683269
+      },
+      "constraint_change_per_mm3": {
+        "count": 20,
+        "mean": 0.28231632991950234,
+        "sample_standard_deviation": 0.18157454173098206,
+        "monte_carlo_standard_error": 0.04060130182938482
+      },
+      "cdf_005_error": {
+        "count": 20,
+        "mean": -0.01756706653232718,
+        "sample_standard_deviation": 0.03189723961807167,
+        "monte_carlo_standard_error": 0.007132439608060768
+      },
+      "cdf_010_error": {
+        "count": 20,
+        "mean": -0.0021476196819801784,
+        "sample_standard_deviation": 0.010453003694234294,
+        "monte_carlo_standard_error": 0.002337362682936431
+      },
+      "forward_relative_rms": {
+        "count": 20,
+        "mean": 0.010535553211740772,
+        "sample_standard_deviation": 0.009307724727607887,
+        "monte_carlo_standard_error": 0.0020812705206786947
+      },
+      "kde_mass_below_zero_per_mm2": {
+        "count": 20,
+        "mean": 0.07450262323739767,
+        "sample_standard_deviation": 0.011497430887382505,
+        "monte_carlo_standard_error": 0.002570903703079301
+      },
+      "kde_mass_below_fit_limit_per_mm2": {
+        "count": 20,
+        "mean": 0.3410772816372242,
+        "sample_standard_deviation": 0.03407554435677453,
+        "monte_carlo_standard_error": 0.0076195233552057194
+      }
+    },
+    "all_auto_zero": {
+      "signed_error_per_mm3": {
+        "count": 20,
+        "mean": 13.102819229615056,
+        "sample_standard_deviation": 3.6514217415084733,
+        "monte_carlo_standard_error": 0.8164827228533611
+      },
+      "constrained_error_per_mm3": {
+        "count": 20,
+        "mean": 12.584963910597759,
+        "sample_standard_deviation": 4.178630913650086,
+        "monte_carlo_standard_error": 0.9343702775803646
+      },
+      "signed_error_percent": {
+        "count": 20,
+        "mean": 13.102890091847149,
+        "sample_standard_deviation": 3.6514732419786973,
+        "monte_carlo_standard_error": 0.8164942387085905
+      },
+      "constrained_error_percent": {
+        "count": 20,
+        "mean": 12.58503178740706,
+        "sample_standard_deviation": 4.178682836933442,
+        "monte_carlo_standard_error": 0.9343818879794844
+      },
+      "constraint_change_per_mm3": {
+        "count": 20,
+        "mean": -0.5178553190172984,
+        "sample_standard_deviation": 0.7180101598032202,
+        "monte_carlo_standard_error": 0.16055195258554875
+      },
+      "cdf_005_error": {
+        "count": 20,
+        "mean": 0.07442146697353261,
+        "sample_standard_deviation": 0.03134719009587833,
+        "monte_carlo_standard_error": 0.00700944479579921
+      },
+      "cdf_010_error": {
+        "count": 20,
+        "mean": 0.0114147333883525,
+        "sample_standard_deviation": 0.010119827393612653,
+        "monte_carlo_standard_error": 0.0022628621972682413
+      },
+      "forward_relative_rms": {
+        "count": 20,
+        "mean": 0.016212064352678274,
+        "sample_standard_deviation": 0.013552250895610218,
+        "monte_carlo_standard_error": 0.0030303754250716854
+      },
+      "kde_mass_below_zero_per_mm2": {
+        "count": 20,
+        "mean": 0.07450262323739767,
+        "sample_standard_deviation": 0.011497430887382505,
+        "monte_carlo_standard_error": 0.002570903703079301
+      },
+      "kde_mass_below_fit_limit_per_mm2": {
+        "count": 20,
+        "mean": 0.07450262323739767,
+        "sample_standard_deviation": 0.011497430887382504,
+        "monte_carlo_standard_error": 0.0025709037030793008
+      }
+    },
+    "all_fixed_trusted": {
+      "signed_error_per_mm3": {
+        "count": 20,
+        "mean": -2.379689675743915,
+        "sample_standard_deviation": 2.042957511688616,
+        "monte_carlo_standard_error": 0.4568191871279566
+      },
+      "constrained_error_per_mm3": {
+        "count": 20,
+        "mean": -2.097300635115277,
+        "sample_standard_deviation": 2.0620647813928636,
+        "monte_carlo_standard_error": 0.46109170252026865
+      },
+      "signed_error_percent": {
+        "count": 20,
+        "mean": -2.37977480191523,
+        "sample_standard_deviation": 2.04302668965379,
+        "monte_carlo_standard_error": 0.456834655791224
+      },
+      "constrained_error_percent": {
+        "count": 20,
+        "mean": -2.097375930721692,
+        "sample_standard_deviation": 2.062133405790647,
+        "monte_carlo_standard_error": 0.4611070474021045
+      },
+      "constraint_change_per_mm3": {
+        "count": 20,
+        "mean": 0.2823890406286381,
+        "sample_standard_deviation": 0.18334523464465702,
+        "monte_carlo_standard_error": 0.040997240801610255
+      },
+      "cdf_005_error": {
+        "count": 20,
+        "mean": -0.017322589715640862,
+        "sample_standard_deviation": 0.03199028830690902,
+        "monte_carlo_standard_error": 0.007153245927406521
+      },
+      "cdf_010_error": {
+        "count": 20,
+        "mean": -0.0021321742070305794,
+        "sample_standard_deviation": 0.010494344355768832,
+        "monte_carlo_standard_error": 0.0023466067358790346
+      },
+      "forward_relative_rms": {
+        "count": 20,
+        "mean": 0.0106243460788201,
+        "sample_standard_deviation": 0.009423924539206527,
+        "monte_carlo_standard_error": 0.0021072535884494176
+      },
+      "kde_mass_below_zero_per_mm2": {
+        "count": 20,
+        "mean": 0.07337069168078494,
+        "sample_standard_deviation": 0.01157393016536244,
+        "monte_carlo_standard_error": 0.00258800946165858
+      },
+      "kde_mass_below_fit_limit_per_mm2": {
+        "count": 20,
+        "mean": 0.33932581429798503,
+        "sample_standard_deviation": 0.034154586680783555,
+        "monte_carlo_standard_error": 0.007637197756164093
+      }
+    },
+    "all_fixed_zero": {
+      "signed_error_per_mm3": {
+        "count": 20,
+        "mean": 12.970989363179552,
+        "sample_standard_deviation": 3.641700141201288,
+        "monte_carlo_standard_error": 0.8143089069396663
+      },
+      "constrained_error_per_mm3": {
+        "count": 20,
+        "mean": 12.43990494089731,
+        "sample_standard_deviation": 4.179729942966287,
+        "monte_carlo_standard_error": 0.9346160280063937
+      },
+      "signed_error_percent": {
+        "count": 20,
+        "mean": 12.971059454850513,
+        "sample_standard_deviation": 3.6417511575933186,
+        "monte_carlo_standard_error": 0.8143203145517209
+      },
+      "constrained_error_percent": {
+        "count": 20,
+        "mean": 12.439971971538489,
+        "sample_standard_deviation": 4.179781487572325,
+        "monte_carlo_standard_error": 0.9346275537306911
+      },
+      "constraint_change_per_mm3": {
+        "count": 20,
+        "mean": -0.531084422282239,
+        "sample_standard_deviation": 0.7335172052956913,
+        "monte_carlo_standard_error": 0.16401943337068345
+      },
+      "cdf_005_error": {
+        "count": 20,
+        "mean": 0.0736709685573996,
+        "sample_standard_deviation": 0.03136745975357082,
+        "monte_carlo_standard_error": 0.007013977229047314
+      },
+      "cdf_010_error": {
+        "count": 20,
+        "mean": 0.011281470821585527,
+        "sample_standard_deviation": 0.010149120004209382,
+        "monte_carlo_standard_error": 0.0022694122241215127
+      },
+      "forward_relative_rms": {
+        "count": 20,
+        "mean": 0.016480940069360815,
+        "sample_standard_deviation": 0.013697354853072712,
+        "monte_carlo_standard_error": 0.0030628216563407225
+      },
+      "kde_mass_below_zero_per_mm2": {
+        "count": 20,
+        "mean": 0.07337069168078494,
+        "sample_standard_deviation": 0.01157393016536244,
+        "monte_carlo_standard_error": 0.00258800946165858
+      },
+      "kde_mass_below_fit_limit_per_mm2": {
+        "count": 20,
+        "mean": 0.07337069168078493,
+        "sample_standard_deviation": 0.011573930165362442,
+        "monte_carlo_standard_error": 0.00258800946165858
+      }
+    },
+    "filtered_auto_trusted": {
+      "signed_error_per_mm3": {
+        "count": 20,
+        "mean": -6.327565566827717,
+        "sample_standard_deviation": 1.966649726524254,
+        "monte_carlo_standard_error": 0.43975624764396026
+      },
+      "constrained_error_per_mm3": {
+        "count": 20,
+        "mean": -6.200679142975299,
+        "sample_standard_deviation": 2.3645153620130115,
+        "monte_carlo_standard_error": 0.5287217083303617
+      },
+      "signed_error_percent": {
+        "count": 20,
+        "mean": -6.327791850033103,
+        "sample_standard_deviation": 1.9667136639000853,
+        "monte_carlo_standard_error": 0.4397705444758265
+      },
+      "constrained_error_percent": {
+        "count": 20,
+        "mean": -6.200900344071786,
+        "sample_standard_deviation": 2.364589970462691,
+        "monte_carlo_standard_error": 0.5287383912868797
+      },
+      "constraint_change_per_mm3": {
+        "count": 20,
+        "mean": 0.12688642385241736,
+        "sample_standard_deviation": 0.6005538632177034,
+        "monte_carlo_standard_error": 0.13428792623048955
+      },
+      "cdf_005_error": {
+        "count": 20,
+        "mean": -0.044273894219189106,
+        "sample_standard_deviation": 0.03311613059159161,
+        "monte_carlo_standard_error": 0.0074049919154559165
+      },
+      "cdf_010_error": {
+        "count": 20,
+        "mean": -0.006697599620262273,
+        "sample_standard_deviation": 0.011172615180404667,
+        "monte_carlo_standard_error": 0.002498272702983091
+      },
+      "forward_relative_rms": {
+        "count": 20,
+        "mean": 0.035002770017376394,
+        "sample_standard_deviation": 0.011967776316738827,
+        "monte_carlo_standard_error": 0.002676076138374007
+      },
+      "kde_mass_below_zero_per_mm2": {
+        "count": 20,
+        "mean": 0.016934351255934572,
+        "sample_standard_deviation": 0.0023651923124080707,
+        "monte_carlo_standard_error": 0.0005288730790404365
+      },
+      "kde_mass_below_fit_limit_per_mm2": {
+        "count": 20,
+        "mean": 0.17634896856535037,
+        "sample_standard_deviation": 0.016774501967685995,
+        "monte_carlo_standard_error": 0.0037508926688449864
+      }
+    },
+    "filtered_fixed_trusted": {
+      "signed_error_per_mm3": {
+        "count": 20,
+        "mean": -6.327565566827717,
+        "sample_standard_deviation": 1.966649726524254,
+        "monte_carlo_standard_error": 0.43975624764396026
+      },
+      "constrained_error_per_mm3": {
+        "count": 20,
+        "mean": -6.200679142975299,
+        "sample_standard_deviation": 2.3645153620130115,
+        "monte_carlo_standard_error": 0.5287217083303617
+      },
+      "signed_error_percent": {
+        "count": 20,
+        "mean": -6.327791850033103,
+        "sample_standard_deviation": 1.9667136639000853,
+        "monte_carlo_standard_error": 0.4397705444758265
+      },
+      "constrained_error_percent": {
+        "count": 20,
+        "mean": -6.200900344071786,
+        "sample_standard_deviation": 2.364589970462691,
+        "monte_carlo_standard_error": 0.5287383912868797
+      },
+      "constraint_change_per_mm3": {
+        "count": 20,
+        "mean": 0.12688642385241736,
+        "sample_standard_deviation": 0.6005538632177034,
+        "monte_carlo_standard_error": 0.13428792623048955
+      },
+      "cdf_005_error": {
+        "count": 20,
+        "mean": -0.044273894219189106,
+        "sample_standard_deviation": 0.03311613059159161,
+        "monte_carlo_standard_error": 0.0074049919154559165
+      },
+      "cdf_010_error": {
+        "count": 20,
+        "mean": -0.006697599620262273,
+        "sample_standard_deviation": 0.011172615180404667,
+        "monte_carlo_standard_error": 0.002498272702983091
+      },
+      "forward_relative_rms": {
+        "count": 20,
+        "mean": 0.035002770017376394,
+        "sample_standard_deviation": 0.011967776316738827,
+        "monte_carlo_standard_error": 0.002676076138374007
+      },
+      "kde_mass_below_zero_per_mm2": {
+        "count": 20,
+        "mean": 0.016934351255934572,
+        "sample_standard_deviation": 0.0023651923124080707,
+        "monte_carlo_standard_error": 0.0005288730790404365
+      },
+      "kde_mass_below_fit_limit_per_mm2": {
+        "count": 20,
+        "mean": 0.17634896856535037,
+        "sample_standard_deviation": 0.016774501967685995,
+        "monte_carlo_standard_error": 0.0037508926688449864
+      }
+    }
+  },
+  "paired_contrasts": {
+    "all_minus_filtered_fixed_same_support": {
+      "constrained_abundance_per_mm3_difference": {
+        "count": 20,
+        "mean": 4.103378507860023,
+        "sample_standard_deviation": 0.8938713927561338,
+        "monte_carlo_standard_error": 0.19987571973451282
+      },
+      "constrained_error_per_mm3_difference": {
+        "count": 20,
+        "mean": 4.103378507860023,
+        "sample_standard_deviation": 0.8938713927561338,
+        "monte_carlo_standard_error": 0.19987571973451282
+      },
+      "signed_abundance_per_mm3_difference": {
+        "count": 20,
+        "mean": 3.9478758910838017,
+        "sample_standard_deviation": 0.7742090610819278,
+        "monte_carlo_standard_error": 0.17311840893754774
+      },
+      "signed_error_per_mm3_difference": {
+        "count": 20,
+        "mean": 3.9478758910838017,
+        "sample_standard_deviation": 0.7742090610819278,
+        "monte_carlo_standard_error": 0.17311840893754774
+      }
+    },
+    "zero_minus_trusted_same_kde_fixed": {
+      "constrained_abundance_per_mm3_difference": {
+        "count": 20,
+        "mean": 14.540274726465565,
+        "sample_standard_deviation": 3.637643496495161,
+        "monte_carlo_standard_error": 0.8134018136073198
+      },
+      "constrained_error_per_mm3_difference": {
+        "count": 20,
+        "mean": 14.53720557601259,
+        "sample_standard_deviation": 3.6376785030692114,
+        "monte_carlo_standard_error": 0.8134096413152434
+      },
+      "signed_abundance_per_mm3_difference": {
+        "count": 20,
+        "mean": 15.353748189376443,
+        "sample_standard_deviation": 3.0721485086646565,
+        "monte_carlo_standard_error": 0.6869532902348773
+      },
+      "signed_error_per_mm3_difference": {
+        "count": 20,
+        "mean": 15.350679038923468,
+        "sample_standard_deviation": 3.0721948328476993,
+        "monte_carlo_standard_error": 0.6869636486371059
+      }
+    },
+    "all_minus_filtered_auto_same_support": {
+      "constrained_abundance_per_mm3_difference": {
+        "count": 20,
+        "mean": 4.069804430711864,
+        "sample_standard_deviation": 0.899125748576765,
+        "monte_carlo_standard_error": 0.2010506294138031
+      },
+      "constrained_error_per_mm3_difference": {
+        "count": 20,
+        "mean": 4.069804430711864,
+        "sample_standard_deviation": 0.899125748576765,
+        "monte_carlo_standard_error": 0.2010506294138031
+      },
+      "signed_abundance_per_mm3_difference": {
+        "count": 20,
+        "mean": 3.9143745246447788,
+        "sample_standard_deviation": 0.7695483273551991,
+        "monte_carlo_standard_error": 0.1720762371937486
+      },
+      "signed_error_per_mm3_difference": {
+        "count": 20,
+        "mean": 3.9143745246447788,
+        "sample_standard_deviation": 0.7695483273551991,
+        "monte_carlo_standard_error": 0.1720762371937486
+      }
+    },
+    "zero_minus_trusted_same_kde_auto": {
+      "constrained_abundance_per_mm3_difference": {
+        "count": 20,
+        "mean": 14.718907773314175,
+        "sample_standard_deviation": 3.6182293882421614,
+        "monte_carlo_standard_error": 0.8090606870296951
+      },
+      "constrained_error_per_mm3_difference": {
+        "count": 20,
+        "mean": 14.715838622861195,
+        "sample_standard_deviation": 3.6182645383608625,
+        "monte_carlo_standard_error": 0.8090685468351784
+      },
+      "signed_abundance_per_mm3_difference": {
+        "count": 20,
+        "mean": 15.519079422250973,
+        "sample_standard_deviation": 3.05722613251803,
+        "monte_carlo_standard_error": 0.6836165454899095
+      },
+      "signed_error_per_mm3_difference": {
+        "count": 20,
+        "mean": 15.516010271797995,
+        "sample_standard_deviation": 3.057272191397883,
+        "monte_carlo_standard_error": 0.6836268445685414
+      }
+    },
+    "all_auto_minus_all_fixed_same_support": {
+      "constrained_abundance_per_mm3_difference": {
+        "count": 20,
+        "mean": -0.03357407714815892,
+        "sample_standard_deviation": 0.029061495384616966,
+        "monte_carlo_standard_error": 0.006498347920779993
+      },
+      "constrained_error_per_mm3_difference": {
+        "count": 20,
+        "mean": -0.03357407714815892,
+        "sample_standard_deviation": 0.029061495384616966,
+        "monte_carlo_standard_error": 0.006498347920779993
+      },
+      "signed_abundance_per_mm3_difference": {
+        "count": 20,
+        "mean": -0.03350136643902317,
+        "sample_standard_deviation": 0.024948032786014443,
+        "monte_carlo_standard_error": 0.0055785497214421755
+      },
+      "signed_error_per_mm3_difference": {
+        "count": 20,
+        "mean": -0.03350136643902317,
+        "sample_standard_deviation": 0.024948032786014443,
+        "monte_carlo_standard_error": 0.0055785497214421755
+      }
+    },
+    "zero_auto_minus_filtered_auto": {
+      "constrained_abundance_per_mm3_difference": {
+        "count": 20,
+        "mean": 18.788712204026037,
+        "sample_standard_deviation": 4.2159041332905085,
+        "monte_carlo_standard_error": 0.9427048228659911
+      },
+      "constrained_error_per_mm3_difference": {
+        "count": 20,
+        "mean": 18.78564305357306,
+        "sample_standard_deviation": 4.215975807267648,
+        "monte_carlo_standard_error": 0.9427208496545012
+      },
+      "signed_abundance_per_mm3_difference": {
+        "count": 20,
+        "mean": 19.433453946895753,
+        "sample_standard_deviation": 3.738494361578262,
+        "monte_carlo_standard_error": 0.8359527525988671
+      },
+      "signed_error_per_mm3_difference": {
+        "count": 20,
+        "mean": 19.430384796442773,
+        "sample_standard_deviation": 3.7385568689483404,
+        "monte_carlo_standard_error": 0.8359667296717261
+      }
+    }
+  },
+  "zero_limit_boundary_example": {
+    "seed": 2801,
+    "radius_mm": 0.0003417989547450204,
+    "all_observations_kde_per_mm2_per_mm_radius": 11.501401917810941,
+    "continuum_per_mm2_per_mm_radius": 1.2342592743326188,
+    "kde_to_continuum_ratio": 9.318465055917777,
+    "first_cell_cumulative_abundance_error_per_mm3": 10.721710206495453
+  },
+  "failures": [],
+  "total_elapsed_seconds": 153.5927894001361
+}
