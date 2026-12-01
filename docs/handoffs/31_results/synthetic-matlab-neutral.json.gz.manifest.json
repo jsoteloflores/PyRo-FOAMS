@@ -1,0 +1,13 @@
+{
+  "case_ids": [
+    "captured_original",
+    "captured_original_repeat"
+  ],
+  "compressed_sha256": "e5b1b2c492a471931e57d4fd51096975f261ed1f79a21d7c071b8c41308882a2",
+  "compression": "gzip.GzipFile-filename-empty-mtime-zero-level9-canonical-json-v1",
+  "filename": "synthetic-matlab-neutral.json.gz",
+  "parent_capture_sha256": "ffcac54effb0533a2eb4f926f0689a90056c4b7bd2c788120df493d9478968bf",
+  "payload_sha256": "b98dece3bf7f1480bbd388cbfcbcf5b76174d2111bcc0c1c0b5fc7ca2722cc8b",
+  "schema_version": 1,
+  "selected_catalog_sha256": "92214de4ed0b03ca959c4a1892201898eee9e5a60df9444bb49e8c1d2dedfd25"
+}

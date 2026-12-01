@@ -1,0 +1,2 @@
+#Objects measured	#Images	NV	NVcorr	low_cutoff	high_cutoff	Perc>	<Perc<	Perc<
+5	2	944.93766298777905	963.82802053307	0.5	1	0	0	100

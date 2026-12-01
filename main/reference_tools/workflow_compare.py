@@ -449,6 +449,11 @@ def _field_tolerance(table_name: str, column_index: int) -> Tuple[float, float, 
     return 1e-10, 1e-12, "source-unit"
 
 
+def _valid_direct_measurement_shape(shape, cells, source_components, python_components):
+    return (len(shape) == 2 and shape[1] == 1) or (
+        tuple(shape) == (0, 0) and not cells and not source_components and not python_components)
+
+
 def _compare_cell(
     *,
     case_id: str,
@@ -1071,7 +1076,7 @@ def compare_workflow_reference(
                     context={"case_id": case_id, "image_id": image_id, "field": field},
                 )
                 source_vectors[field] = vector_cells
-                if len(vector_shape) != 2 or vector_shape[1] != 1:
+                if not _valid_direct_measurement_shape(vector_shape, vector_cells, source_components, python_components):
                     raise _validation_error(
                         "direct source measurement is not a column vector",
                         "invalid_direct_measurement_shape",

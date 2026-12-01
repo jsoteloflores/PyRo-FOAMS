@@ -1,0 +1,135 @@
+{
+  "provenance": "synthetic",
+  "project_id": "sample_c3d3b48258df40a78deb773102e20efd",
+  "original_run_id": "0a5aeaf5aa204803b9bc2c29cb17f60c",
+  "inverse_run_id": "adb7b01a4b7b4f07920d20d67405097b",
+  "reference_source_commit": "179663203f2d0f86b2863d5ea7f8f70dadca02f8",
+  "original_record_sha256": "aeb1ee22e19a26e8d02d576d93789d66e7b09075be85493d5408c41de1044a51",
+  "inverse_record_sha256": "12c6bc83fedcfc3f214f7690c3b6690e785b8a094d0cdc0eed2dbe66ec74d780",
+  "images": [
+    {
+      "image_id": "img_842e56282a734e3c94a75e1b5e0c792e",
+      "snapshot_id": "snap_dae3bc9d66e741bf9dd8ac7f7af0756f",
+      "accepted_checksum_sha256": "3eda1b84cb92aaf4bc073c2b86a10160846ecc7f7d695a6028e35acc39b805d0",
+      "accepted_labels_checksum_sha256": "7c4091b084fd95d5a6d89ff4bfb744614a041a444c9ec7f66a1c4499f7c54b19",
+      "working_image_checksum_sha256": "1129bccb2a9232931271b7f81a9c99290c2d70b6f1112aef77ef23d905052971",
+      "source_checksum_sha256": "1129bccb2a9232931271b7f81a9c99290c2d70b6f1112aef77ef23d905052971",
+      "processing_roi": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "mm_per_px": 0.003,
+      "unit_name": "um",
+      "units_per_px": 3.0,
+      "source_revision": 0,
+      "accepted_revision": 1,
+      "calibration_revision": 1
+    },
+    {
+      "image_id": "img_1b41bb7d6b2048d9b441e8ac0ac79eea",
+      "snapshot_id": "snap_80d93cf40f0544aaa10255b578ac2b8e",
+      "accepted_checksum_sha256": "1129bccb2a9232931271b7f81a9c99290c2d70b6f1112aef77ef23d905052971",
+      "accepted_labels_checksum_sha256": "966a4b25fff471fd5238209803999e97cb583e7db6ace69d7dec2e5080aef61a",
+      "working_image_checksum_sha256": "1129bccb2a9232931271b7f81a9c99290c2d70b6f1112aef77ef23d905052971",
+      "source_checksum_sha256": "1129bccb2a9232931271b7f81a9c99290c2d70b6f1112aef77ef23d905052971",
+      "processing_roi": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "mm_per_px": 0.003,
+      "unit_name": "um",
+      "units_per_px": 3.0,
+      "source_revision": 0,
+      "accepted_revision": 1,
+      "calibration_revision": 1
+    }
+  ],
+  "original_settings": {
+    "known_vesicularity_percent": null,
+    "manual_ranges": [
+      [
+        "group-1",
+        0.006,
+        150.71319
+      ]
+    ],
+    "minimum_diameter_px": 2,
+    "perimeter_profile": "matlab_perimeter_r2025b_verified_v1",
+    "selection_mode": "manual",
+    "shape_minimum_diameter_px": null,
+    "shape_statistics_mode": "initial_analysis",
+    "size_lower_cutoff_mm": 0.5,
+    "size_upper_cutoff_mm": 1.0,
+    "source_keys": [],
+    "volume_normalization_mode": "unnormalized"
+  },
+  "inverse_settings": {
+    "bandwidth_mm": null,
+    "equal_exposure": true,
+    "independent_fields": true,
+    "limit_unit": "um",
+    "max_reliable_diameter": null,
+    "min_detectable_diameter": 2,
+    "spherical_random_sections": true
+  },
+  "original_method_version": "foams_1_0_5_headless_pipeline_v1",
+  "inverse_method_version": "pyro_inverse_saltykov_radius_v1",
+  "kde_method_version": "pyro_adaptive_section_radius_v1",
+  "original_border_policy": "remove 8-connected border components; fill holes; 4-connected components",
+  "inverse_border_policy": "include",
+  "inverse_inclusion_policy": "all_accepted_labels",
+  "inverse_fields": [
+    {
+      "area_mm2": 0.082944,
+      "area_semantics": "full_field_mm2",
+      "group_id": "group-1",
+      "image_id": "img_842e56282a734e3c94a75e1b5e0c792e",
+      "sample_id": "sample_c3d3b48258df40a78deb773102e20efd",
+      "snapshot_id": "snap_dae3bc9d66e741bf9dd8ac7f7af0756f"
+    },
+    {
+      "area_mm2": 0.082944,
+      "area_semantics": "full_field_mm2",
+      "group_id": "group-1",
+      "image_id": "img_1b41bb7d6b2048d9b441e8ac0ac79eea",
+      "sample_id": "sample_c3d3b48258df40a78deb773102e20efd",
+      "snapshot_id": "snap_80d93cf40f0544aaa10255b578ac2b8e"
+    }
+  ],
+  "inverse_observed_count": 6,
+  "inverse_retained_count": 6,
+  "original_component_count": 5,
+  "exact_membership_count": 5,
+  "unmatched_membership_rows": 1,
+  "original_phase_corrected_area_mm2": 0.16531200000000004,
+  "inverse_full_field_area_mm2": 0.165888,
+  "areas_numerically_equal": false,
+  "boundary_evidence_sha256": null,
+  "boundary_evidence_description": null,
+  "boundary_evidence_file_sha256": null,
+  "denominator_equivalence_justification": null,
+  "interval_comparison_status": "unavailable",
+  "interval_comparison_reason": "Original phase-corrected and inverse full-field sampled areas differ",
+  "alternative_original_run_id": "e754500c7d9e462cbbe2da38c263f61b",
+  "alternative_original_record_sha256": "7524fec6146c470c95d3cf7da01e49a97088117338fde76681acf9fdac63905c",
+  "detection_sensitivity_diameter_mm": 0.004,
+  "detection_sensitivity_justification": "Synthetic 2-to-4 micrometer shift exercises cutoff sensitivity.",
+  "matlab_measurement_comparison": "not performed by this export reader",
+  "interpretation": "Neither planar dataset supplies independent true 3D abundance. Original class totals and inverse continuous densities differ in dimension.",
+  "files": {
+    "comparison.csv": "aa0cdfeb18ec43dde7dfa67e15bc395e089a8c61c57045092a62347929510cbe",
+    "interpretation.md": "513c7b246ca959d9983943dd0544f1e00c4cad7e107531ef69abd1a5d768fd7e",
+    "inverse_native.csv": "b4da6ea3cd11476f572c46f70addb8e7034abcabf869b2ffa655ed9550732254",
+    "native_distributions.png": "cbd8391d63761b2fa57d1a0fb689326d20a3260ec5325aabbb1841b2bff339d6",
+    "native_plot_values.csv": "596cae19b3c24dd6ae2a3532226ab2524911b018764d521ad176147239503409",
+    "object_matches.csv": "0258bd8a41d0b586ec95488f39fe8af899291f4f690ad1c87dc56eb2cacb72e3",
+    "original_native.csv": "d98da854087c7e222d5ca8e98a8d8a14ba4d908ec7fbd615eecbd111df3493fb",
+    "original_selection.csv": "c676925fb333335e013f324e4ab2f8bd29a16d3ee050d4b7c6b687dd6f43dcac",
+    "original_selection.png": "2ca17493a7c0b9f215548532325027acb7ed6c6f3c18393966a0f79a3d0fc0c8",
+    "sensitivity.csv": "1135b76912b48f231781177f23c54c711e65d49211e6f5ca6c2a98503e4d9127"
+  }
+}

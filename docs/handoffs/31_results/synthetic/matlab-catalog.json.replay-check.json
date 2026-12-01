@@ -1,0 +1,27 @@
+{
+  "status": "match",
+  "relative_tolerance": 1e-10,
+  "absolute_tolerance": 1e-12,
+  "maximum_absolute_difference": 0.0,
+  "maximum_relative_difference_nonzero_reference": 0.0,
+  "mismatch_count": 0,
+  "first_mismatch": null,
+  "checked_sections": [
+    "method",
+    "profile",
+    "groups",
+    "objects",
+    "selected",
+    "raw_selection",
+    "conversion",
+    "volume",
+    "summary",
+    "categories",
+    "shape_statistics",
+    "shape_histogram",
+    "raw_rows",
+    "raw_selected_rows"
+  ],
+  "run_id": "0a5aeaf5aa204803b9bc2c29cb17f60c",
+  "catalog_sha256": "f15138ef63ce04f0f4c963319a65e28db851f5a6b8d0bc9bfbe7b6b1ba2b71d0"
+}

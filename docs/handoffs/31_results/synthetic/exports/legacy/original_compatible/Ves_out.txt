@@ -1,0 +1,2 @@
+im_ves%	mag1_ves%	magtwos_ves%	magthrees_ves%	magfours_ves%	NV-derived ves%	Mult Factor	Density derived ves	2D_int_ves
+1.9599303135888499	1.9599303135888499	0	0	0	1.8359638426707361	1	NA	1.9599303135888424
