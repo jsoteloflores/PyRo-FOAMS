@@ -16,6 +16,7 @@ from main.core.run_comparison import (
 )
 from main.examples.compare_saved_runs import (
     _original_selected_rows,
+    _plot,
     _read_bundle,
     _sensitivity,
     _verified_boundaries,
@@ -62,6 +63,14 @@ class TestRunComparison(unittest.TestCase):
             integrate_inverse_diameter_interval((cells[0], InverseCell(0, 0.5, 2, 3)), 0, 4)
         with self.assertRaisesRegex(ValueError, "ordered"):
             integrate_inverse_diameter_interval((InverseCell(0, 0, 1, None), InverseCell(0, 1, 2, 3)), 0, 4)
+
+    def test_native_plot_labels_unavailable_cells(self):
+        comparison = [{"original_row_ordinal": 0, "original_label_diameter_mm": 1,
+                       "original_signed_abundance_per_mm3": -2, "status": "unavailable"}]
+        with tempfile.TemporaryDirectory() as folder, patch("matplotlib.figure.Figure.savefig", autospec=True) as save:
+            _plot(Path(folder), comparison, (InverseCell(0, 0, 1, None), InverseCell(1, 1, 2, 3)), "synthetic", "original", "inverse")
+            figure = save.call_args.args[0]
+            self.assertTrue(any(patch_.get_label() == "Unavailable parent support" for patch_ in figure.axes[1].patches))
 
 
 class TestSavedRunComparison(unittest.TestCase):

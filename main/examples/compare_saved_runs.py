@@ -517,6 +517,16 @@ def _plot(output, comparison, cells, provenance, original_id, inverse_id):
     _write_csv(output / "native_plot_values.csv", ("series", "row_ordinal", "diameter_um", "value", "unit"),
                plotted_original + plotted_inverse)
     inverse_axis.plot([point[0] for point in points], [float("nan") if point[1] is None else point[1] for point in points], label="Inverse inferred density")
+    unavailable_start = None
+    unavailable_label = "Unavailable parent support"
+    for cell in cells:
+        if cell.density_per_mm3_per_mm_radius is None and unavailable_start is None:
+            unavailable_start = cell.lower_radius_mm
+        elif cell.density_per_mm3_per_mm_radius is not None and unavailable_start is not None:
+            inverse_axis.axvspan(2000 * unavailable_start, 2000 * cell.lower_radius_mm, color="#888888", alpha=0.16, label=unavailable_label)
+            unavailable_start, unavailable_label = None, None
+    if unavailable_start is not None:
+        inverse_axis.axvspan(2000 * unavailable_start, 2000 * cells[-1].upper_radius_mm, color="#888888", alpha=0.16, label=unavailable_label)
     inverse_axis.set_xlabel("Diameter (µm)")
     inverse_axis.set_ylabel("Pores / mm³ / µm diameter")
     inverse_axis.legend(fontsize=8)
