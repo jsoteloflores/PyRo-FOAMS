@@ -831,6 +831,22 @@ class TestLiveSampleProjectGui(unittest.TestCase):
                             self.assertTrue(window.setupBody.winfo_ismapped())
                             self._assert_analysis_results_layout(window, width, height, font_scale,
                                                                  state + "-setup-open", focused=False)
+                            if state == "compare-success" and font_scale == 2:
+                                old_width = window.setupControls.cget("width")
+                                old_height = window.setupControls.cget("height")
+                                propagation = window.setupControls.pack_propagate()
+                                try:
+                                    requested_height = window.setupControls.winfo_reqheight()
+                                    window.setupControls.configure(width=width * 2, height=requested_height)
+                                    window.setupControls.pack_propagate(False)
+                                    self.root.update()
+                                    self.assertTrue(window._setup_horizontal.winfo_ismapped())
+                                    self._assert_analysis_results_layout(window, width, height, font_scale,
+                                                                         state + "-setup-horizontal", focused=False)
+                                finally:
+                                    window.setupControls.configure(width=old_width, height=old_height)
+                                    window.setupControls.pack_propagate(propagation)
+                                    self.root.update()
                             window.setupToggleButton.invoke()
                             self.root.update()
                             self.assertFalse(window.setupBody.winfo_ismapped())

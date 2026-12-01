@@ -265,7 +265,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self.displayUnitSelector.bind("<<ComboboxSelected>>", self._change_display_unit)
         self._summary_frame = summary
 
-        stage = ttk.Frame(root, padding=(0, 2))
+        stage = ttk.Frame(root)
         stage.grid(row=1, column=0, sticky="ew", pady=(4, 0))
         stage.columnconfigure(1, weight=1)
         self._stage_frame = stage
@@ -382,7 +382,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self.resultSaveGraphButton = ttk.Button(results, text="Save graph", command=self._save_graph)
         self.resultSaveGraphButton.grid(row=0, column=1, padx=(6, 0), sticky="e")
         self.resultProvenanceLabel = ttk.Label(results, textvariable=self.resultProvenanceVar, justify="left")
-        self.resultProvenanceLabel.grid(row=1, column=0, columnspan=2, sticky="ew", pady=4)
+        self.resultProvenanceLabel.grid(row=1, column=0, columnspan=2, sticky="ew")
         views = ttk.Notebook(results)
         views.grid(row=2, column=0, columnspan=2, sticky="nsew")
         self.resultsNotebook = views
@@ -1110,7 +1110,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self._status_canvas.itemconfigure(self._status_window, width=width)
         line_height = tkfont.nametofont("TkDefaultFont").metrics("linespace")
         status_lines = 1 if self.stageVar.get() == "Results" else 2
-        status_height = min(self.statusLabel.winfo_reqheight(), line_height * status_lines + 4)
+        status_height = min(self.statusLabel.winfo_reqheight(), line_height * status_lines + 2)
         if int(self._status_canvas.cget("height")) != status_height:
             self._status_canvas.configure(height=status_height)
         self._status_canvas.configure(scrollregion=self._status_canvas.bbox("all"))
@@ -1127,7 +1127,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             else:
                 self._stage_actions.grid_configure(row=0, column=1, columnspan=1, sticky="e")
         selector_height = max(self.resultViewSelector.winfo_reqheight(), self.resultSaveGraphButton.winfo_reqheight())
-        reserve = 240 + selector_height + self.resultProvenanceLabel.winfo_reqheight() + line_height + 23 + self.plotToolbar.winfo_reqheight()
+        reserve = 240 + selector_height + self.resultProvenanceLabel.winfo_reqheight() + line_height + 15 + self.plotToolbar.winfo_reqheight()
         self._layout_root.rowconfigure(6, minsize=reserve)
         if self._setup_visible:
             fixed = (self._summary_frame.winfo_reqheight() + self._stage_frame.winfo_reqheight() + self._status_frame.winfo_reqheight()
