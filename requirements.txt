@@ -1,5 +1,6 @@
 # PyRo-FOAMS dependencies
 numpy>=1.20
+scipy>=1.9
 opencv-python>=4.5
 pillow>=9.0
 matplotlib>=3.5

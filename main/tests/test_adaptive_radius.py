@@ -17,6 +17,7 @@ from main.core.adaptive_radius import (
     estimate_accepted_snapshot,
     estimate_sampling_records,
     estimate_section_radius_density,
+    evaluate_adaptive_radius_density,
 )
 from main.core.sample_project import (
     accept_draft,
@@ -127,6 +128,11 @@ class TestAdaptiveRadius(unittest.TestCase):
         self.assertEqual(result.observation_bandwidths_mm, shifted.observation_bandwidths_mm)
         np.testing.assert_allclose(shifted.intensity_per_mm2_per_mm,
                                    [result.intensity_per_mm2_per_mm[index] for index in (20, 200, 400)])
+        np.testing.assert_allclose(evaluate_adaptive_radius_density(result, subset, block_size=2),
+                       shifted.intensity_per_mm2_per_mm, rtol=1e-14)
+        mismatched = replace(result.bandwidths_by_identity[0], object_id=999)
+        with self.assertRaisesRegex(ValueError, "bandwidth identities"):
+            evaluate_adaptive_radius_density(replace(result, bandwidths_by_identity=(mismatched, *result.bandwidths_by_identity[1:])), subset)
         mostly_tied = [0.1] * 9 + [0.3]
         fallback = estimate_section_radius_density([self.field], self.observations(mostly_tied), **self.options)
         self.assertAlmostEqual(fallback.base_bandwidth_mm, 0.9 * np.std(mostly_tied, ddof=1) * len(mostly_tied) ** (-0.2))

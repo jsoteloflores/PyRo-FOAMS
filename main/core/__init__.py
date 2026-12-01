@@ -15,6 +15,7 @@ from .adaptive_radius import (
     estimate_accepted_snapshot,
     estimate_sampling_records,
     estimate_section_radius_density,
+    evaluate_adaptive_radius_density,
 )
 from .batch import (
     measure_batch,
@@ -33,6 +34,20 @@ from .distributions import (
     calculate_2d_number_densities,
     create_diameter_bin_spec,
     geometric_diameter_bin_spec,
+)
+from .inverse_saltykov import (
+    METHOD_VERSION as INVERSE_SALTYKOV_METHOD_VERSION,
+)
+from .inverse_saltykov import (
+    DiameterDensityView,
+    InverseSaltykovResult,
+    RadiusInverseConvergenceError,
+    RadiusInverseSolve,
+    RadiusSectionOperator,
+    build_radius_section_operator,
+    diameter_density_view,
+    reconstruct_inverse_saltykov,
+    solve_radius_inverse,
 )
 from .legacy_areas import (
     DIAGNOSTIC_BORDER_AREA_NONPOSITIVE,
@@ -494,6 +509,18 @@ __all__ = [
     "estimate_accepted_snapshot",
     "estimate_sampling_records",
     "estimate_section_radius_density",
+    "evaluate_adaptive_radius_density",
+    # single-resolution inverse Saltykov
+    "INVERSE_SALTYKOV_METHOD_VERSION",
+    "DiameterDensityView",
+    "InverseSaltykovResult",
+    "RadiusInverseConvergenceError",
+    "RadiusInverseSolve",
+    "RadiusSectionOperator",
+    "build_radius_section_operator",
+    "diameter_density_view",
+    "reconstruct_inverse_saltykov",
+    "solve_radius_inverse",
     # processing
     "DEFAULTS",
     "thresholdImageAdvanced",

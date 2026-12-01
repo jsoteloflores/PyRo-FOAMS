@@ -128,6 +128,40 @@ def _interval_probability(lower, upper):
     return _cdf(upper) - _cdf(lower)
 
 
+def _evaluate_mixture(radii, bandwidths, grid, area, block_size):
+    intensity = np.zeros(grid.size, dtype=np.float64)
+    with np.errstate(over="ignore", invalid="ignore", divide="ignore", under="ignore"):
+        for start in range(0, grid.size, block_size):
+            differences = (grid[start:start + block_size, None] - radii[None, :]) / bandwidths[None, :]
+            intensity[start:start + block_size] = (np.exp(-0.5 * differences * differences) / bandwidths).sum(axis=1) / (area * _SQRT_TWO_PI)
+    if not np.all(np.isfinite(intensity)):
+        raise ValueError("estimated intensity must be finite")
+    return intensity
+
+
+def evaluate_adaptive_radius_density(result: AdaptiveRadiusResult, radii_mm: Sequence[float], *,
+                                     block_size: int = DEFAULT_BLOCK_SIZE) -> Tuple[float, ...]:
+    """Evaluate the retained adaptive mixture at arbitrary nonnegative radii."""
+    if not isinstance(result, AdaptiveRadiusResult) or result.method_version != METHOD_VERSION:
+        raise ValueError("a compatible adaptive-radius result is required")
+    if isinstance(block_size, bool) or not isinstance(block_size, int) or block_size < 1:
+        raise ValueError("block_size must be a positive integer")
+    grid = np.asarray(tuple(radii_mm), dtype=np.float64)
+    if grid.ndim != 1 or not np.all(np.isfinite(grid)) or np.any(grid < 0):
+        raise ValueError("evaluation radii must be finite and nonnegative")
+    area = _positive(result.sampled_area_mm2, "sampled_area_mm2")
+    if (result.retained_count != len(result.retained) or len(result.observation_bandwidths_mm) != result.retained_count
+            or len(result.bandwidths_by_identity) != result.retained_count):
+        raise ValueError("retained observations and bandwidths must have matching counts")
+    for item, recorded, width in zip(result.retained, result.bandwidths_by_identity, result.observation_bandwidths_mm):
+        if ((item.image_id, item.snapshot_id, item.object_id) != (recorded.image_id, recorded.snapshot_id, recorded.object_id)
+                or recorded.bandwidth_mm != width):
+            raise ValueError("retained observations and bandwidth identities must match")
+    radii = np.asarray([_positive(item.radius_mm, "retained radius") for item in result.retained], dtype=np.float64)
+    bandwidths = np.asarray([_positive(value, "observation bandwidth") for value in result.observation_bandwidths_mm], dtype=np.float64)
+    return tuple(float(value) for value in _evaluate_mixture(radii, bandwidths, grid, area, block_size))
+
+
 def estimate_section_radius_density(
     fields: Sequence[RadiusField],
     observations: Sequence[RadiusObservation],
@@ -265,11 +299,7 @@ def estimate_section_radius_density(
             local_bandwidths = bandwidth * np.exp((np.mean(log_pilot) - log_pilot) / 2.0)
             if not np.all(np.isfinite(local_bandwidths)) or np.any(local_bandwidths <= 0):
                 raise ValueError("adaptive bandwidths must be finite and positive")
-            for start in range(0, grid.size, block_size):
-                differences = (grid[start:start + block_size, None] - radii[None, :]) / local_bandwidths[None, :]
-                intensity[start:start + block_size] = (np.exp(-0.5 * differences * differences) / local_bandwidths).sum(axis=1) / (area * _SQRT_TWO_PI)
-        if not np.all(np.isfinite(intensity)):
-            raise ValueError("estimated intensity must be finite")
+        intensity = _evaluate_mixture(radii, local_bandwidths, grid, area, block_size)
         evaluation_mass = math.fsum(_interval_probability((grid[0] - x) / h, (grid[-1] - x) / h) for x, h in zip(radii, local_bandwidths)) / area
         below_limit = math.fsum(_cdf((lower - x) / h) for x, h in zip(radii, local_bandwidths)) / area
         above_limit = 0.0 if upper is None else math.fsum(_cdf((x - upper) / h) for x, h in zip(radii, local_bandwidths)) / area
