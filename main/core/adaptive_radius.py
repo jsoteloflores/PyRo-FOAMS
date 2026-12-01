@@ -180,11 +180,14 @@ def estimate_section_radius_density(
         raise ValueError("total sampled area must be finite and positive") from exc
     if not math.isfinite(area) or area <= 0:
         raise ValueError("total sampled area must be finite and positive")
+    field_list = tuple(RadiusField(field.sample_id, field.image_id, field.snapshot_id, field.group_id,
+                                   float(field.area_mm2), field.area_semantics) for field in field_list)
 
     observation_list = tuple(observations)
     seen = set()
     retained = []
     radii_all = []
+    validated_observations = []
     for observation in observation_list:
         field = identities.get(observation.image_id)
         if field is None or observation.snapshot_id != field.snapshot_id:
@@ -196,9 +199,11 @@ def estimate_section_radius_density(
             raise ValueError(f"duplicate object identity {identity!r}")
         seen.add(identity)
         radius = _positive(observation.radius_mm, "observation radius_mm")
+        normalized = RadiusObservation(observation.image_id, observation.snapshot_id, int(observation.object_id), radius)
+        validated_observations.append(normalized)
         radii_all.append(radius)
         if radius >= lower and (upper is None or radius <= upper):
-            retained.append(observation)
+            retained.append(normalized)
     radii = np.asarray([float(item.radius_mm) for item in retained], dtype=np.float64)
     count = len(retained)
     total_mass = count / area
@@ -263,7 +268,7 @@ def estimate_section_radius_density(
     sample_id, group_id = next(iter(sample_groups))
     return AdaptiveRadiusResult(
         METHOD_VERSION, sample_id, group_id, field_list, inclusion_policy, border_policy, independent_fields, equal_exposure,
-        observation_list, tuple(retained), len(observation_list), count, len(observation_list) - count,
+        tuple(validated_observations), tuple(retained), len(observation_list), count, len(observation_list) - count,
         area, lower, upper, min(radii_all) if radii_all else None, bandwidth,
         "explicit" if explicit_bandwidth is not None else "0.9 * min_positive(sd_ddof1, IQR/1.349) * n^(-1/5)",
           0.5, tuple(float(value) for value in local_bandwidths),

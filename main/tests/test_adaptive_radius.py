@@ -3,7 +3,7 @@ import json
 import math
 import tempfile
 import unittest
-from dataclasses import replace
+from dataclasses import asdict, replace
 from pathlib import Path
 
 import numpy as np
@@ -75,6 +75,14 @@ class TestAdaptiveRadius(unittest.TestCase):
         self.assertEqual(empty.status, "empty")
         self.assertEqual(empty.intensity_per_mm2_per_mm, (0.0, 0.0, 0.0))
         self.assertEqual(empty.evaluation_interval_mass_per_mm2, 0.0)
+
+    def test_numpy_scalar_identities_are_json_serializable(self):
+        observation = RadiusObservation("image", "snapshot", np.int64(5), np.float64(0.1))
+        result = estimate_section_radius_density([replace(self.field, area_mm2=np.float64(2))], [observation],
+            bandwidth_mm=0.02, evaluation_radii_mm=[0.05, 0.1], **self.options)
+        payload = json.loads(json.dumps(asdict(result), allow_nan=False))
+        self.assertEqual(payload["bandwidths_by_identity"][0]["object_id"], 5)
+        self.assertEqual(payload["observations"][0]["radius_mm"], 0.1)
 
     def test_scalar_two_pass_reference_permutation_and_local_bandwidths(self):
         radii = [0.08, 0.081, 0.082, 0.083, 0.084, 0.17]
