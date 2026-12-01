@@ -331,6 +331,8 @@ def _sensitivity(kde, reconstruction, shifted_lower_diameter_mm, justification):
                 independent_fields=kde["independent_fields"], equal_exposure=kde["equal_exposure"])
             fitted = reconstruct_inverse_saltykov(estimate, outer_edge_mm=reconstruction["edges_mm"][-1],
                                                   cell_count=len(reconstruction["centers_mm"]))
+            if not np.array_equal(fitted.operator.edges_mm, np.asarray(reconstruction["edges_mm"])):
+                raise ValueError("sensitivity reconstruction does not reproduce the captured grid")
             indices = [index for index, value in enumerate(fitted.final_3d_per_mm3_per_mm_radius)
                        if value is not None and reconstruction["final_3d"][index] is not None]
             if not indices:

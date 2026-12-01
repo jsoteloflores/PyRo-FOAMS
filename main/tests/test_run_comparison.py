@@ -5,6 +5,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from main.core.inverse_saltykov import reconstruct_inverse_saltykov
@@ -16,6 +17,7 @@ from main.core.run_comparison import (
 from main.examples.compare_saved_runs import (
     _original_selected_rows,
     _read_bundle,
+    _sensitivity,
     _verified_boundaries,
     _verify_common,
     compare,
@@ -107,6 +109,14 @@ class TestSavedRunComparison(unittest.TestCase):
         boundaries.write_text(json.dumps(document), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "overlapping"):
             _verified_boundaries(boundaries, original, selected)
+
+    def test_sensitivity_rejects_changed_grid(self):
+        inverse = _read_bundle(self.inverse, self.ids["inverse_radius"], "inverse_radius")
+        native = inverse["method"]["native"]
+        changed = SimpleNamespace(operator=SimpleNamespace(edges_mm=[value * 1.01 for value in native["reconstruction"]["edges_mm"]]))
+        with patch("main.examples.compare_saved_runs.reconstruct_inverse_saltykov", return_value=changed):
+            rows = _sensitivity(native["kde"], native["reconstruction"], 0.004, "Synthetic test")
+        self.assertTrue(all(row["status"] == "unavailable" and "captured grid" in row["reason"] for row in rows))
 
     def test_generated_matlab_catalog_replays_saved_original(self):
         catalog_path = self.root / "synthetic-matlab-catalog.json"
