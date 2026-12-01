@@ -70,14 +70,16 @@ Primary action is **Continue to analysis** and is disabled when required current
 
 ### Analysis stage
 
-Method choices remain explicit: **Original FOAMS 1.0.5**, **Modern analysis**, and **Compare methods**. Output intent is explicit:
+Method choices remain explicit: **Original FOAMS 1.0.5**, **PyRo binned spherical analysis**, and **Compare methods**. Output intent is explicit:
 
 - **2D measurements and size distribution**
 - **Include 3D size distribution**
 
-For Modern (and the Modern side of Compare), 3D intent maps to the existing reconstruction setting and still requires explicit upper-tail assumption consent. Original keeps its existing built-in 3D conversion path and 2D outputs; no new kernel switch is introduced.
+For PyRo binned spherical analysis (and the binned side of Compare), 3D intent maps to the existing reconstruction setting and still requires explicit upper-tail assumption consent. Original keeps its existing built-in 3D conversion path and 2D outputs; no new kernel switch is introduced.
 
-When multiple resolutions are included for Modern, **Review selection** is relabeled **Review image ranges**, and run validation reports explicit guidance when assignments are missing.
+When multiple resolutions are included for the binned method, **Review selection** is relabeled **Review image ranges**, and run validation reports explicit guidance when assignments are missing.
+
+Legacy saved setups and historical runs that used the prior **Modern analysis** label still resolve to the same binned algorithm and scientific outputs.
 
 ### Results stage
 
@@ -87,6 +89,23 @@ After a successful explicit run, the plot opens automatically:
 - Otherwise 2D distribution graph.
 
 Results stage keeps run identity/provenance behavior from Briefs 22-24a, including saved-run selection, immutable history, and graph/export metadata identity.
+
+## Stable navigation and method identity (Brief 26)
+
+Stage transitions are owned by three explicit events only: the stage buttons/selector, a successful run completion, and saved-run selection. Switching result tabs, the 200 ms input watcher, graph option changes and idle callbacks never change the stage, tab, selected run or zoom. Inputs readiness refreshes only while the Inputs stage is shown. Both stage panels live in one fixed container, so method changes, cancellation and history loads no longer pack relative to hidden method-specific controls.
+
+After a successful run the requested graph opens and stays selected: 3D when requested and available, otherwise 2D with the status note **Requested 3D unavailable; showing 2D**. A run in which every method failed stays on Analysis with field-level feedback and never displays another run's curve. Multi-resolution binned runs without source-group assignments report **Review image ranges** beside the source-range field.
+
+Display names are centralized in `main/gui/sample_analysis.py` (`METHOD_LABELS`, mode aliases):
+
+| Method key | Selector / legend | 3D result |
+| --- | --- | --- |
+| `legacy` | Original FOAMS 1.0.5 | Original FOAMS 3D conversion |
+| `modern` | PyRo binned spherical analysis | PyRo binned spherical reconstruction (`spherical_upper_edge_triangular_v1`) |
+
+Compare names both participants in its summary and per-method provenance. "Inverse Saltykov (Jeppsson et al.)" is reserved for the future implemented estimator and is not used. Saved setups and run records keep the stored preset token `Modern analysis`, so older projects, run payloads, scientific identifiers and canonical CSV headers are unchanged; the UI maps that token to the new display name.
+
+Exports remain tied to the selected record. Example (binned run, exported `distributions.csv`): run `bf61f83a…`, method `modern`, `row_ordinal` 3, group-1 bin 1, `plot_diameter_mm` 0.031622776601683798 and `na_per_mm2` 69.444444444444443 match the saved record exactly; with micrometre display and **Match display units**, the graph shows 31.62 µm and 6.944e-05 µm^-2.
 
 ## Current limitations
 

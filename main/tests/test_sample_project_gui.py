@@ -548,7 +548,7 @@ class TestLiveSampleProjectGui(unittest.TestCase):
                     "legacy": legacy if mode.startswith("Original") else None,
                     "modern": modern if mode == "Modern analysis" else None}
                 window = sample_analysis.SampleAnalysisWorkspace(self.root, project, snapshot)
-                self.assertEqual(window.modeVar.get(), mode)
+                self.assertEqual(window.modeVar.get(), sample_analysis.SampleAnalysisWorkspace._mode_label(mode))
                 self.assertIsNone(window._displayed_request)
                 self.assertFalse(window._successful_results)
                 self.assertIsNone(project.analysis_setup["modern" if mode.startswith("Original") else "legacy"])
@@ -582,8 +582,9 @@ class TestLiveSampleProjectGui(unittest.TestCase):
                 self.assertEqual(restored.analysis_setup["schema"], 2)
                 if mode == "Modern analysis":
                     self.assertIsNone(restored.analysis_setup["modern"]["max_reliable_mm"])
+                self.assertEqual(restored.analysis_setup["mode"], mode)
                 reopened = sample_analysis.SampleAnalysisWorkspace(self.root, restored, create_analysis_snapshot(restored))
-                self.assertEqual(reopened.modeVar.get(), mode)
+                self.assertEqual(reopened.modeVar.get(), sample_analysis.SampleAnalysisWorkspace._mode_label(mode))
                 self.assertIsNone(reopened._displayed_request)
                 self.assertFalse(reopened._successful_results)
                 reopened._on_close()
@@ -620,6 +621,9 @@ class TestLiveSampleProjectGui(unittest.TestCase):
         run()
         self.assertEqual(window.statusVar.get(), "Modern run complete")
         modern_a = window._displayed_envelopes[0]
+        window.plotTypeVar.set(sample_analysis.NA_PLOT)
+        window.plotTypeSelector.event_generate("<<ComboboxSelected>>")
+        self.root.update()
         table_a = table()
         curves_a = [(line.get_label(), line.get_xdata().copy(), line.get_ydata().copy()) for line in window.plotAxes.lines]
         label_a = next(label for label, envelope in window._successful_results.items() if envelope is modern_a)
@@ -641,8 +645,9 @@ class TestLiveSampleProjectGui(unittest.TestCase):
                 self.assertEqual(len(window._displayed_envelopes), int(not legacy_fails) + int(not modern_fails))
                 self.assertTrue(all(envelope.request is request_b for envelope in window._displayed_envelopes))
                 self.assertEqual(request_b.snapshot.images[0].mm_per_px, 0.004)
-                for fails, method, label in ((legacy_fails, "legacy", "Original"), (modern_fails, "modern", "Modern")):
-                    self.assertIn(f"{method}: {'failed' if fails else 'success'}", window.resultProvenanceVar.get())
+                for fails, method, label in ((legacy_fails, "legacy", sample_analysis.MODE_ORIGINAL),
+                                             (modern_fails, "modern", sample_analysis.MODE_BINNED)):
+                    self.assertIn(f"{label}: {'failed' if fails else 'success'}", window.resultProvenanceVar.get())
                     method_rows = [row for row in table() if row[0].startswith(label)]
                     legends = [line.get_label() for line in window.plotAxes.lines if line.get_label().startswith(label)]
                     if fails:
@@ -1416,7 +1421,7 @@ class TestLiveSampleProjectGui(unittest.TestCase):
         modern_record = project.analysis_runs[-1]
         window.inverseGraphButton.invoke()
         self.root.update()
-        line = next(line for line in window.plotAxes.lines if line.get_label() == "Modern spherical 3D reconstruction")
+        line = next(line for line in window.plotAxes.lines if line.get_label() == "PyRo binned spherical reconstruction")
         np.testing.assert_array_equal(line.get_xdata(), modern.reconstruction_result.operator.representative_diameters_mm)
         np.testing.assert_array_equal(line.get_ydata(), modern.reconstruction_result.signed_nv_per_mm3)
         self._capture_owned_window(window, "analysis-24-modern-inverse.png")
@@ -1477,10 +1482,10 @@ class TestLiveSampleProjectGui(unittest.TestCase):
                 window.plotScaleVar.set("Linear Y")
                 window._graph_option_changed("Y axis")
                 self.assertEqual(window.plotAxes.get_yscale(), "linear")
-                self.assertIn("Modern", window._plotted_metadata["caption"])
+                self.assertIn(sample_analysis.MODE_BINNED, window._plotted_metadata["caption"])
                 with patch("main.gui.sample_analysis.filedialog.asksaveasfilename", return_value=str(root / "na.svg")):
                     window.saveGraphButton.invoke()
-                self.assertIn("Modern", (root / "na.svg").read_text(encoding="utf-8"))
+                self.assertIn(sample_analysis.MODE_BINNED, (root / "na.svg").read_text(encoding="utf-8"))
             window._on_close()
 
     def test_display_units_structured_inputs_and_density_identity(self):
@@ -1520,7 +1525,7 @@ class TestLiveSampleProjectGui(unittest.TestCase):
         enter(window.originalRangeEditor.numbers[1], "20")
         self.assertEqual(window._parse_legacy_config().manual_ranges, (("group-1", 0.01, 0.02),))
         self.assertIn("third.png", window.originalRangeEditor.groupSelectors[0].get())
-        window.methodPresetSelector.set("Modern analysis")
+        window.methodPresetSelector.set(sample_analysis.MODE_BINNED)
         window.classModeSelector.set("Custom classes")
         self.root.update()
         editor = window.classEditor
@@ -1592,7 +1597,7 @@ class TestLiveSampleProjectGui(unittest.TestCase):
         window.inverseGraphButton.invoke()
         expected = window._latest_modern.reconstruction_result
         self.assertTrue(any(value != 0 for value in expected.signed_nv_per_mm3))
-        line = next(line for line in window.plotAxes.lines if line.get_label() == "Modern spherical 3D reconstruction")
+        line = next(line for line in window.plotAxes.lines if line.get_label() == "PyRo binned spherical reconstruction")
         np.testing.assert_array_equal(line.get_ydata(), expected.signed_nv_per_mm3)
         np.testing.assert_allclose(line.get_xdata(), np.array(expected.operator.representative_diameters_mm) * 1000)
         with contextlib.ExitStack() as mocks:
@@ -1607,7 +1612,7 @@ class TestLiveSampleProjectGui(unittest.TestCase):
                 self.assertEqual(record.payload, payload)
                 self.assertEqual(window.modernGeometricStartVar.get(), "0.010000000000000002")
                 self.assertEqual(window._committed_fields["geometric_step"][1].text.get(), "unfinished pending hidden edit")
-                line = next(line for line in window.plotAxes.lines if line.get_label() == "Modern spherical 3D reconstruction")
+                line = next(line for line in window.plotAxes.lines if line.get_label() == "PyRo binned spherical reconstruction")
                 np.testing.assert_array_equal(line.get_ydata(), expected.signed_nv_per_mm3)
             window.plotDensityUnitsVar.set("Match display units")
             window._graph_option_changed("Density units")
@@ -1615,7 +1620,7 @@ class TestLiveSampleProjectGui(unittest.TestCase):
             data = record.data()
             data["methods"][0]["native"]["reconstruction"]["signed_nv_per_mm3"] = [1e9, 2e9]
             window._render_inverse_graph(data)
-            line = next(line for line in window.plotAxes.lines if line.get_label() == "Modern spherical 3D reconstruction")
+            line = next(line for line in window.plotAxes.lines if line.get_label() == "PyRo binned spherical reconstruction")
             np.testing.assert_allclose(line.get_ydata(), [1, 2])
             self.assertEqual(window._plotted_metadata["display_units"]["N_V"], MICROMETRES + "^-3")
             self.assertEqual(window._plotted_metadata["series"][0]["points"][0]["signed_nv_per_mm3"], 1e9)
@@ -1667,6 +1672,11 @@ class TestLiveSampleProjectGui(unittest.TestCase):
         window = sample_analysis.SampleAnalysisWorkspace(self.root, project, create_analysis_snapshot(project))
         self.root.update()
 
+        def idle(cycles=4):
+            deadline = time.monotonic() + cycles * 0.2 + 0.1
+            self._wait_until(lambda: time.monotonic() >= deadline, self.root)
+
+        idle()
         self.assertEqual(window.stageVar.get(), "Inputs")
         self.assertEqual(window.stagePrimaryButton.cget("text"), "Continue to analysis")
         self.assertEqual(str(window.stagePrimaryButton.cget("state")), "normal")
@@ -1687,13 +1697,20 @@ class TestLiveSampleProjectGui(unittest.TestCase):
         self.assertEqual(str(window.stagePrimaryButton.cget("state")), "normal")
 
         window.stagePrimaryButton.invoke()
-        self.root.update()
+        idle()
         self.assertEqual(window.stageVar.get(), "Analysis")
         self.assertEqual(window.stagePrimaryButton.cget("text"), "Run analysis")
 
-        window.modeVar.set("Modern analysis")
+        window.modeVar.set(sample_analysis.MODE_BINNED)
+        self.root.update()
         window.modernMinDetectableVar.set("0.001")
         window.modernEdgesVar.set("0.001,0.01,0.1")
+        window.runButton.invoke()
+        self._wait_until(lambda: not window._busy, self.root)
+        self.assertIn("Review image ranges", window._modern_feedback["segments"].cget("text"))
+        self.assertEqual(window.stageVar.get(), "Analysis")
+        before = len(project.analysis_runs)
+        window.modernSegmentsVar.set("group-2:0:1;group-1:1:2")
         window.outputIntentVar.set("Include 3D size distribution")
         window.modernUpperTailVar.set(True)
         self.assertTrue(window.modernReconstructVar.get())
@@ -1704,6 +1721,29 @@ class TestLiveSampleProjectGui(unittest.TestCase):
         self.assertEqual(window.stageVar.get(), "Results")
         self.assertEqual(window.plotTypeVar.get(), sample_analysis.NV_PLOT)
         self.assertEqual(window.resultsNotebook.select(), str(window._plot_frame))
+        self.assertEqual(len(project.analysis_runs), before + 1)
+        run_id = project.analysis_runs[-1].run_id
+        reconstruction = window._latest_modern.reconstruction_result
+        line = next(line for line in window.plotAxes.lines if line.get_label() == "PyRo binned spherical reconstruction")
+        np.testing.assert_array_equal(line.get_ydata(), reconstruction.signed_nv_per_mm3)
+
+        with contextlib.ExitStack() as mocks:
+            for function in ("prepare_legacy_analysis", "prepare_modern_analysis", "analyze_legacy_prepared", "analyze_modern_prepared"):
+                mocks.enter_context(patch("main.gui.sample_analysis." + function, side_effect=AssertionError("presentation invoked science")))
+            idle()
+            window.resultsNotebook.select(window.distributionTable.master)
+            idle()
+            self.assertEqual(window.resultsNotebook.select(), str(window.distributionTable.master))
+            window.resultsNotebook.select(window._plot_frame)
+            window.plotScaleVar.set("Log Y")
+            window._graph_option_changed("Y axis")
+            idle()
+            self.assertEqual(window.stageVar.get(), "Results")
+            self.assertEqual(window.resultsNotebook.select(), str(window._plot_frame))
+            self.assertEqual(window.plotTypeVar.get(), sample_analysis.NV_PLOT)
+            self.assertEqual(window.plotScaleVar.get(), "Log Y")
+            self.assertEqual(window._plotted_metadata["run_id"], run_id)
+            self.assertEqual(len(project.analysis_runs), before + 1)
 
         window.stageBackButton.invoke()
         self.root.update()
@@ -1715,6 +1755,7 @@ class TestLiveSampleProjectGui(unittest.TestCase):
         self.assertEqual(window.statusVar.get(), "Modern run complete", window.resultsText.get("1.0", "end"))
         self.assertEqual(window.stageVar.get(), "Results")
         self.assertEqual(window.plotTypeVar.get(), sample_analysis.NA_PLOT)
+        self.assertEqual(len(project.analysis_runs), before + 2)
         window._on_close()
 
     def _assert_workspace_controls_fit(self, width, height, artifact_dir, font_scale):
@@ -2040,8 +2081,8 @@ class TestLiveSampleProjectGui(unittest.TestCase):
                 compare_error.assert_not_called()
             compare_text = analysis_window.resultsText.get("1.0", "end")
             self.assertIn("Compare methods", compare_text)
-            self.assertIn("Legacy path:", compare_text)
-            self.assertIn("Modern path:", compare_text)
+            self.assertIn(sample_analysis.MODE_ORIGINAL + " path:", compare_text)
+            self.assertIn(sample_analysis.MODE_BINNED + " path:", compare_text)
             self._checkpoint("analyze-included")
 
             with patch.object(preprocessing.filedialog, "askdirectory", return_value=str(project_path)):

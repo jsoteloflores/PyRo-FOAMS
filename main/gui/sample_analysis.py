@@ -70,6 +70,23 @@ _PERIMETER_ID_TO_LABEL = {
 }
 _PERIMETER_LABEL_TO_ID.update({label: profile for profile, label in _PERIMETER_ID_TO_LABEL.items()})
 
+MODE_ORIGINAL = "Original FOAMS 1.0.5"
+MODE_BINNED = "PyRo binned spherical analysis"
+MODE_COMPARE = "Compare methods"
+MODE_LEGACY_BINNED = "Modern analysis"
+
+_MODE_ALIASES = {
+    MODE_ORIGINAL: MODE_ORIGINAL,
+    MODE_BINNED: MODE_BINNED,
+    MODE_COMPARE: MODE_COMPARE,
+    MODE_LEGACY_BINNED: MODE_BINNED,
+}
+
+METHOD_LABELS = {
+    "legacy": MODE_ORIGINAL,
+    "modern": MODE_BINNED,
+}
+
 
 class SampleAnalysisWorkspace(tk.Toplevel):
     """Integrated sample-analysis workspace for Original, Modern, and Compare paths."""
@@ -139,8 +156,9 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self._graph_refreshing = False
         self._syncing_output_intent = False
         self._input_table_signature = None
+        self._applied_stage = None
 
-        self.modeVar = tk.StringVar(value="Original FOAMS 1.0.5")
+        self.modeVar = tk.StringVar(value=MODE_ORIGINAL)
         self.minimumDiameterVar = tk.StringVar(value="2.0")
         self.perimeterProfileVar = tk.StringVar(value=_PERIMETER_ID_TO_LABEL[FOAMS105_PERIMETER_PROFILE_CURRENT])
         self.selectionModeVar = tk.StringVar(value="autosmart")
@@ -237,7 +255,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self._method_header.grid(row=0, column=1, padx=6)
         ttk.Label(self._method_header, text="Method").pack(side="left", padx=3)
         self.methodPresetSelector = ttk.Combobox(self._method_header, textvariable=self.modeVar,
-            values=("Original FOAMS 1.0.5", "Modern analysis", "Compare methods"), state="readonly", width=24)
+            values=(MODE_ORIGINAL, MODE_BINNED, MODE_COMPARE), state="readonly", width=30)
         self.methodPresetSelector.pack(side="left")
         self._units_header = ttk.Frame(summary)
         self._units_header.grid(row=0, column=2)
@@ -450,7 +468,9 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self.resultProvenanceLabel.bind("<Configure>", self._queue_layout)
 
     def _build_method_settings(self, controls):
-        self.inputsStage = ttk.LabelFrame(controls, text="Inputs - confirm accepted snapshots", padding=(6, 4))
+        self._stageHost = ttk.Frame(controls)
+        self._stageHost.pack(fill="x")
+        self.inputsStage = ttk.LabelFrame(self._stageHost, text="Inputs - confirm accepted snapshots", padding=(6, 4))
         self.inputsStage.pack(fill="x", pady=(0, 6))
         self.inputsTable = ttk.Treeview(self.inputsStage, columns=("name", "included", "accepted", "calibration", "status"),
             show="headings", height=5)
@@ -466,7 +486,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
 
         self.readinessLabel = ttk.Label(controls, text="Accepted masks; choose method inputs, then Run analysis", wraplength=680)
         self.readinessLabel.pack(fill="x", pady=(0, 4))
-        self.analysisStage = ttk.LabelFrame(controls, text="Analysis - method and outputs", padding=(6, 4))
+        self.analysisStage = ttk.LabelFrame(self._stageHost, text="Analysis - method and outputs", padding=(6, 4))
         self.analysisStage.pack(fill="x", pady=(0, 6))
         intent = ttk.Frame(self.analysisStage)
         intent.pack(fill="x")
@@ -476,11 +496,11 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             variable=self.outputIntentVar).pack(anchor="w")
         self.outputIntentHelp = ttk.Label(self.analysisStage, justify="left", wraplength=760)
         self.outputIntentHelp.pack(fill="x", pady=(4, 0))
-        self.originalSettingsToggle = ttk.Button(controls, text="Original settings", command=lambda: self._toggle_method_section("legacy"))
+        self.originalSettingsToggle = ttk.Button(controls, text=MODE_ORIGINAL + " settings", command=lambda: self._toggle_method_section("legacy"))
         self.originalSettingsToggle.pack(anchor="w")
         self.originalSettings = ttk.Frame(controls, padding=(0, 4))
         self.originalSettings.pack(fill="x")
-        self.modernSettingsToggle = ttk.Button(controls, text="Modern settings", command=lambda: self._toggle_method_section("modern"))
+        self.modernSettingsToggle = ttk.Button(controls, text=MODE_BINNED + " settings", command=lambda: self._toggle_method_section("modern"))
         self.modernSettingsToggle.pack(anchor="w")
         self.modernSettings = ttk.Frame(controls, padding=(0, 4))
         self.modernSettings.pack(fill="x")
@@ -651,7 +671,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
     def _save_presentation(self):
         previous = normalize_analysis_setup(self.project.analysis_setup)
         if not previous:
-            previous = {"schema": 2, "mode": self.modeVar.get(), "legacy": {}, "modern": {}}
+            previous = {"schema": 2, "mode": self._mode_storage_value(self.modeVar.get()), "legacy": {}, "modern": {}}
         previous["presentation"] = {"length_unit": self._display_unit, "density_units": self.plotDensityUnitsVar.get()}
         self.project.analysis_setup = previous
         if self._mark_unsaved is not None:
@@ -661,7 +681,8 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         requested = normalized_unit(self.displayUnitVar.get())
         self._invalidate_pending_graph_history()
         self.displayUnitVar.set(self._display_unit)
-        active = ("legacy", "modern") if self.modeVar.get() == "Compare methods" else ("modern" if self.modeVar.get() == "Modern analysis" else "legacy",)
+        mode = self._mode_label(self.modeVar.get())
+        active = ("legacy", "modern") if mode == MODE_COMPARE else ("modern" if mode == MODE_BINNED else "legacy",)
         numbers = [number for key, (method, number) in self._committed_fields.items() if method in active and self._field_applicable(key)]
         if "legacy" in active and self.selectionModeVar.get() == "manual":
             numbers += self.originalRangeEditor.numbers
@@ -730,9 +751,9 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self._settings_visibility()
 
     def _settings_visibility(self, *_args):
-        mode = self.modeVar.get()
-        original = mode in ("Original FOAMS 1.0.5", "Compare methods")
-        modern = mode in ("Modern analysis", "Compare methods")
+        mode = self._mode_label(self.modeVar.get())
+        original = mode in (MODE_ORIGINAL, MODE_COMPARE)
+        modern = mode in (MODE_BINNED, MODE_COMPARE)
         self._syncing_output_intent = True
         try:
             if modern:
@@ -741,25 +762,25 @@ class SampleAnalysisWorkspace(tk.Toplevel):
                 self.outputIntentVar.set("Include 3D size distribution" if self.outputIntentVar.get() == "Include 3D size distribution" else "2D measurements and size distribution")
         finally:
             self._syncing_output_intent = False
-        if mode == "Original FOAMS 1.0.5":
+        if mode == MODE_ORIGINAL:
             self.outputIntentHelp.configure(text="Original FOAMS includes its built-in 3D conversion path and also provides 2D outputs.")
-        elif mode == "Compare methods":
+        elif mode == MODE_COMPARE:
             self.outputIntentHelp.configure(text=("Compare runs both methods independently. If Modern 3D is not requested, "
-                "Original 3D remains available but is not shown as a two-method 3D comparison."))
+                "Original FOAMS 3D conversion remains available but is not shown as a two-method 3D comparison."))
         else:
-            self.outputIntentHelp.configure(text=("Modern 3D maps to the existing reconstruction setting and requires explicit upper-tail assumption consent. "
+            self.outputIntentHelp.configure(text=("3D maps to the existing PyRo binned spherical reconstruction setting and requires explicit upper-tail assumption consent. "
                 "No reconstruction runs until the required settings are valid."))
         for widget in (self.originalSettings, self.modernSettings, self.originalSettingsToggle, self.modernSettingsToggle):
             widget.pack_forget()
         if original:
-            if mode == "Compare methods":
+            if mode == MODE_COMPARE:
                 self.originalSettingsToggle.pack(fill="x")
-            if mode != "Compare methods" or self._method_expanded["legacy"]:
+            if mode != MODE_COMPARE or self._method_expanded["legacy"]:
                 self.originalSettings.pack(fill="x")
         if modern:
-            if mode == "Compare methods":
+            if mode == MODE_COMPARE:
                 self.modernSettingsToggle.pack(fill="x")
-            if mode != "Compare methods" or self._method_expanded["modern"]:
+            if mode != MODE_COMPARE or self._method_expanded["modern"]:
                 self.modernSettings.pack(fill="x")
         for method, rows in self._method_rows.items():
             for _key, row in rows:
@@ -776,10 +797,10 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         if self._advanced_original_open:
             self.advancedOriginalSettings.pack(fill="x")
         self.advancedOriginalButton.pack_forget()
-        self.advancedOriginalButton.pack(anchor="w", pady=4, before=self.advancedOriginalSettings if self._advanced_original_open else None)
+        self.advancedOriginalButton.pack(anchor="w", pady=4)
         for widget in (self.detectionHelp, self.modernReconstructionCheck):
             widget.pack_forget()
-        self.detectionHelp.pack(fill="x", before=self.settingRows["edges"])
+        self.detectionHelp.pack(fill="x")
         self.modernReconstructionCheck.pack(anchor="w", pady=4)
         self.modernUpperTailCheck.pack_forget()
         if self.modernReconstructVar.get():
@@ -829,7 +850,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self._plot_controls = []
         for label, variable, values, width in (
             ("Plot type", self.plotTypeVar, (NA_PLOT, NV_PLOT), 52),
-            ("Method", self.plotMethodVar, ("All methods", "Original", "Modern"), 14),
+            ("Method", self.plotMethodVar, ("All methods", METHOD_LABELS["legacy"], METHOD_LABELS["modern"]), 30),
             ("Series", self.plotStageVar, ("All series", "Prepared", "Selected"), 12),
             ("Y axis", self.plotScaleVar, ("Linear Y", "Log Y"), 10),
             ("Diameter", self.plotXAxisVar, ("Log diameter", "Linear diameter"), 16),
@@ -907,7 +928,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
 
     def _show_graph_settings(self):
         self._set_setup_visible(True)
-        self.modeVar.set("Modern analysis" if self.modeVar.get() != "Compare methods" else "Compare methods")
+        self.modeVar.set(MODE_BINNED if self._mode_label(self.modeVar.get()) != MODE_COMPARE else MODE_COMPARE)
         self._method_expanded["modern"] = True
         self._advanced_modern_open = True
         self._settings_visibility()
@@ -973,7 +994,8 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         plotted = []
         all_omitted = {"invalid_diameter": 0, "unavailable": 0, "zero": 0, "negative": 0}
         for item in series:
-            if self.plotMethodVar.get() != "All methods" and item["method_id"] != ("legacy" if self.plotMethodVar.get() == "Original" else "modern"):
+            filter_method = self._plot_method_filter_to_id(self.plotMethodVar.get())
+            if filter_method is not None and item["method_id"] != filter_method:
                 continue
             points, omitted = visible_points(item["points"], log_x=log_x, log_y=log_y)
             for key, count in omitted.items():
@@ -984,7 +1006,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             negatives = [point for point in points if point["signed_nv_per_mm3"] < 0]
             if negatives:
                 self.plotAxes.plot([point["diameter_mm"] * length_factor for point in negatives], [point["signed_nv_per_mm3"] * density_factor for point in negatives],
-                                   color="#bb2638", marker="x", linestyle="none", label=("Original" if item["method_id"] == "legacy" else "Modern") + " signed negative values")
+                                   color="#bb2638", marker="x", linestyle="none", label=METHOD_LABELS[item["method_id"]] + " signed negative values")
             plotted.append({**item, "omitted": omitted, "displayed_points": [
                 {"row_ordinal": point["row_ordinal"], "diameter": point["diameter_mm"] * length_factor,
                  "number_density": point["signed_nv_per_mm3"] * density_factor} for point in points]})
@@ -1060,8 +1082,6 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self._queue_layout()
 
     def _results_tab_changed(self, _event=None) -> None:
-        if self.resultsNotebook.index("current") >= 0:
-            self.stageVar.set("Results")
         if self.resultsNotebook.select() == str(self._plot_frame) and not self._plot_entered:
             self._plot_entered = True
             self._set_setup_visible(False)
@@ -1107,12 +1127,13 @@ class SampleAnalysisWorkspace(tk.Toplevel):
     def _save_current_setup(self) -> None:
         try:
             for key, (method, number) in self._committed_fields.items():
-                if self._field_applicable(key) and (self.modeVar.get() == "Compare methods" or
-                        (method == "modern") == (self.modeVar.get() == "Modern analysis")):
+                mode = self._mode_label(self.modeVar.get())
+                if self._field_applicable(key) and (mode == MODE_COMPARE or
+                        (method == "modern") == (mode == MODE_BINNED)):
                     number.commit()
-            if self.modeVar.get() != "Original FOAMS 1.0.5" and self.modernClassModeVar.get() == "Custom classes":
+            if not self._mode_has_original(self.modeVar.get()) and self.modernClassModeVar.get() == "Custom classes":
                 self.classEditor.commit()
-            if self.modeVar.get() != "Modern analysis" and self.selectionModeVar.get() == "manual":
+            if not self._mode_has_binned(self.modeVar.get()) and self.selectionModeVar.get() == "manual":
                 self.originalRangeEditor.commit()
             self._save_setup(self.modeVar.get(), None, None)
             self.statusVar.set("Setup saved; no calculation performed")
@@ -1128,7 +1149,8 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         if not setup:
             return
         mode = setup.get("mode")
-        if mode in ("Original FOAMS 1.0.5", "Modern analysis", "Compare methods"):
+        mode = self._mode_label(str(mode))
+        if mode in (MODE_ORIGINAL, MODE_BINNED, MODE_COMPARE):
             self.modeVar.set(mode)
         legacy = setup.get("legacy", {}) if isinstance(setup.get("legacy"), dict) else {}
         modern = setup.get("modern", {}) if isinstance(setup.get("modern"), dict) else {}
@@ -1203,6 +1225,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
                     elif name != "classes" and all(isinstance(row, list) and len(row) == 3 and all(isinstance(value, str) for value in row) for row in values):
                         setattr(editor, target, [tuple(tk.StringVar(editor, value=value) for value in row) for row in values])
                     editor._draw()
+        self.modeVar.set(self._mode_label(self.modeVar.get()))
         self.statusVar.set("Saved setup restored; no completed calculation restored")
         missing = set(setup.get("referenced_images", ())) - {image.image_id for image in self.project.images}
         if missing:
@@ -1219,6 +1242,33 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         text = "Sample: " + name
         if self.snapshotSummary.cget("text") != text:
             self.snapshotSummary.configure(text=text)
+
+    @staticmethod
+    def _mode_label(value: str) -> str:
+        return _MODE_ALIASES.get(value, value)
+
+    @classmethod
+    def _mode_storage_value(cls, value: str) -> str:
+        mode = cls._mode_label(value)
+        return MODE_LEGACY_BINNED if mode == MODE_BINNED else mode
+
+    @classmethod
+    def _mode_has_original(cls, value: str) -> bool:
+        return cls._mode_label(value) in (MODE_ORIGINAL, MODE_COMPARE)
+
+    @classmethod
+    def _mode_has_binned(cls, value: str) -> bool:
+        return cls._mode_label(value) in (MODE_BINNED, MODE_COMPARE)
+
+    @staticmethod
+    def _plot_method_filter_to_id(value: str) -> Optional[str]:
+        if value == "All methods":
+            return None
+        if value == METHOD_LABELS["legacy"]:
+            return "legacy"
+        if value == METHOD_LABELS["modern"]:
+            return "modern"
+        return None
 
     def _current_input_problem(self):
         included = [image for image in self.project.images if image.analysis_included]
@@ -1239,33 +1289,39 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         if stage not in ("Inputs", "Analysis", "Results"):
             stage = "Inputs"
             self.stageVar.set(stage)
-        self.inputsStage.pack_forget()
-        self.analysisStage.pack_forget()
-        if stage == "Inputs":
-            self.inputsStage.pack(fill="x", pady=(0, 6), before=self.readinessLabel)
-        elif stage == "Analysis":
-            self.analysisStage.pack(fill="x", pady=(0, 6), before=self.originalSettingsToggle)
-        else:
-            self.resultsNotebook.select(self._overview_frame)
+        if stage != self._applied_stage:
+            self.inputsStage.pack_forget()
+            self.analysisStage.pack_forget()
+            if stage == "Inputs":
+                self.inputsStage.pack(fill="x", pady=(0, 6))
+                self._set_setup_visible(True)
+            elif stage == "Analysis":
+                self.analysisStage.pack(fill="x", pady=(0, 6))
+                self._set_setup_visible(True)
+            else:
+                self._set_setup_visible(False)
+            self._applied_stage = stage
 
         problem = self._current_input_problem()
+        locked = self._busy or self._history_loading or self._exporting
         if stage == "Inputs":
             self.stageGuideLabel.configure(text="Inputs: confirm included accepted snapshots, calibration, and readiness before analysis.")
             self.stagePrimaryButton.configure(text="Continue to analysis", command=lambda: self.stageVar.set("Analysis"),
-                state="disabled" if problem else "normal")
+                state="disabled" if problem or locked else "normal")
             self.stageBackButton.configure(text="Back to preparation", command=self._on_close)
             if problem and self.statusVar.get() in ("Ready", "Current inputs unavailable; saved history remains accessible"):
                 self.statusVar.set(problem)
         elif stage == "Analysis":
             self.stageGuideLabel.configure(text="Analysis: choose method and output intent, then run once when ready.")
             self.stagePrimaryButton.configure(text="Run analysis", command=self._run_analysis,
-                state="disabled" if self._busy else "normal")
+                state="disabled" if locked else "normal")
             self.stageBackButton.configure(text="Back to inputs", command=lambda: self.stageVar.set("Inputs"))
         else:
             self.stageGuideLabel.configure(text="Results: inspect the selected run, then export results or adjust analysis.")
             self.stagePrimaryButton.configure(text="Export results", command=self._export_run,
-                state="disabled" if self._busy or self._exporting else "normal")
+                state="disabled" if locked else "normal")
             self.stageBackButton.configure(text="Adjust analysis", command=lambda: self.stageVar.set("Analysis"))
+        self.stageBackButton.configure(state="disabled" if locked else "normal")
         self._refresh_input_stage_table()
 
     def _refresh_input_stage_table(self) -> None:
@@ -1329,7 +1385,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         if self._syncing_output_intent:
             return
         include_3d = self.outputIntentVar.get() == "Include 3D size distribution"
-        if self.modeVar.get() in ("Modern analysis", "Compare methods"):
+        if self._mode_has_binned(self.modeVar.get()):
             self.modernReconstructVar.set(include_3d)
         self._settings_visibility()
 
@@ -1425,16 +1481,18 @@ class SampleAnalysisWorkspace(tk.Toplevel):
 
     def _parse_and_snapshot(self):
         mode = self.modeVar.get()
-        if mode not in ("Original FOAMS 1.0.5", "Modern analysis", "Compare methods"):
+        mode = self._mode_label(mode)
+        if mode not in (MODE_ORIGINAL, MODE_BINNED, MODE_COMPARE):
             raise SampleAnalysisError("unsupported method preset")
-        legacy_cfg = self._parse_legacy_config() if mode in ("Original FOAMS 1.0.5", "Compare methods") else None
-        modern_cfg = self._parse_modern_config() if mode in ("Modern analysis", "Compare methods") else None
+        legacy_cfg = self._parse_legacy_config() if mode in (MODE_ORIGINAL, MODE_COMPARE) else None
+        modern_cfg = self._parse_modern_config() if mode in (MODE_BINNED, MODE_COMPARE) else None
         snapshot = create_analysis_snapshot(self.project)
         self.snapshot = snapshot
         self._refresh_summary_banner()
         return mode, snapshot, legacy_cfg, modern_cfg
 
     def _save_setup(self, mode: str, legacy_cfg: Optional[LegacyRunConfig], modern_cfg: Optional[ModernRunConfig]) -> None:
+        mode = SampleAnalysisWorkspace._mode_storage_value(mode)
         previous = normalize_analysis_setup(self.project.analysis_setup)
         payload = {
             "schema": 2,
@@ -1496,7 +1554,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             self.statusVar.set("Settings changed - rerun required; previous result retained")
         self._refresh_result_provenance()
         if hasattr(self, "readinessLabel"):
-            modern = self.modeVar.get() in ("Modern analysis", "Compare methods")
+            modern = self._mode_has_binned(self.modeVar.get())
             text = self._current_input_problem() or ("Enter the smallest reliably detectable diameter" if modern and not self.modernMinDetectableVar.get().strip()
                 else "Ready for explicit Run analysis; class edits change scientific inputs, display units do not")
             self.readinessLabel.configure(text=text)
@@ -1514,7 +1572,8 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             self.statusVar.set("Inputs changed - rerun required; previous result retained")
         self._refresh_result_provenance()
         self._refresh_input_stage_table()
-        self._refresh_stage_controls()
+        if self.stageVar.get() == "Inputs":
+            self._refresh_stage_controls()
         self._schedule_after(200, self._watch_inputs)
 
     def _method_settings_signature(self, method: str) -> tuple:
@@ -1525,8 +1584,9 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         saved = dict(self._displayed_request.method_settings)
         methods = tuple(envelope.method for envelope in self._displayed_envelopes)
         if not methods:
-            methods = ("legacy", "modern") if self._displayed_request.mode == "Compare methods" else (
-                "modern" if self._displayed_request.mode == "Modern analysis" else "legacy",)
+            mode = self._mode_label(self._displayed_request.mode)
+            methods = ("legacy", "modern") if mode == MODE_COMPARE else (
+                "modern" if mode == MODE_BINNED else "legacy",)
         return any(saved[method] != self._method_settings_signature(method) for method in methods)
 
     def _refresh_result_provenance(self) -> None:
@@ -1544,7 +1604,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             if draft_changed:
                 stale += " | Settings changed"
             self.resultProvenanceVar.set(prefix + stale + " | " + self._selected_saved_run.run_id[:8] + " | "
-                + "; ".join(f"{method['method_id']}: {method['outcome']}" for method in data["methods"]))
+                + "; ".join(f"{METHOD_LABELS.get(method['method_id'], method['method_id'])}: {method['outcome']}" for method in data["methods"]))
             return
         request = self._displayed_request
         if request is None:
@@ -1558,7 +1618,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         elif self._view_settings_stale():
             state += " | Settings changed - rerun required"
         self.resultProvenanceVar.set(f"{state} | {request.request_id[:8]} | "
-            + "; ".join(f"{method}: {status}" for method, status in self._displayed_outcomes))
+            + "; ".join(f"{METHOD_LABELS.get(method, method)}: {status}" for method, status in self._displayed_outcomes))
 
     def _append_request_details(self, request: CapturedAnalysisRequest) -> None:
         saved = self._projection_views.get(request.request_id)
@@ -1566,7 +1626,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             f"Sample: {saved['sample_name'] if saved else self.project.sample_name}",
             f"Captured request: {request.mode} / {request.action}",
             "Methods: Original FOAMS 3D conversion uses the retained FOAMS 1.0.5 histogram/conversion pipeline. "
-            "Modern uses spherical_upper_edge_triangular_v1 with native upper-edge sphere representatives. "
+            "PyRo binned spherical analysis uses spherical_upper_edge_triangular_v1 with native upper-edge sphere representatives. "
             "Neither screen implements the Jeppsson et al. KDE estimator and iterative optimizer (10.1016/j.actamat.2010.09.046).",
             f"Legacy settings: {request.legacy_config!r}", f"Modern settings: {request.modern_config!r}",
             f"Captured editable settings: {request.draft_settings!r}", f"Project: {request.snapshot.project_id}"]
@@ -1577,7 +1637,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         current_id = self._current_view[2].request_id if self._current_view is not None else None
         options = ["Current request"] + [label for label, envelope in self._successful_results.items()
                                          if envelope.request.request_id != current_id]
-        self._saved_labels = {f"Saved #{index + 1} {run.completed_at_utc[:19]} | {run.preset} | "
+        self._saved_labels = {f"Saved #{index + 1} {run.completed_at_utc[:19]} | {self._mode_label(run.preset)} | "
             f"{','.join(run.outcomes)} | {run.run_id[:8]}": run for index, run in enumerate(self.project.analysis_runs)}
         options.extend(self._saved_labels)
         self.resultViewSelector.configure(values=options)
@@ -1607,7 +1667,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self._displayed_envelopes = envelopes
         self._displayed_outcomes = tuple((method, "success" if getattr(result, f"{method}_result") is not None else "failed")
                         for method in ("legacy", "modern")) if kind == "compare" else (
-                        (("modern" if request.mode == "Modern analysis" else "legacy"), "failed") if kind == "failed" else
+                        (("modern" if self._mode_label(request.mode) == MODE_BINNED else "legacy"), "failed") if kind == "failed" else
                         (kind, "prepared" if kind == "prepared" else "success"),)
         self._selected_view_label = self.resultViewVar.get()
         self._refresh_result_provenance()
@@ -1723,7 +1783,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
 
     def _update_shape_minimum(self) -> None:
         if not self._busy:
-            if self.modeVar.get() not in ("Original FOAMS 1.0.5", "Compare methods"):
+            if not self._mode_has_original(self.modeVar.get()):
                 self._show_failure("Shape update", ValueError("Shape minimum updates require the Original method"))
                 return
             self.shapeModeVar.set("updated_minimum")
@@ -1739,14 +1799,14 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         try:
             if not self._input_signature()[2]:
                 raise SampleAnalysisError("Project session changed; reopen analysis from the current project")
-            mode = self.modeVar.get()
-            if action == "suggest" and mode not in ("Original FOAMS 1.0.5", "Compare methods"):
+            mode = self._mode_storage_value(self.modeVar.get())
+            if action == "suggest" and not self._mode_has_original(mode):
                 raise ValueError("Suggest cutoffs requires the Original method")
             snapshot = create_analysis_snapshot(self.project)
             self.snapshot = snapshot
             legacy_cfg = modern_cfg = None
             legacy_error = modern_error = None
-            if mode in ("Original FOAMS 1.0.5", "Compare methods"):
+            if self._mode_has_original(mode):
                 try:
                     if action in ("prepare", "suggest"):
                         legacy_cfg = LegacyRunConfig(minimum_diameter_px=float(self.minimumDiameterVar.get()),
@@ -1760,18 +1820,18 @@ class SampleAnalysisWorkspace(tk.Toplevel):
                     legacy_cfg = replace(legacy_cfg, source_keys=self._source_keys)
                 except Exception as exc:
                     legacy_error = exc
-            if mode in ("Modern analysis", "Compare methods") and action != "suggest":
+            if self._mode_has_binned(mode) and action != "suggest":
                 self._modern_validation()
                 try:
                     if action == "run":
                         scales = {calibration_mm_per_px(image) for image in self.project.images if image.analysis_included and calibration_mm_per_px(image) is not None}
                         if len(scales) > 1 and not self.modernSegmentsVar.get().strip():
-                            raise SampleAnalysisError("Review image ranges before running Modern analysis")
+                            raise SampleAnalysisError("Source-group plan: Review image ranges before running PyRo binned spherical analysis")
                     modern_cfg = self._parse_modern_config()
                 except Exception as exc:
                     modern_error = exc
                     self._modern_validation(exc)
-            if action != "run" and mode != "Compare methods" and (legacy_error or modern_error):
+            if action != "run" and self._mode_label(mode) != MODE_COMPARE and (legacy_error or modern_error):
                 raise legacy_error or modern_error
             if action == "suggest" and legacy_cfg is None:
                 raise SampleAnalysisError("Select Original or Compare before suggesting legacy cutoffs")
@@ -1791,7 +1851,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             legacy_cfg, modern_cfg)
         self._active_request = request
         self._set_busy(True)
-        self.statusVar.set(f"{action.capitalize()}: {mode}...")
+        self.statusVar.set(f"{action.capitalize()}: {self._mode_label(mode)}...")
         key = self._legacy_prepare_key(snapshot, legacy_cfg) if legacy_cfg is not None else None
         cached = self._legacy_prepare_cache.get(key)
         sample_name = self.project.sample_name
@@ -1895,7 +1955,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
                 self.stageVar.set("Analysis")
                 self.statusVar.set("Prepared distributions ready; review image ranges before Run analysis"
                     if suggestion is None else "Suggested ranges ready for review (Manual)")
-            elif request["mode"] == "Compare methods":
+            elif self._mode_label(request["mode"]) == MODE_COMPARE:
                 comparison = CompareRunResult(result["legacy"], result["legacy_error"], result["modern"], result["modern_error"])
                 new_view = ("compare", comparison, captured, envelopes)
                 self._present_result(*new_view)
@@ -1926,15 +1986,18 @@ class SampleAnalysisWorkspace(tk.Toplevel):
                 if projection is not None:
                     data = result["run_data"]
                     self._populate_saved_supplement(data, data["tables"])
+                if projection is not None and (result["legacy"] is not None or result["modern"] is not None):
                     modern_reconstruction = result["modern"] is not None and result["modern"].reconstruction_result is not None
                     include_3d = self.outputIntentVar.get() == "Include 3D size distribution"
-                    open_inverse = include_3d and (request["mode"] == "Original FOAMS 1.0.5" or modern_reconstruction)
+                    open_inverse = include_3d and (result["legacy"] is not None or modern_reconstruction)
                     self.plotTypeVar.set(NV_PLOT if open_inverse else NA_PLOT)
                     self.plotScaleVar.set("Linear Y" if open_inverse else "Log Y")
                     self.resultsNotebook.select(self._plot_frame)
                     self.stageVar.set("Results")
                     self._refresh_graph()
-                if request["mode"] == "Compare methods" and request["action"] not in ("prepare", "suggest"):
+                    if include_3d and not open_inverse:
+                        self.statusVar.set(self.statusVar.get() + " | Requested 3D unavailable; showing 2D")
+                if self._mode_label(request["mode"]) == MODE_COMPARE and request["action"] not in ("prepare", "suggest"):
                     self._latest_compare = comparison
                 if result["legacy"] is not None:
                     self._latest_legacy = result["legacy"]
@@ -2079,7 +2142,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
                     (self.tableStageVar.get() == "All" or row["stage"] == self.tableStageVar.get())]
         start = self._distribution_page * 250
         for row in filtered[start:start + 250]:
-            method = "Original" if row["method_id"] == "legacy" else "Modern"
+            method = METHOD_LABELS.get(row["method_id"], row["method_id"])
             lower = row["label_mm"] if row["label_mm"] is not None else row["lower_mm"]
             upper = row["label_mm"] if row["label_mm"] is not None else row["upper_mm"]
             self._add_row(method + " " + row["stage"], row["group_id"], row["bin_index"], lower, upper,
@@ -2102,7 +2165,8 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         source_rows = self._distribution_rows if self._selected_saved_run is not None or data is None else data["tables"]["distributions"]
         plotted_rows = []
         for row in source_rows:
-            if self.plotMethodVar.get() != "All methods" and row["method_id"] != ("legacy" if self.plotMethodVar.get() == "Original" else "modern"):
+            filter_method = self._plot_method_filter_to_id(self.plotMethodVar.get())
+            if filter_method is not None and row["method_id"] != filter_method:
                 continue
             if self.plotStageVar.get() != "All series" and row["stage"] != self.plotStageVar.get().lower():
                 continue
@@ -2115,13 +2179,14 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             else:
                 self._nonpositive_plot_count += 1
         for key, pairs in series.items():
-            name = ("Original" if key[0] == "legacy" else "Modern") + " " + " ".join(key[1:])
+            name = METHOD_LABELS[key[0]] + " " + " ".join(key[1:])
             self._plot_values(name, tuple(pair[0] for pair in pairs), tuple(pair[1] for pair in pairs))
         self._finish_plot()
         messages = []
         if data is not None:
-            messages = [f"{method['method_id']} failed: {item['message']}" for method in data["methods"] if method["outcome"] == "failed" for item in method["diagnostics"]]
-            methods = "/".join("Original" if method == "legacy" else "Modern" for method in sorted({row["method_id"] for row in plotted_rows}))
+            messages = [f"{METHOD_LABELS.get(method['method_id'], method['method_id'])} failed: {item['message']}"
+                        for method in data["methods"] if method["outcome"] == "failed" for item in method["diagnostics"]]
+            methods = "/".join(METHOD_LABELS[method] for method in sorted({row["method_id"] for row in plotted_rows}))
             self._plotted_metadata = {"run_id": data["run_id"], "project_id": data["project_id"], "sample_name": data["sample_name"],
                 "plot_type": NA_PLOT, "x_scale": self.plotAxes.get_xscale(), "y_scale": self.plotAxes.get_yscale(),
                 "display_units": self._display_units(), "native_coordinates": "rows retain explicitly named canonical mm columns",
@@ -2179,6 +2244,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         for name, value in data["draft_settings"].items():
             if name in self._variables:
                 self._variables[name].set(value)
+        self.modeVar.set(self._mode_label(self.modeVar.get()))
         if "modernClassModeVar" not in data["draft_settings"]:
             self.modernClassModeVar.set("Custom classes" if self.modernEdgesVar.get().strip() else "Generated classes")
         modern = next((method for method in data["methods"] if method["method_id"] == "modern"), None)
@@ -2324,7 +2390,15 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self.overviewText.configure(state="disabled")
         self._page_objects(0)
         (self._plotted_metadata, self._plot_data, notice, options, xscale, yscale, xlim, ylim, xlabel, ylabel, title) = graph
+        normalized = []
         for variable, value in zip((self.plotTypeVar, self.plotMethodVar, self.plotStageVar, self.plotScaleVar, self.plotXAxisVar, self.plotDensityUnitsVar), options):
+            if variable is self.plotMethodVar:
+                if value == "Original":
+                    value = METHOD_LABELS["legacy"]
+                elif value == "Modern":
+                    value = METHOD_LABELS["modern"]
+            normalized.append((variable, value))
+        for variable, value in normalized:
             variable.set(value)
         self.graphInfoLabel.configure(text=notice)
         self._sync_graph_controls(self._plotted_metadata.get("messages", ()))
@@ -2386,10 +2460,10 @@ class SampleAnalysisWorkspace(tk.Toplevel):
                     f"Diagnostics: {group.diagnostics!r}"])
                 for index, (label, count) in enumerate(zip(histogram.bin_labels_mm, histogram.counts)):
                     na = normalization.na_per_mm2[index] if normalization is not None else "unavailable"
-                    self._add_row("Original prepared", group.group_id, index, label, label, count,
+                    self._add_row(METHOD_LABELS["legacy"] + " prepared", group.group_id, index, label, label, count,
                                   group.group_area_result.phase_corrected_area_mm2, na, kind="legacy")
                 if normalization is not None:
-                    self._plot_values(f"Original {group.group_id}", histogram.bin_labels_mm, normalization.na_per_mm2)
+                    self._plot_values(f"{METHOD_LABELS['legacy']} {group.group_id}", histogram.bin_labels_mm, normalization.na_per_mm2)
         if modern is not None:
             group_ids.extend(modern.group_ids)
             distribution = modern.distribution_result
@@ -2401,9 +2475,9 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             else:
                 for (_, group_id), group in distribution.groups.items():
                     for index, bin_ in enumerate(distribution.bin_spec.bins):
-                        self._add_row("Modern prepared", group_id, index, bin_.lower_mm, bin_.upper_mm,
+                        self._add_row(METHOD_LABELS["modern"] + " prepared", group_id, index, bin_.lower_mm, bin_.upper_mm,
                             group.counts[index], group.eligible_areas_mm2[index], group.number_densities_per_mm2[index], kind="modern")
-                    self._plot_values(f"Modern {group_id}",
+                    self._plot_values(f"{METHOD_LABELS['modern']} {group_id}",
                         tuple(bin_.geometric_midpoint_mm for bin_ in distribution.bin_spec.bins), group.number_densities_per_mm2)
                     self._append_details([f"Modern {group_id} supported bins: {group.supported!r}"])
                 self._append_details([f"Modern distribution diagnostics: {distribution.diagnostics!r}"])
@@ -2479,14 +2553,14 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             self._append_details(lines)
         self._render_prepared(LegacyPreparedContext(result.prepared, result.source_assignments, ()), None, clear=False)
         for index, row in enumerate(analysis.binned_selection_result.rows):
-            self._add_row("Original selected", row.group_id, index, row.label_mm, row.label_mm, "",
+            self._add_row(METHOD_LABELS["legacy"] + " selected", row.group_id, index, row.label_mm, row.label_mm, "",
                 "", row.na_per_mm2, analysis.conversion_result.signed_nv_per_mm3[index],
                 analysis.volume_result.adjusted_volume_fractions[index])
         self._append_details([f"Raw selected identities: {analysis.raw_selection_result.selected_identities!r}",
             f"Shape settings: {analysis.analysis_settings.shape_statistics_mode}; threshold={analysis.analysis_settings.shape_minimum_diameter_px!r}",
             f"Shape statistics: {analysis.shape_statistics_result!r}",
             f"Volume summary: {analysis.volume_result!r}", f"Diagnostics: {analysis.diagnostics!r}"])
-        self._plot_values("Original selected", tuple(row.label_mm for row in analysis.binned_selection_result.rows),
+        self._plot_values(METHOD_LABELS["legacy"] + " selected", tuple(row.label_mm for row in analysis.binned_selection_result.rows),
                       tuple(row.na_per_mm2 for row in analysis.binned_selection_result.rows))
         self._finish_plot()
 
@@ -2494,7 +2568,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         distribution = result.distribution_result
         nested = result.nesting_result
         lines = [
-            "Modern analysis",
+            MODE_BINNED,
             f"Group count: {len(result.group_ids)}",
             f"Bin count: {len(result.bin_edges_mm) - 1}",
             f"Selected bins: {len(nested.selected_bin_indices)}",
@@ -2523,38 +2597,38 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self._render_prepared(None, ModernPreparedResult(distribution, None, (), distribution.source_images,
                       result.bin_edges_mm, result.group_ids), clear=False)
         for index, group_id in enumerate(nested.source_group_ids):
-            self._add_row("Modern selected", group_id, nested.selected_bin_indices[index], nested.lower_edges_mm[index],
+            self._add_row(METHOD_LABELS["modern"] + " selected", group_id, nested.selected_bin_indices[index], nested.lower_edges_mm[index],
                 nested.upper_edges_mm[index], nested.counts[index], nested.eligible_areas_mm2[index],
                 nested.number_densities_per_mm2[index],
                 result.reconstruction_result.signed_nv_per_mm3[index] if result.reconstruction_result is not None else "")
         self._append_details([f"Overlap diagnostics: {nested.overlap_diagnostics!r}",
             f"Reconstruction (signed): {result.reconstruction_result!r}"])
-        self._plot_values("Modern selected", tuple(distribution.bin_spec.bins[index].geometric_midpoint_mm for index in nested.selected_bin_indices),
+        self._plot_values(METHOD_LABELS["modern"] + " selected", tuple(distribution.bin_spec.bins[index].geometric_midpoint_mm for index in nested.selected_bin_indices),
                           nested.number_densities_per_mm2)
         self._finish_plot()
 
     def _render_compare(self, result: CompareRunResult) -> None:
         self._clear_distribution()
-        lines = ["Compare methods", ""]
+        lines = [MODE_COMPARE, f"Participants: {MODE_ORIGINAL} | {MODE_BINNED}", ""]
         if result.legacy_result is not None:
-            lines.append("Legacy path: success")
+            lines.append(MODE_ORIGINAL + " path: success")
             lines.append(
                 f" - selected_rows={result.legacy_result.analysis.binned_selection_result.output_row_count}, "
                 + f"raw_selected={result.legacy_result.analysis.raw_selection_result.selected_count}"
             )
         else:
-            lines.append("Legacy path: failed")
+            lines.append(MODE_ORIGINAL + " path: failed")
             lines.append(f" - error={result.legacy_error}")
 
         lines.append("")
         if result.modern_result is not None:
-            lines.append("Modern path: success")
+            lines.append(MODE_BINNED + " path: success")
             lines.append(
                 f" - selected_bins={len(result.modern_result.nesting_result.selected_bin_indices)}, "
                 + f"nested_rows={len(result.modern_result.nesting_result.counts)}"
             )
         else:
-            lines.append("Modern path: failed")
+            lines.append(MODE_BINNED + " path: failed")
             lines.append(f" - error={result.modern_error}")
 
         self._set_results(lines)

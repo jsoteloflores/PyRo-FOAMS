@@ -25,12 +25,12 @@ def reconstruction_series(data, tables):
         else:
             reconstruction = native.get("reconstruction")
             if reconstruction is None:
-                messages.append("Modern: 3D reconstruction was not calculated for this run")
+                messages.append("PyRo binned spherical analysis: 3D reconstruction was not calculated for this run")
                 continue
-            title = "Modern spherical 3D reconstruction"
+            title = "PyRo binned spherical reconstruction"
             positions = reconstruction.get("operator", {}).get("representative_diameters_mm")
             if positions is None:
-                messages.append("Modern: native reconstructed class geometry is unavailable in this run")
+                messages.append("PyRo binned spherical analysis: native reconstructed class geometry is unavailable in this run")
                 continue
             values = reconstruction["signed_nv_per_mm3"]
             coordinates = "Modern representative sphere diameters: native class upper edges (mm)"
