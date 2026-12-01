@@ -1481,18 +1481,6 @@
           {
             "image_id": "fine-field",
             "snapshot_id": "fine-snapshot",
-            "object_id": 238,
-            "radius_mm": 0.003229478445843758
-          },
-          {
-            "image_id": "fine-field",
-            "snapshot_id": "fine-snapshot",
-            "object_id": 239,
-            "radius_mm": 0.004231571938061548
-          },
-          {
-            "image_id": "fine-field",
-            "snapshot_id": "fine-snapshot",
             "object_id": 240,
             "radius_mm": 0.07892967233176369
           },
@@ -5903,13 +5891,13 @@
             "radius_mm": 0.03647702780360728
           }
         ],
-        "observed_count": 523,
+        "observed_count": 521,
         "retained_count": 451,
-        "excluded_count": 72,
+        "excluded_count": 70,
         "sampled_area_mm2": 40.0,
         "reliable_lower_mm": 0.006,
         "reliable_upper_mm": 0.09,
-        "smallest_observed_radius_mm": 0.003229478445843758,
+        "smallest_observed_radius_mm": 0.01081098907596541,
         "base_bandwidth_mm": 0.005103227825003842,
         "bandwidth_rule": "0.9 * min_positive(sd_ddof1, IQR/1.349) * n^(-1/5)",
         "adaptation_exponent": 0.5,
@@ -11510,12 +11498,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 8,
-            "radius_mm": 0.015526031319512044
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 9,
             "radius_mm": 0.03410643414846876
           },
@@ -11602,12 +11584,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 23,
             "radius_mm": 0.07272294953638318
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 24,
-            "radius_mm": 0.015133925912993488
           },
           {
             "image_id": "coarse-field",
@@ -11738,12 +11714,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 46,
-            "radius_mm": 0.016806003623729093
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 47,
             "radius_mm": 0.05777717376472822
           },
@@ -11764,12 +11734,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 50,
             "radius_mm": 0.04935503858582865
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 51,
-            "radius_mm": 0.008613538875662083
           },
           {
             "image_id": "coarse-field",
@@ -11992,12 +11956,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 88,
             "radius_mm": 0.05691393273384227
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 89,
-            "radius_mm": 0.01622257395794481
           },
           {
             "image_id": "coarse-field",
@@ -12314,12 +12272,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 142,
-            "radius_mm": 0.01657399597485938
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 143,
             "radius_mm": 0.11977440126533971
           },
@@ -12382,12 +12334,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 153,
             "radius_mm": 0.08916950819359742
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 154,
-            "radius_mm": 0.011877379422587667
           },
           {
             "image_id": "coarse-field",
@@ -12548,12 +12494,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 181,
-            "radius_mm": 0.017593530755482565
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 182,
             "radius_mm": 0.047126405908951924
           },
@@ -12574,12 +12514,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 185,
             "radius_mm": 0.06714584453034302
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 186,
-            "radius_mm": 0.015816576060871966
           },
           {
             "image_id": "coarse-field",
@@ -12860,12 +12794,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 233,
-            "radius_mm": 0.0007292404255503582
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 234,
             "radius_mm": 0.046750433730920166
           },
@@ -12940,12 +12868,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 246,
             "radius_mm": 0.024784397705874782
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 247,
-            "radius_mm": 0.016683750779702838
           },
           {
             "image_id": "coarse-field",
@@ -13034,12 +12956,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 262,
-            "radius_mm": 0.01225589786353875
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 263,
             "radius_mm": 0.020332740484016353
           },
@@ -13078,12 +12994,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 269,
             "radius_mm": 0.07935555906363594
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 270,
-            "radius_mm": 0.010240292080973028
           },
           {
             "image_id": "coarse-field",
@@ -13178,12 +13088,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 286,
-            "radius_mm": 0.016727908110913146
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 287,
             "radius_mm": 0.13629580795425755
           },
@@ -13226,12 +13130,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 294,
-            "radius_mm": 0.010440460015284092
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 295,
             "radius_mm": 0.08481429944374383
           },
@@ -13250,12 +13148,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 298,
-            "radius_mm": 0.017675862432726022
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 299,
             "radius_mm": 0.06606151809417615
           },
@@ -13264,12 +13156,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 300,
             "radius_mm": 0.025807252758742773
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 301,
-            "radius_mm": 0.013406906391502693
           },
           {
             "image_id": "coarse-field",
@@ -13418,12 +13304,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 326,
-            "radius_mm": 0.01755919133119164
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 327,
             "radius_mm": 0.03597709207556139
           },
@@ -13456,12 +13336,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 332,
             "radius_mm": 0.05502708013796487
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 333,
-            "radius_mm": 0.009751033068336405
           },
           {
             "image_id": "coarse-field",
@@ -13778,12 +13652,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 386,
-            "radius_mm": 0.015135624407128
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 387,
             "radius_mm": 0.11845376751852554
           },
@@ -13798,12 +13666,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 389,
             "radius_mm": 0.06398499305919535
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 390,
-            "radius_mm": 0.00760283421711139
           },
           {
             "image_id": "coarse-field",
@@ -13900,12 +13762,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 406,
             "radius_mm": 0.03883948787109795
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 407,
-            "radius_mm": 0.011336881496651513
           },
           {
             "image_id": "coarse-field",
@@ -14192,12 +14048,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 455,
-            "radius_mm": 0.012459605223194933
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 456,
             "radius_mm": 0.02018860945491776
           },
@@ -14362,12 +14212,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 483,
             "radius_mm": 0.043414843625772546
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 484,
-            "radius_mm": 0.012095508069397635
           },
           {
             "image_id": "coarse-field",
@@ -14576,12 +14420,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 519,
-            "radius_mm": 0.01478360575637327
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 520,
             "radius_mm": 0.08258554769406952
           },
@@ -14642,12 +14480,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 530,
-            "radius_mm": 0.014703793940120913
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 531,
             "radius_mm": 0.05174913112713676
           },
@@ -14668,12 +14500,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 534,
             "radius_mm": 0.05696377284408255
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 535,
-            "radius_mm": 0.007806506765725411
           },
           {
             "image_id": "coarse-field",
@@ -14746,12 +14572,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 547,
             "radius_mm": 0.055419221926258096
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 548,
-            "radius_mm": 0.0163317213266105
           },
           {
             "image_id": "coarse-field",
@@ -14882,12 +14702,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 570,
-            "radius_mm": 0.016050506998855702
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 571,
             "radius_mm": 0.13407450654914718
           },
@@ -14914,12 +14728,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 575,
             "radius_mm": 0.04664217006606177
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 576,
-            "radius_mm": 0.017912139041079564
           },
           {
             "image_id": "coarse-field",
@@ -14972,12 +14780,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 585,
-            "radius_mm": 0.016478621902722576
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 586,
             "radius_mm": 0.06310965182264958
           },
@@ -14998,12 +14800,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 589,
             "radius_mm": 0.07721146363619502
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 590,
-            "radius_mm": 0.008782749075221277
           },
           {
             "image_id": "coarse-field",
@@ -15040,12 +14836,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 596,
             "radius_mm": 0.08609814199953497
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 597,
-            "radius_mm": 0.0171549884406438
           },
           {
             "image_id": "coarse-field",
@@ -15236,12 +15026,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 629,
-            "radius_mm": 0.006036930928869957
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 630,
             "radius_mm": 0.0413813549315503
           },
@@ -15344,12 +15128,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 647,
-            "radius_mm": 0.016695869934943337
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 648,
             "radius_mm": 0.04956025035943329
           },
@@ -15448,12 +15226,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 664,
             "radius_mm": 0.0649855799773909
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 665,
-            "radius_mm": 0.017863586242635152
           },
           {
             "image_id": "coarse-field",
@@ -15602,12 +15374,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 690,
-            "radius_mm": 0.016594835361639235
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 691,
             "radius_mm": 0.050951906160788187
           },
@@ -15682,12 +15448,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 703,
             "radius_mm": 0.07106010632577923
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 704,
-            "radius_mm": 0.010060229741929511
           },
           {
             "image_id": "coarse-field",
@@ -15830,12 +15590,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 728,
-            "radius_mm": 0.014130460602225928
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 729,
             "radius_mm": 0.06485684694403498
           },
@@ -15946,12 +15700,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 747,
             "radius_mm": 0.03344107203649662
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 748,
-            "radius_mm": 0.010556416447352964
           },
           {
             "image_id": "coarse-field",
@@ -16130,12 +15878,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 778,
-            "radius_mm": 0.014927433254078349
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 779,
             "radius_mm": 0.06811236553301077
           },
@@ -16292,12 +16034,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 805,
-            "radius_mm": 0.014430968573409803
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 806,
             "radius_mm": 0.07763288792737319
           },
@@ -16342,12 +16078,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 813,
             "radius_mm": 0.13625460840406642
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 814,
-            "radius_mm": 0.00997459250279424
           },
           {
             "image_id": "coarse-field",
@@ -16682,12 +16412,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 870,
-            "radius_mm": 0.003360715732053325
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 871,
             "radius_mm": 0.11028154757044234
           },
@@ -16732,12 +16456,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 878,
             "radius_mm": 0.030287762732239893
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 879,
-            "radius_mm": 0.011610207880563887
           },
           {
             "image_id": "coarse-field",
@@ -16982,18 +16700,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 920,
-            "radius_mm": 0.012633334192227647
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 921,
-            "radius_mm": 0.013718723885180384
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 922,
             "radius_mm": 0.06976070068317712
           },
@@ -17002,12 +16708,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 923,
             "radius_mm": 0.02761906647432589
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 924,
-            "radius_mm": 0.017492908182474072
           },
           {
             "image_id": "coarse-field",
@@ -17042,12 +16742,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 930,
-            "radius_mm": 0.017948265987580318
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 931,
             "radius_mm": 0.05631186135291034
           },
@@ -17074,12 +16768,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 935,
             "radius_mm": 0.08326000076514693
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 936,
-            "radius_mm": 0.006998043417379088
           },
           {
             "image_id": "coarse-field",
@@ -17174,12 +16862,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 952,
-            "radius_mm": 0.008484076478982035
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 953,
             "radius_mm": 0.11341678478908952
           },
@@ -17254,12 +16936,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 965,
             "radius_mm": 0.07225306763108374
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 966,
-            "radius_mm": 0.00508844351374437
           },
           {
             "image_id": "coarse-field",
@@ -17594,20 +17270,8 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 1022,
-            "radius_mm": 0.012104631783423072
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 1023,
             "radius_mm": 0.05521034871980629
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1024,
-            "radius_mm": 0.009948013740276752
           },
           {
             "image_id": "coarse-field",
@@ -17800,12 +17464,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 1056,
             "radius_mm": 0.060148730848299546
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1057,
-            "radius_mm": 0.017329867516396123
           },
           {
             "image_id": "coarse-field",
@@ -18008,12 +17666,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 1091,
-            "radius_mm": 0.014686457075338962
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 1092,
             "radius_mm": 0.04845071543020567
           },
@@ -18064,12 +17716,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 1100,
             "radius_mm": 0.11974091398072668
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1101,
-            "radius_mm": 0.01318598744050573
           },
           {
             "image_id": "coarse-field",
@@ -18142,12 +17788,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 1113,
             "radius_mm": 0.06106725550228936
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1114,
-            "radius_mm": 0.00886869625659103
           },
           {
             "image_id": "coarse-field",
@@ -18250,12 +17890,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 1131,
             "radius_mm": 0.13175136776820887
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1132,
-            "radius_mm": 0.002475327639150059
           },
           {
             "image_id": "coarse-field",
@@ -18608,12 +18242,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 1191,
-            "radius_mm": 0.012238697939855442
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 1192,
             "radius_mm": 0.05623505790286098
           },
@@ -18700,12 +18328,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 1206,
             "radius_mm": 0.10061560994328456
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1207,
-            "radius_mm": 0.01759053101719233
           },
           {
             "image_id": "coarse-field",
@@ -19550,12 +19172,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 1348,
-            "radius_mm": 0.008573333384379819
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 1349,
             "radius_mm": 0.027926757395401094
           },
@@ -19612,12 +19228,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 1358,
             "radius_mm": 0.045261345402861045
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1359,
-            "radius_mm": 0.014434365499718167
           },
           {
             "image_id": "coarse-field",
@@ -19684,12 +19294,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 1370,
             "radius_mm": 0.07667294993015297
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1371,
-            "radius_mm": 0.010902011074710295
           },
           {
             "image_id": "coarse-field",
@@ -19822,12 +19426,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 1393,
             "radius_mm": 0.0743638561089907
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1394,
-            "radius_mm": 0.012876110540472965
           },
           {
             "image_id": "coarse-field",
@@ -19972,18 +19570,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 1418,
             "radius_mm": 0.02755116255426262
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1419,
-            "radius_mm": 0.012556473123023945
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1420,
-            "radius_mm": 0.008251394592787882
           },
           {
             "image_id": "coarse-field",
@@ -20750,12 +20336,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 1548,
-            "radius_mm": 0.01546257394858011
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 1549,
             "radius_mm": 0.06875690515471793
           },
@@ -20980,12 +20560,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 1586,
             "radius_mm": 0.11208799265739905
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1587,
-            "radius_mm": 0.017821120621282015
           },
           {
             "image_id": "coarse-field",
@@ -21226,12 +20800,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 1627,
             "radius_mm": 0.1179822717723651
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1628,
-            "radius_mm": 0.003579162596617486
           },
           {
             "image_id": "coarse-field",
@@ -21566,12 +21134,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 1684,
-            "radius_mm": 0.014340266605047277
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 1685,
             "radius_mm": 0.08027474846233162
           },
@@ -21878,32 +21440,14 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 1736,
-            "radius_mm": 0.015607303009744125
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 1737,
             "radius_mm": 0.021031279415343235
           },
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 1738,
-            "radius_mm": 0.0073572696621553415
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 1739,
             "radius_mm": 0.07053818719688978
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1740,
-            "radius_mm": 0.016175189132450998
           },
           {
             "image_id": "coarse-field",
@@ -21922,12 +21466,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 1743,
             "radius_mm": 0.06745857156406587
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1744,
-            "radius_mm": 0.012221576682252171
           },
           {
             "image_id": "coarse-field",
@@ -22064,26 +21602,8 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 1767,
-            "radius_mm": 0.009703959370469506
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1768,
-            "radius_mm": 0.012885328975104717
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 1769,
             "radius_mm": 0.04303438623570022
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1770,
-            "radius_mm": 0.017988092665850598
           },
           {
             "image_id": "coarse-field",
@@ -22108,12 +21628,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 1774,
             "radius_mm": 0.07177486380392092
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1775,
-            "radius_mm": 0.008285363017246831
           },
           {
             "image_id": "coarse-field",
@@ -22234,12 +21748,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 1795,
             "radius_mm": 0.064242586493571
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1796,
-            "radius_mm": 0.014678971566386057
           },
           {
             "image_id": "coarse-field",
@@ -22730,12 +22238,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 1878,
-            "radius_mm": 0.0172538359478625
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 1879,
             "radius_mm": 0.06877423261874568
           },
@@ -23044,12 +22546,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 1930,
             "radius_mm": 0.028468900395699166
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1931,
-            "radius_mm": 0.0041507841150149865
           },
           {
             "image_id": "coarse-field",
@@ -23372,12 +22868,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 1985,
-            "radius_mm": 0.016505103403695487
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 1986,
             "radius_mm": 0.041629533365300515
           },
@@ -23416,12 +22906,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 1992,
             "radius_mm": 0.062178232154955486
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 1993,
-            "radius_mm": 0.012837580756841079
           },
           {
             "image_id": "coarse-field",
@@ -23690,12 +23174,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 2038,
-            "radius_mm": 0.005748190391478156
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 2039,
             "radius_mm": 0.020016153694522983
           },
@@ -23728,12 +23206,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 2044,
             "radius_mm": 0.05596226719615384
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 2045,
-            "radius_mm": 0.014764034725135378
           },
           {
             "image_id": "coarse-field",
@@ -23902,12 +23374,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 2073,
             "radius_mm": 0.08052660020960968
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 2074,
-            "radius_mm": 0.017634153198059978
           },
           {
             "image_id": "coarse-field",
@@ -24130,12 +23596,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 2111,
             "radius_mm": 0.05721877840678639
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 2112,
-            "radius_mm": 0.014172615287909392
           },
           {
             "image_id": "coarse-field",
@@ -24368,12 +23828,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 2151,
-            "radius_mm": 0.011306073445250447
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 2152,
             "radius_mm": 0.0422226167088398
           },
@@ -24418,12 +23872,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 2159,
             "radius_mm": 0.050156920946691365
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 2160,
-            "radius_mm": 0.01090615331421922
           },
           {
             "image_id": "coarse-field",
@@ -24538,12 +23986,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 2179,
             "radius_mm": 0.1366632234979141
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 2180,
-            "radius_mm": 0.015638704840268886
           },
           {
             "image_id": "coarse-field",
@@ -24872,12 +24314,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 2235,
-            "radius_mm": 0.012181498056450323
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 2236,
             "radius_mm": 0.05747348122099365
           },
@@ -24934,12 +24370,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 2245,
             "radius_mm": 0.06225515251858288
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 2246,
-            "radius_mm": 0.004722998393530503
           },
           {
             "image_id": "coarse-field",
@@ -25102,12 +24532,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 2273,
             "radius_mm": 0.16528047114872638
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 2274,
-            "radius_mm": 0.01131388699653284
           },
           {
             "image_id": "coarse-field",
@@ -25706,12 +25130,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 2374,
-            "radius_mm": 0.013681864295819596
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 2375,
             "radius_mm": 0.049627901911295826
           },
@@ -25786,12 +25204,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 2387,
             "radius_mm": 0.04454094641672005
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 2388,
-            "radius_mm": 0.01793413997949079
           },
           {
             "image_id": "coarse-field",
@@ -25916,12 +25328,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 2409,
-            "radius_mm": 0.01604962552289403
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 2410,
             "radius_mm": 0.04455926011881377
           },
@@ -26030,24 +25436,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 2428,
-            "radius_mm": 0.016975185331180823
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 2429,
-            "radius_mm": 0.010628936309105594
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 2430,
-            "radius_mm": 0.007202200999461013
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 2431,
             "radius_mm": 0.03582406094746726
           },
@@ -26150,12 +25538,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 2448,
-            "radius_mm": 0.017314169237318697
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 2449,
             "radius_mm": 0.04723237503073334
           },
@@ -26188,12 +25570,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 2454,
             "radius_mm": 0.04264277837642898
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 2455,
-            "radius_mm": 0.013519436322611954
           },
           {
             "image_id": "coarse-field",
@@ -26254,12 +25630,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 2465,
             "radius_mm": 0.0815258275279535
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 2466,
-            "radius_mm": 0.010741036885766045
           },
           {
             "image_id": "coarse-field",
@@ -26336,12 +25706,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 2479,
-            "radius_mm": 0.006092774663101538
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 2480,
             "radius_mm": 0.05508553632345485
           },
@@ -26350,12 +25714,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 2481,
             "radius_mm": 0.03535425201132371
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 2482,
-            "radius_mm": 0.012339932021430253
           },
           {
             "image_id": "coarse-field",
@@ -26456,12 +25814,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 2499,
-            "radius_mm": 0.013245724351245268
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 2500,
             "radius_mm": 0.04642675323004617
           },
@@ -26476,12 +25828,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 2502,
             "radius_mm": 0.060075396669826156
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 2503,
-            "radius_mm": 0.003252581923499771
           },
           {
             "image_id": "coarse-field",
@@ -26642,12 +25988,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 2530,
-            "radius_mm": 0.012896387372412464
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 2531,
             "radius_mm": 0.051879342979345704
           },
@@ -26744,12 +26084,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 2547,
-            "radius_mm": 0.01691281011670877
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 2548,
             "radius_mm": 0.025656134391160063
           },
@@ -26804,12 +26138,6 @@
           {
             "image_id": "coarse-field",
             "snapshot_id": "coarse-snapshot",
-            "object_id": 2557,
-            "radius_mm": 0.016284564964228383
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
             "object_id": 2558,
             "radius_mm": 0.041815144601189756
           },
@@ -26848,12 +26176,6 @@
             "snapshot_id": "coarse-snapshot",
             "object_id": 2564,
             "radius_mm": 0.08690928122747509
-          },
-          {
-            "image_id": "coarse-field",
-            "snapshot_id": "coarse-snapshot",
-            "object_id": 2565,
-            "radius_mm": 0.014183601959703682
           }
         ],
         "retained": [
@@ -41582,13 +40904,13 @@
             "radius_mm": 0.08690928122747509
           }
         ],
-        "observed_count": 2565,
+        "observed_count": 2454,
         "retained_count": 2454,
-        "excluded_count": 111,
+        "excluded_count": 0,
         "sampled_area_mm2": 200.0,
         "reliable_lower_mm": 0.018,
         "reliable_upper_mm": null,
-        "smallest_observed_radius_mm": 0.0007292404255503582,
+        "smallest_observed_radius_mm": 0.01800616180466324,
         "base_bandwidth_mm": 0.005096534152009987,
         "bandwidth_rule": "0.9 * min_positive(sd_ddof1, IQR/1.349) * n^(-1/5)",
         "adaptation_exponent": 0.5,

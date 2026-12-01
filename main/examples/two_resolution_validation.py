@@ -80,7 +80,7 @@ def _group(population, seed, group_name, radii, area, scale, lower, upper):
     sample_id = f"synthetic-{population}-{seed}"
     field = RadiusField(sample_id, group_name + "-field", group_name + "-snapshot", group_name, area, AREA_SEMANTICS)
     observations = tuple(RadiusObservation(field.image_id, field.snapshot_id, index + 1, float(radius))
-                         for index, radius in enumerate(radii))
+                         for index, radius in enumerate(radii) if radius >= lower)
     kde = estimate_section_radius_density([field], observations, reliable_lower_mm=lower, reliable_upper_mm=upper,
         inclusion_policy=INCLUSION_POLICY, border_policy=BORDER_POLICY, independent_fields=True, equal_exposure=True)
     return PreparedResolutionGroup(group_name, sample_id, scale, kde)

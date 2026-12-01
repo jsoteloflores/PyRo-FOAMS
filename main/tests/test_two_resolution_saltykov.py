@@ -29,7 +29,7 @@ from main.core.two_resolution_saltykov import (
     stitch_reconstructed_curves,
 )
 from main.examples.two_resolution_saltykov import write_two_resolution_outputs
-from main.examples.two_resolution_validation import analytic_truth_bins, sample_synthetic_sections
+from main.examples.two_resolution_validation import _group, analytic_truth_bins, sample_synthetic_sections
 
 
 class TestTwoResolutionStitch(unittest.TestCase):
@@ -215,6 +215,9 @@ class TestSyntheticTwoResolutionStudy(unittest.TestCase):
         self.assertEqual(mean, repeated_mean)
         self.assertNotEqual(len(fine), len(coarse))
         self.assertTrue(np.all(fine > 0))
+        measured = _group("baseline_lognormal", 2901, "fine", fine, 40.0, 0.001, 0.02, 0.09)
+        self.assertEqual(measured.kde.observed_count, int(np.sum(fine >= 0.02)))
+        self.assertTrue(all(observation.radius_mm >= 0.02 for observation in measured.kde.retained))
 
 
 if __name__ == "__main__":
