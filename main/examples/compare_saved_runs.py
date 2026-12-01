@@ -164,18 +164,24 @@ def _population_comparison(original, inverse, images):
         for item in phase.components:
             if not math.isclose(item.equivalent_diameter_mm, original_objects[(image_id, item.component_id)]["equivalent_diameter_mm"], rel_tol=1e-10, abs_tol=1e-12):
                 raise ValueError(f"image {image_id}: Original measured-component diameter mismatch")
-        ids = np.unique(labels[labels > 0])
+        present = labels > 0
+        ids, label_counts = np.unique(labels[present], return_counts=True)
         if {(image_id, int(label)) for label in ids} != {key for key in inverse_objects if key[0] == image_id}:
             raise ValueError(f"image {image_id}: inverse measured-label identity mismatch")
+        memberships = {}
+        pairs, pair_counts = np.unique(np.column_stack((labels[present], original_labels[present])), axis=0, return_counts=True)
+        for (inverse_label, original_label), count in zip(pairs, pair_counts):
+            memberships.setdefault(int(inverse_label), []).append((int(original_label), int(count)))
+        border_ids, border_counts = np.unique(labels[phase.removed_border_mask], return_counts=True)
+        border_by_label = {int(label): int(count) for label, count in zip(border_ids, border_counts)}
+        original_sizes = {component.component_id: component.area_px for component in phase.components}
         matched_original = set()
-        for label in ids:
-            pixels = labels == label
-            old_ids = np.unique(original_labels[pixels])
-            old_ids = old_ids[old_ids > 0]
+        for label, label_count in zip(ids, label_counts):
+            overlaps = memberships[int(label)]
             matched = None
-            if len(old_ids) == 1:
-                candidate = int(old_ids[0])
-                if np.array_equal(pixels, original_labels == candidate):
+            if len(overlaps) == 1:
+                candidate, intersection = overlaps[0]
+                if candidate > 0 and intersection == int(label_count) == original_sizes[candidate]:
                     matched = candidate
             old = original_objects.get((image_id, matched)) if matched is not None else None
             if matched is not None:
@@ -184,9 +190,9 @@ def _population_comparison(original, inverse, images):
             diameter = 2 * float(observed["radius_mm"])
             old_diameter = old.get("equivalent_diameter_mm") if old else None
             rows.append({"image_id": image_id, "snapshot_id": image["snapshot_id"], "inverse_object_id": int(label),
-                "original_component_id": matched, "pixel_count": int(np.count_nonzero(pixels)),
+                "original_component_id": matched, "pixel_count": int(label_count),
                 "membership": "exact" if matched is not None else "unmatched",
-                "reason": "" if matched is not None else "original border removal" if np.all(phase.removed_border_mask[pixels]) else "original fill, split, merge or border topology differs",
+                "reason": "" if matched is not None else "original border removal" if border_by_label.get(int(label), 0) == int(label_count) else "original fill, split, merge or border topology differs",
                 "inverse_retained": (image_id, int(label)) in retained,
                 "inverse_exclusion_reason": "" if (image_id, int(label)) in retained else "outside inverse trusted radius interval",
                 "original_preparation_retained": old.get("preparation_retained") if old else None,

@@ -43,7 +43,7 @@ def _saved_replay_check(saved, candidate):
         elif isinstance(first, dict) and isinstance(second, dict):
             if set(first) != set(second):
                 differences.append(path + " keys")
-            for key in first.keys() & second.keys():
+            for key in sorted(first.keys() & second.keys()):
                 compare(first[key], second[key], path + "." + key)
         elif isinstance(first, list) and isinstance(second, list):
             if len(first) != len(second):
