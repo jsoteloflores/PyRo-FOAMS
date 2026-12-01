@@ -1,0 +1,4901 @@
+[
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 1.3335775335775335,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      120,
+      1
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1280,
+      800
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1288,
+      831
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1296,
+      839
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "environment",
+    "requested_size": [
+      1280,
+      800
+    ],
+    "settled": true
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 1.3335775335775335,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      120,
+      1
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1280,
+      800
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1288,
+      831
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1296,
+      839
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "declared-matrix",
+    "tested_sizes": [
+      [
+        1008,
+        681
+      ]
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 1.3335775335775335,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      120,
+      1
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "geometry-request",
+    "requested_size": [
+      1008,
+      681
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace.!frame.!frame7.!notebook.!frame2.!canvas",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1200,
+      800
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1208,
+      831
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1216,
+      839
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "declared-matrix",
+    "tested_sizes": [
+      [
+        1008,
+        681
+      ]
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "geometry-request",
+    "requested_size": [
+      1008,
+      681
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "original-success",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 1,
+    "plot_height": 459,
+    "plot_width": 984,
+    "setup_visible": false,
+    "region_heights": {
+      "header": 18,
+      "workflow": 26,
+      "setup": 0,
+      "secondary_actions": 0,
+      "status": 16,
+      "result_selector": 18,
+      "provenance": 16,
+      "notebook": 551,
+      "plot_toolbar": 67
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-original-success-1008x681-font1x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "original-success-setup-open",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 1,
+    "plot_height": 254,
+    "plot_width": 984,
+    "setup_visible": true,
+    "region_heights": {
+      "header": 18,
+      "workflow": 26,
+      "setup": 201,
+      "secondary_actions": 0,
+      "status": 16,
+      "result_selector": 18,
+      "provenance": 16,
+      "notebook": 346,
+      "plot_toolbar": 67
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-original-success-setup-open-1008x681-font1x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace.!frame.!frame7.!notebook.!frame2.!frame.!canvas.!frame.!frame2.!combobox",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "declared-matrix",
+    "tested_sizes": [
+      [
+        1008,
+        681
+      ]
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "geometry-request",
+    "requested_size": [
+      1008,
+      681
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "original-success",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 2,
+    "plot_height": 344,
+    "plot_width": 984,
+    "setup_visible": false,
+    "region_heights": {
+      "header": 31,
+      "workflow": 39,
+      "setup": 0,
+      "secondary_actions": 0,
+      "status": 29,
+      "result_selector": 31,
+      "provenance": 29,
+      "notebook": 486,
+      "plot_toolbar": 106
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-original-success-1008x681-font2x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "original-success-setup-open",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 2,
+    "plot_height": 256,
+    "plot_width": 984,
+    "setup_visible": true,
+    "region_heights": {
+      "header": 31,
+      "workflow": 39,
+      "setup": 84,
+      "secondary_actions": 0,
+      "status": 29,
+      "result_selector": 31,
+      "provenance": 29,
+      "notebook": 398,
+      "plot_toolbar": 106
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-original-success-setup-open-1008x681-font2x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace.!frame.!frame7.!notebook.!frame2.!frame.!canvas.!frame.!frame2.!combobox",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "declared-matrix",
+    "tested_sizes": [
+      [
+        1008,
+        681
+      ]
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "geometry-request",
+    "requested_size": [
+      1008,
+      681
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "modern-success",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 1,
+    "plot_height": 459,
+    "plot_width": 984,
+    "setup_visible": false,
+    "region_heights": {
+      "header": 18,
+      "workflow": 26,
+      "setup": 0,
+      "secondary_actions": 0,
+      "status": 16,
+      "result_selector": 18,
+      "provenance": 16,
+      "notebook": 551,
+      "plot_toolbar": 67
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-modern-success-1008x681-font1x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "modern-success-setup-open",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 1,
+    "plot_height": 254,
+    "plot_width": 984,
+    "setup_visible": true,
+    "region_heights": {
+      "header": 18,
+      "workflow": 26,
+      "setup": 201,
+      "secondary_actions": 0,
+      "status": 16,
+      "result_selector": 18,
+      "provenance": 16,
+      "notebook": 346,
+      "plot_toolbar": 67
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-modern-success-setup-open-1008x681-font1x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace.!frame.!frame7.!notebook.!frame2.!frame.!canvas.!frame.!frame2.!combobox",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "declared-matrix",
+    "tested_sizes": [
+      [
+        1008,
+        681
+      ]
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "geometry-request",
+    "requested_size": [
+      1008,
+      681
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "modern-success",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 2,
+    "plot_height": 344,
+    "plot_width": 984,
+    "setup_visible": false,
+    "region_heights": {
+      "header": 31,
+      "workflow": 39,
+      "setup": 0,
+      "secondary_actions": 0,
+      "status": 29,
+      "result_selector": 31,
+      "provenance": 29,
+      "notebook": 486,
+      "plot_toolbar": 106
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-modern-success-1008x681-font2x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "modern-success-setup-open",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 2,
+    "plot_height": 256,
+    "plot_width": 984,
+    "setup_visible": true,
+    "region_heights": {
+      "header": 31,
+      "workflow": 39,
+      "setup": 84,
+      "secondary_actions": 0,
+      "status": 29,
+      "result_selector": 31,
+      "provenance": 29,
+      "notebook": 398,
+      "plot_toolbar": 106
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-modern-success-setup-open-1008x681-font2x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace.!frame.!frame7.!notebook.!frame2.!frame.!canvas.!frame.!frame2.!combobox",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "declared-matrix",
+    "tested_sizes": [
+      [
+        1008,
+        681
+      ]
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "geometry-request",
+    "requested_size": [
+      1008,
+      681
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "compare-success",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 1,
+    "plot_height": 459,
+    "plot_width": 984,
+    "setup_visible": false,
+    "region_heights": {
+      "header": 18,
+      "workflow": 26,
+      "setup": 0,
+      "secondary_actions": 0,
+      "status": 16,
+      "result_selector": 18,
+      "provenance": 16,
+      "notebook": 551,
+      "plot_toolbar": 67
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-compare-success-1008x681-font1x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "compare-success-setup-open",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 1,
+    "plot_height": 254,
+    "plot_width": 984,
+    "setup_visible": true,
+    "region_heights": {
+      "header": 18,
+      "workflow": 26,
+      "setup": 201,
+      "secondary_actions": 0,
+      "status": 16,
+      "result_selector": 18,
+      "provenance": 16,
+      "notebook": 346,
+      "plot_toolbar": 67
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-compare-success-setup-open-1008x681-font1x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace.!frame.!frame7.!notebook.!frame2.!frame.!canvas.!frame.!frame2.!combobox",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "declared-matrix",
+    "tested_sizes": [
+      [
+        1008,
+        681
+      ]
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "geometry-request",
+    "requested_size": [
+      1008,
+      681
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "compare-success",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 2,
+    "plot_height": 344,
+    "plot_width": 984,
+    "setup_visible": false,
+    "region_heights": {
+      "header": 31,
+      "workflow": 39,
+      "setup": 0,
+      "secondary_actions": 0,
+      "status": 29,
+      "result_selector": 31,
+      "provenance": 29,
+      "notebook": 486,
+      "plot_toolbar": 106
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-compare-success-1008x681-font2x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "compare-success-setup-open",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 2,
+    "plot_height": 256,
+    "plot_width": 984,
+    "setup_visible": true,
+    "region_heights": {
+      "header": 31,
+      "workflow": 39,
+      "setup": 84,
+      "secondary_actions": 0,
+      "status": 29,
+      "result_selector": 31,
+      "provenance": 29,
+      "notebook": 398,
+      "plot_toolbar": 106
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-compare-success-setup-open-1008x681-font2x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace.!frame.!frame7.!notebook.!frame2.!frame.!canvas.!frame.!frame2.!combobox",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "declared-matrix",
+    "tested_sizes": [
+      [
+        1008,
+        681
+      ]
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "geometry-request",
+    "requested_size": [
+      1008,
+      681
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "partial-failure",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 1,
+    "plot_height": 459,
+    "plot_width": 984,
+    "setup_visible": false,
+    "region_heights": {
+      "header": 18,
+      "workflow": 26,
+      "setup": 0,
+      "secondary_actions": 0,
+      "status": 16,
+      "result_selector": 18,
+      "provenance": 16,
+      "notebook": 551,
+      "plot_toolbar": 67
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-partial-failure-1008x681-font1x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "partial-failure-setup-open",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 1,
+    "plot_height": 254,
+    "plot_width": 984,
+    "setup_visible": true,
+    "region_heights": {
+      "header": 18,
+      "workflow": 26,
+      "setup": 201,
+      "secondary_actions": 0,
+      "status": 16,
+      "result_selector": 18,
+      "provenance": 16,
+      "notebook": 346,
+      "plot_toolbar": 67
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-partial-failure-setup-open-1008x681-font1x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace.!frame.!frame7.!notebook.!frame2.!frame.!canvas.!frame.!frame2.!combobox",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "declared-matrix",
+    "tested_sizes": [
+      [
+        1008,
+        681
+      ]
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "geometry-request",
+    "requested_size": [
+      1008,
+      681
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "partial-failure",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 2,
+    "plot_height": 344,
+    "plot_width": 984,
+    "setup_visible": false,
+    "region_heights": {
+      "header": 31,
+      "workflow": 39,
+      "setup": 0,
+      "secondary_actions": 0,
+      "status": 29,
+      "result_selector": 31,
+      "provenance": 29,
+      "notebook": 486,
+      "plot_toolbar": 106
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-partial-failure-1008x681-font2x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "partial-failure-setup-open",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 2,
+    "plot_height": 256,
+    "plot_width": 984,
+    "setup_visible": true,
+    "region_heights": {
+      "header": 31,
+      "workflow": 39,
+      "setup": 84,
+      "secondary_actions": 0,
+      "status": 29,
+      "result_selector": 31,
+      "provenance": 29,
+      "notebook": 398,
+      "plot_toolbar": 106
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-partial-failure-setup-open-1008x681-font2x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace.!frame.!frame7.!notebook.!frame2.!frame.!canvas.!frame.!frame2.!combobox",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "declared-matrix",
+    "tested_sizes": [
+      [
+        1008,
+        681
+      ]
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "geometry-request",
+    "requested_size": [
+      1008,
+      681
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "both-failed",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 1,
+    "plot_height": 459,
+    "plot_width": 984,
+    "setup_visible": false,
+    "region_heights": {
+      "header": 18,
+      "workflow": 26,
+      "setup": 0,
+      "secondary_actions": 0,
+      "status": 16,
+      "result_selector": 18,
+      "provenance": 16,
+      "notebook": 551,
+      "plot_toolbar": 67
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-both-failed-1008x681-font1x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "both-failed-setup-open",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 1,
+    "plot_height": 254,
+    "plot_width": 984,
+    "setup_visible": true,
+    "region_heights": {
+      "header": 18,
+      "workflow": 26,
+      "setup": 201,
+      "secondary_actions": 0,
+      "status": 16,
+      "result_selector": 18,
+      "provenance": 16,
+      "notebook": 346,
+      "plot_toolbar": 67
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-both-failed-setup-open-1008x681-font1x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace.!frame.!frame7.!notebook.!frame2.!frame.!canvas.!frame.!frame2.!combobox",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "declared-matrix",
+    "tested_sizes": [
+      [
+        1008,
+        681
+      ]
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "geometry-request",
+    "requested_size": [
+      1008,
+      681
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "both-failed",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 2,
+    "plot_height": 344,
+    "plot_width": 984,
+    "setup_visible": false,
+    "region_heights": {
+      "header": 31,
+      "workflow": 39,
+      "setup": 0,
+      "secondary_actions": 0,
+      "status": 29,
+      "result_selector": 31,
+      "provenance": 29,
+      "notebook": 486,
+      "plot_toolbar": 106
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-both-failed-1008x681-font2x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "both-failed-setup-open",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 2,
+    "plot_height": 256,
+    "plot_width": 984,
+    "setup_visible": true,
+    "region_heights": {
+      "header": 31,
+      "workflow": 39,
+      "setup": 84,
+      "secondary_actions": 0,
+      "status": 29,
+      "result_selector": 31,
+      "provenance": 29,
+      "notebook": 398,
+      "plot_toolbar": 106
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-both-failed-setup-open-1008x681-font2x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace.!frame.!frame7.!notebook.!frame2.!frame.!canvas.!frame.!frame2.!combobox",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "declared-matrix",
+    "tested_sizes": [
+      [
+        1008,
+        681
+      ]
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "geometry-request",
+    "requested_size": [
+      1008,
+      681
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "previous-inputs-changed",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 1,
+    "plot_height": 459,
+    "plot_width": 984,
+    "setup_visible": false,
+    "region_heights": {
+      "header": 18,
+      "workflow": 26,
+      "setup": 0,
+      "secondary_actions": 0,
+      "status": 16,
+      "result_selector": 18,
+      "provenance": 16,
+      "notebook": 551,
+      "plot_toolbar": 67
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-previous-inputs-changed-1008x681-font1x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "previous-inputs-changed-setup-open",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 1,
+    "plot_height": 254,
+    "plot_width": 984,
+    "setup_visible": true,
+    "region_heights": {
+      "header": 18,
+      "workflow": 26,
+      "setup": 201,
+      "secondary_actions": 0,
+      "status": 16,
+      "result_selector": 18,
+      "provenance": 16,
+      "notebook": 346,
+      "plot_toolbar": 67
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-previous-inputs-changed-setup-open-1008x681-font1x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace.!frame.!frame7.!notebook.!frame2.!frame.!canvas.!frame.!frame2.!combobox",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "declared-matrix",
+    "tested_sizes": [
+      [
+        1008,
+        681
+      ]
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "geometry-request",
+    "requested_size": [
+      1008,
+      681
+    ]
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "previous-inputs-changed",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 2,
+    "plot_height": 344,
+    "plot_width": 984,
+    "setup_visible": false,
+    "region_heights": {
+      "header": 31,
+      "workflow": 39,
+      "setup": 0,
+      "secondary_actions": 0,
+      "status": 29,
+      "result_selector": 31,
+      "provenance": 29,
+      "notebook": 486,
+      "plot_toolbar": 106
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-previous-inputs-changed-1008x681-font2x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "previous-inputs-changed-setup-open",
+    "requested_size": [
+      1008,
+      681
+    ],
+    "actual_size": [
+      1008,
+      681
+    ],
+    "font_scale": 2,
+    "plot_height": 256,
+    "plot_width": 984,
+    "setup_visible": true,
+    "region_heights": {
+      "header": 31,
+      "workflow": 39,
+      "setup": 84,
+      "secondary_actions": 0,
+      "status": 29,
+      "result_selector": 31,
+      "provenance": 29,
+      "notebook": 398,
+      "plot_toolbar": 106
+    }
+  },
+  {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+    "mode": "exact",
+    "windowing_system": "win32",
+    "display": null,
+    "window_manager_probe": null,
+    "focused_widget": ".!sampleanalysisworkspace",
+    "screen": [
+      3440,
+      1440
+    ],
+    "virtual_root": [
+      0,
+      -290,
+      6440,
+      1920
+    ],
+    "tk_scaling": 0.9996339007871132,
+    "tk_patchlevel": "8.6.12",
+    "wm_min_size": [
+      980,
+      640
+    ],
+    "wm_max_size": [
+      6444,
+      1901
+    ],
+    "client_size": [
+      1008,
+      681
+    ],
+    "client_bounds": [
+      8,
+      31,
+      1016,
+      712
+    ],
+    "decorated_outer_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "work_area": [
+      0,
+      0,
+      3440,
+      1392
+    ],
+    "state": "screenshot",
+    "screenshot": "analysis-21c-previous-inputs-changed-setup-open-1008x681-font2x.png",
+    "screenshot_bounds": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "screenshot_size": [
+      1024,
+      720
+    ],
+    "complete_owned_window": true,
+    "screenshot_scope": "decorated"
+  }
+]
