@@ -265,58 +265,61 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self.displayUnitSelector.bind("<<ComboboxSelected>>", self._change_display_unit)
         self._summary_frame = summary
 
-        stage = ttk.LabelFrame(root, text="Workflow", padding=(6, 4))
-        stage.grid(row=1, column=0, sticky="ew", pady=(6, 0))
-        stage.columnconfigure(0, weight=1)
+        stage = ttk.Frame(root, padding=(0, 2))
+        stage.grid(row=1, column=0, sticky="ew", pady=(4, 0))
+        stage.columnconfigure(1, weight=1)
         self._stage_frame = stage
-        nav = ttk.Frame(stage)
-        nav.grid(row=0, column=0, sticky="ew")
-        nav.columnconfigure(0, weight=1)
-        self.stageIndicatorLabel = ttk.Label(nav, text="Inputs -> Analysis -> Results", justify="left")
-        self.stageIndicatorLabel.grid(row=0, column=0, sticky="w")
-        selectors = ttk.Frame(nav)
-        selectors.grid(row=0, column=1, sticky="e")
+        selectors = ttk.Frame(stage)
+        selectors.grid(row=0, column=0, sticky="w")
         for text in ("Inputs", "Analysis", "Results"):
-            ttk.Radiobutton(selectors, text=text, value=text, variable=self.stageVar).pack(side="left", padx=4)
-        self.stageGuideLabel = ttk.Label(stage, justify="left", wraplength=900)
-        self.stageGuideLabel.grid(row=1, column=0, sticky="ew", pady=(3, 0))
+            ttk.Radiobutton(selectors, text=text, value=text, variable=self.stageVar).pack(side="left", padx=2)
         stage_actions = ttk.Frame(stage)
-        stage_actions.grid(row=2, column=0, sticky="w", pady=(3, 0))
-        self.stagePrimaryButton = ttk.Button(stage_actions)
-        self.stagePrimaryButton.pack(side="left")
-        self.stageBackButton = ttk.Button(stage_actions)
-        self.stageBackButton.pack(side="left", padx=8)
+        self._stage_actions = stage_actions
+        self._stage_actions_wrapped = False
+        stage_actions.grid(row=0, column=1, sticky="e")
+        self.stagePrimaryButton = ttk.Button(stage_actions, width=14)
+        self.stagePrimaryButton.pack(side="left", padx=(8, 0))
+        self.stageBackButton = ttk.Button(stage_actions, width=15)
+        self.stageBackButton.pack(side="left", padx=(6, 0))
+        self.cancelButton = ttk.Button(stage_actions, text="Cancel", command=self._cancel_job, state="disabled", width=6)
+        self.cancelButton.pack(side="left", padx=(6, 0))
+        self.setupToggleButton = ttk.Button(stage_actions, text="Hide setup", command=self._toggle_setup, width=10)
+        self.setupToggleButton.pack(side="left", padx=(6, 0))
+        self.stageGuideLabel = ttk.Label(stage, justify="left", wraplength=900)
+        self.stageGuideLabel.grid(row=2, column=0, columnspan=2, sticky="ew", pady=(2, 0))
 
-        setup = ttk.LabelFrame(root, text="Setup", padding=4)
-        setup.grid(row=2, column=0, sticky="ew", pady=(8, 0))
+        setup = ttk.Frame(root, padding=(0, 2))
+        setup.grid(row=2, column=0, sticky="ew", pady=(4, 0))
         self.setupBody = setup
         setup_canvas = tk.Canvas(setup, height=230, highlightthickness=0)
         self._setup_canvas = setup_canvas
         setup_canvas.grid(row=0, column=0, sticky="nsew")
         setup.columnconfigure(0, weight=1)
         setup.rowconfigure(0, weight=1)
-        ttk.Scrollbar(setup, orient="vertical", command=setup_canvas.yview).grid(row=0, column=1, sticky="ns")
-        ttk.Scrollbar(setup, orient="horizontal", command=setup_canvas.xview).grid(row=1, column=0, sticky="ew")
-        setup_canvas.configure(yscrollcommand=setup.children['!scrollbar'].set,
-                       xscrollcommand=setup.children['!scrollbar2'].set)
-        controls = ttk.Frame(setup_canvas, padding=8)
+        self._setup_vertical = ttk.Scrollbar(setup, orient="vertical", command=setup_canvas.yview)
+        self._setup_vertical.grid(row=0, column=1, sticky="ns")
+        self._setup_horizontal = ttk.Scrollbar(setup, orient="horizontal", command=setup_canvas.xview)
+        setup_canvas.configure(yscrollcommand=self._setup_vertical.set,
+                       xscrollcommand=self._setup_horizontal.set)
+        controls = ttk.Frame(setup_canvas, padding=(8, 4))
         self.setupControls = controls
         setup_canvas.create_window((0, 0), window=controls, anchor="nw")
-        controls.bind("<Configure>", lambda event: setup_canvas.configure(scrollregion=setup_canvas.bbox("all")))
+
+        def sync_setup_scroll(_event=None):
+            setup_canvas.configure(scrollregion=setup_canvas.bbox("all"))
+            if controls.winfo_reqwidth() > setup_canvas.winfo_width() > 1:
+                self._setup_horizontal.grid(row=1, column=0, sticky="ew")
+            else:
+                self._setup_horizontal.grid_remove()
+        controls.bind("<Configure>", sync_setup_scroll)
+        setup_canvas.bind("<Configure>", sync_setup_scroll, add="+")
 
         self._build_method_settings(controls)
 
         primary = ttk.Frame(root)
-        primary.grid(row=3, column=0, sticky="ew", pady=4)
         self._primary_actions = primary
         self.runButton = ttk.Button(primary, text="Run analysis", command=self._run_analysis)
-        self.runButton.grid(row=0, column=0, sticky="w")
-        self.cancelButton = ttk.Button(primary, text="Cancel", command=self._cancel_job, state="disabled")
-        self.cancelButton.grid(row=0, column=1, sticky="w", padx=8)
-        self.setupToggleButton = ttk.Button(primary, text="Hide setup", command=self._toggle_setup)
-        self.setupToggleButton.grid(row=0, column=2, sticky="w")
         self.backButton = ttk.Button(primary, text="Back to preparation", command=self._on_close)
-        self.backButton.grid(row=0, column=3, sticky="w", padx=8)
         action_frame = ttk.Frame(root)
         action_frame.grid(row=4, column=0, sticky="ew")
         self._secondary_actions = action_frame
@@ -360,9 +363,12 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self._status_window = self._status_canvas.create_window((0, 0), window=self.statusLabel, anchor="nw")
         self._status_scroll = ttk.Scrollbar(status_frame, orient="vertical", command=self._status_canvas.yview)
         self._status_canvas.configure(yscrollcommand=self._status_scroll.set)
+        self._status_canvas.configure(takefocus=True)
+        self._status_canvas.bind("<Up>", lambda event: self._status_canvas.yview_scroll(-1, "units"))
+        self._status_canvas.bind("<Down>", lambda event: self._status_canvas.yview_scroll(1, "units"))
         self.statusLabel.bind("<Configure>", self._queue_layout)
 
-        results = ttk.Frame(root, padding=(0, 4))
+        results = ttk.Frame(root, padding=(0, 2))
         results.grid(row=6, column=0, sticky="nsew")
         results.columnconfigure(0, weight=1)
         results.rowconfigure(2, weight=1)
@@ -373,10 +379,12 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             values=("Current request",), state="readonly", width=60)
         self.resultViewSelector.grid(row=0, column=0, sticky="ew")
         self.resultViewSelector.bind("<<ComboboxSelected>>", self._select_result_view)
+        self.resultSaveGraphButton = ttk.Button(results, text="Save graph", command=self._save_graph)
+        self.resultSaveGraphButton.grid(row=0, column=1, padx=(6, 0), sticky="e")
         self.resultProvenanceLabel = ttk.Label(results, textvariable=self.resultProvenanceVar, justify="left")
-        self.resultProvenanceLabel.grid(row=1, column=0, sticky="ew", pady=4)
+        self.resultProvenanceLabel.grid(row=1, column=0, columnspan=2, sticky="ew", pady=4)
         views = ttk.Notebook(results)
-        views.grid(row=2, column=0, sticky="nsew")
+        views.grid(row=2, column=0, columnspan=2, sticky="nsew")
         self.resultsNotebook = views
         table_frame = ttk.Frame(views)
         plot_frame = ttk.Frame(views)
@@ -716,6 +724,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
                 number.text.set(pending[str(number.canonical)])
         self._save_presentation()
         self._refresh_display_tables()
+        self._refresh_input_stage_table()
         self._refresh_graph()
 
     def _refresh_display_tables(self):
@@ -913,6 +922,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self.plotTypeVar.set(NV_PLOT)
         self.plotScaleVar.set("Linear Y")
         self._invalidate_pending_graph_history()
+        self.stageVar.set("Results")
         self.resultsNotebook.select(self._plot_frame)
         self._refresh_graph()
 
@@ -1074,9 +1084,11 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self._setup_visible = visible
         if visible:
             self.setupBody.grid()
-            self._secondary_actions.grid()
         else:
             self.setupBody.grid_remove()
+        if visible and self.stageVar.get() != "Results":
+            self._secondary_actions.grid()
+        else:
             self._secondary_actions.grid_remove()
         self.setupToggleButton.configure(text="Hide setup" if visible else "Show setup")
         self._queue_layout()
@@ -1090,25 +1102,43 @@ class SampleAnalysisWorkspace(tk.Toplevel):
     def _reflow_analysis_layout(self) -> None:
         self._layout_pending = False
         width = max(1, self._layout_root.winfo_width() - 24)
-        for label in (self.statusLabel, self.resultProvenanceLabel, self.stageGuideLabel, self.inputsSelectionLabel, self.outputIntentHelp):
+        for label in (self.statusLabel, self.resultProvenanceLabel, self.inputsSelectionLabel, self.outputIntentHelp):
             if int(label.cget("wraplength") or 0) != width:
                 label.configure(wraplength=width)
+        if int(self.stageGuideLabel.cget("wraplength") or 0) != width:
+            self.stageGuideLabel.configure(wraplength=width)
         self._status_canvas.itemconfigure(self._status_window, width=width)
         line_height = tkfont.nametofont("TkDefaultFont").metrics("linespace")
-        status_height = min(self.statusLabel.winfo_reqheight(), line_height * 2 + 4)
+        status_lines = 1 if self.stageVar.get() == "Results" else 2
+        status_height = min(self.statusLabel.winfo_reqheight(), line_height * status_lines + 4)
         if int(self._status_canvas.cget("height")) != status_height:
             self._status_canvas.configure(height=status_height)
         self._status_canvas.configure(scrollregion=self._status_canvas.bbox("all"))
-        if self.statusLabel.winfo_reqheight() > status_height:
+        if self.statusLabel.winfo_reqheight() > status_height and self._status_scroll.winfo_reqheight() <= status_height:
             self._status_scroll.grid(row=0, column=1, sticky="ns")
         else:
             self._status_scroll.grid_remove()
-        reserve = 240 + self.resultViewSelector.winfo_reqheight() + self.resultProvenanceLabel.winfo_reqheight() + line_height + 32 + self.plotToolbar.winfo_reqheight()
+        selectors_width = self._stage_frame.grid_slaves(row=0, column=0)[0].winfo_reqwidth() if self._stage_frame.grid_slaves(row=0, column=0) else 0
+        wrap = selectors_width + self._stage_actions.winfo_reqwidth() + 16 > width
+        if wrap != self._stage_actions_wrapped:
+            self._stage_actions_wrapped = wrap
+            if wrap:
+                self._stage_actions.grid_configure(row=1, column=0, columnspan=2, sticky="w")
+            else:
+                self._stage_actions.grid_configure(row=0, column=1, columnspan=1, sticky="e")
+        selector_height = max(self.resultViewSelector.winfo_reqheight(), self.resultSaveGraphButton.winfo_reqheight())
+        reserve = 240 + selector_height + self.resultProvenanceLabel.winfo_reqheight() + line_height + 23 + self.plotToolbar.winfo_reqheight()
         self._layout_root.rowconfigure(6, minsize=reserve)
         if self._setup_visible:
-            fixed = self._summary_frame.winfo_reqheight() + self._primary_actions.winfo_reqheight() + self._status_frame.winfo_reqheight() + self._secondary_actions.winfo_reqheight() + 40
+            fixed = (self._summary_frame.winfo_reqheight() + self._stage_frame.winfo_reqheight() + self._status_frame.winfo_reqheight()
+                     + (self._secondary_actions.winfo_reqheight() if self._secondary_actions.winfo_ismapped() else 0) + 40)
             setup_overhead = max(0, self.setupBody.winfo_reqheight() - self._setup_canvas.winfo_reqheight())
-            height = max(40, min(230, self._layout_root.winfo_height() - reserve - fixed - setup_overhead))
+            minimum = 4 if self.stageVar.get() == "Results" else 40
+            height = max(minimum, min(230, self._layout_root.winfo_height() - reserve - fixed - setup_overhead))
+            if height < self._setup_vertical.winfo_reqheight():
+                self._setup_vertical.grid_remove()
+            else:
+                self._setup_vertical.grid()
             if int(self._setup_canvas.cget("height")) != height:
                 self._setup_canvas.configure(height=height)
         self._refresh_summary_banner()
@@ -1306,42 +1336,50 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         locked = self._busy or self._history_loading or self._exporting
         if stage == "Inputs":
             self.stageGuideLabel.configure(text="Inputs: confirm included accepted snapshots, calibration, and readiness before analysis.")
-            self.stagePrimaryButton.configure(text="Continue to analysis", command=lambda: self.stageVar.set("Analysis"),
+            self.stagePrimaryButton.configure(text="Continue to analysis", width=21, command=lambda: self.stageVar.set("Analysis"),
                 state="disabled" if problem or locked else "normal")
-            self.stageBackButton.configure(text="Back to preparation", command=self._on_close)
+            self.stageBackButton.configure(text="Back to preparation", width=20, command=self._on_close)
             if problem and self.statusVar.get() in ("Ready", "Current inputs unavailable; saved history remains accessible"):
                 self.statusVar.set(problem)
         elif stage == "Analysis":
             self.stageGuideLabel.configure(text="Analysis: choose method and output intent, then run once when ready.")
-            self.stagePrimaryButton.configure(text="Run analysis", command=self._run_analysis,
+            self.stagePrimaryButton.configure(text="Run analysis", width=14, command=self._run_analysis,
                 state="disabled" if locked else "normal")
-            self.stageBackButton.configure(text="Back to inputs", command=lambda: self.stageVar.set("Inputs"))
+            self.stageBackButton.configure(text="Back to inputs", width=15, command=lambda: self.stageVar.set("Inputs"))
         else:
             self.stageGuideLabel.configure(text="Results: inspect the selected run, then export results or adjust analysis.")
-            self.stagePrimaryButton.configure(text="Export results", command=self._export_run,
+            self.stagePrimaryButton.configure(text="Export results", width=14, command=self._export_run,
                 state="disabled" if locked else "normal")
-            self.stageBackButton.configure(text="Adjust analysis", command=lambda: self.stageVar.set("Analysis"))
+            self.stageBackButton.configure(text="Adjust analysis", width=15, command=self._adjust_analysis)
+        if stage == "Results":
+            self.stageGuideLabel.grid_remove()
+        else:
+            self.stageGuideLabel.grid()
         self.stageBackButton.configure(state="disabled" if locked else "normal")
         self._refresh_input_stage_table()
 
     def _refresh_input_stage_table(self) -> None:
         if not hasattr(self, "inputsTable"):
             return
-        signature = tuple((image.image_id, image.display_name, image.analysis_included,
+        unit = self.displayUnitVar.get()
+        signature = (unit,) + tuple((image.image_id, image.display_name, image.analysis_included,
                            image.accepted_snapshot.snapshot_id if image.accepted_snapshot is not None else None,
                            image.draft_revision, calibration_mm_per_px(image)) for image in self.project.images)
         if signature == self._input_table_signature:
             return
         self._input_table_signature = signature
+        previous_id = next((self._input_row_image_ids.get(row) for row in self.inputsTable.selection()), None) \
+            if getattr(self, "_input_row_image_ids", None) else None
         self._input_row_image_ids = {}
         self.inputsTable.delete(*self.inputsTable.get_children())
         selected = None
+        first_included = None
         for image in self.project.images:
             mm = calibration_mm_per_px(image)
             included = "Yes" if image.analysis_included else "No"
             accepted = "Yes" if image.accepted_snapshot is not None else "No"
             newer = image.accepted_snapshot is not None and image.draft_revision > image.accepted_snapshot.draft_revision
-            calibration = f"{mm:.8g} mm/px" if mm is not None else "missing"
+            calibration = f"{mm / unit_scale(unit):.8g} {unit}/px" if mm is not None else "missing"
             problems = []
             if image.analysis_included and image.accepted_snapshot is None:
                 problems.append("accept mask")
@@ -1352,8 +1390,11 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             status = ", ".join(problems) if problems else "ready"
             row_id = self.inputsTable.insert("", "end", values=(image.display_name, included, accepted, calibration, status))
             self._input_row_image_ids[row_id] = image.image_id
-            if selected is None and image.analysis_included:
+            if image.image_id == previous_id:
                 selected = row_id
+            if first_included is None and image.analysis_included:
+                first_included = row_id
+        selected = selected or first_included
         if selected is None and self.inputsTable.get_children():
             selected = self.inputsTable.get_children()[0]
         if selected is not None:
@@ -2235,12 +2276,23 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         for index, row_id in enumerate(sorted(rows, key=key)):
             self.objectsTable.move(row_id, "", index)
 
+    def _adjust_analysis(self):
+        if self._busy or self._history_loading or self._exporting:
+            return
+        if self._selected_saved_run is not None or self.resultViewVar.get() != "Current request":
+            if not self._use_run_settings():
+                return
+        else:
+            self.statusVar.set("Adjusting current request; editable draft retained")
+        self.stageVar.set("Analysis")
+
     def _use_run_settings(self):
         data = self._saved_view_data
         if data is None and self._displayed_request is not None:
             data = self._projection_views.get(self._displayed_request.request_id)
         if data is None:
-            return
+            self.statusVar.set("No completed run settings are available to restore")
+            return False
         for name, value in data["draft_settings"].items():
             if name in self._variables:
                 self._variables[name].set(value)
@@ -2258,7 +2310,15 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         legacy = next((method for method in data["methods"] if method["method_id"] == "legacy"), None)
         if legacy is not None and legacy["settings"] is not None:
             self._source_keys = tuple(tuple(item) for item in legacy["settings"].get("source_keys", ()))
-        self.statusVar.set("Saved run settings copied to editable setup; accepted inputs unchanged")
+        captured = {(image["image_id"], image["snapshot_id"], image["mm_per_px"]) for image in data["images"]}
+        current = {(image.image_id, image.accepted_snapshot.snapshot_id if image.accepted_snapshot else None,
+                    calibration_mm_per_px(image)) for image in self.project.images if image.analysis_included}
+        message = f"Settings of run {data['run_id'][:8]} restored; accepted inputs unchanged"
+        if captured != current:
+            message += (f" | Current inputs differ from this run: {len(captured - current)} captured input(s) not current, "
+                        f"{len(current - captured)} current input(s) not in the run")
+        self.statusVar.set(message)
+        return True
 
     def _export_run(self):
         if self._exporting or self._busy or self._history_loading:

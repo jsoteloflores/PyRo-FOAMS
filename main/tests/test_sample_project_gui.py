@@ -2,6 +2,7 @@ import contextlib
 import ctypes
 import io
 import json
+import math
 import os
 import platform
 import subprocess
@@ -415,7 +416,7 @@ class TestLiveSampleProjectGui(unittest.TestCase):
                         window.plotCanvas.draw()
                         pixels = np.asarray(window.plotCanvas.buffer_rgba())
                         self.assertGreater(np.count_nonzero(np.any(pixels[:, :, :3] < 200, axis=2)), 100)
-                        self.assertTrue(window.runButton.winfo_ismapped())
+                        self.assertTrue(window.stagePrimaryButton.winfo_ismapped())
                         self.assertLessEqual(window.statusVar.get().count("\n"), 1)
             finally:
                 for name, size in fonts.items():
@@ -740,7 +741,13 @@ class TestLiveSampleProjectGui(unittest.TestCase):
                    "actual_size": [window.winfo_width(), window.winfo_height()],
                    "font_scale": font_scale, "tk_scaling": float(window.tk.call("tk", "scaling")),
                    "plot_height": plot.winfo_height(), "plot_width": plot.winfo_width(),
-                   "setup_visible": window._setup_visible}
+                   "setup_visible": window._setup_visible,
+                   "region_heights": {name: widget.winfo_height() if widget.winfo_ismapped() else 0 for name, widget in (
+                       ("header", window._summary_frame), ("workflow", window._stage_frame),
+                        ('setup', window.setupBody), ("secondary_actions", window._secondary_actions),
+                       ("secondary_actions", window._secondary_actions), ("status", window._status_frame),
+                       ("result_selector", window.resultViewSelector), ("provenance", window.resultProvenanceLabel),
+                       ("notebook", window.resultsNotebook), ("plot_toolbar", window.plotToolbar))}}
         print("ANALYSIS_LAYOUT: " + json.dumps(metrics), flush=True)
         self._record_geometry(window, state, **{key: value for key, value in metrics.items() if key != "state"})
         self._capture_owned_window(window, f"analysis-21c-{state}-{width}x{height}-font{font_scale}x.png")
@@ -748,15 +755,16 @@ class TestLiveSampleProjectGui(unittest.TestCase):
         self.assertEqual(metrics["actual_size"], metrics["requested_size"], diagnostic)
         self.assertEqual(window._setup_visible, not focused, diagnostic)
         self.assertGreaterEqual(plot.winfo_height(), 240, diagnostic)
+        self.assertGreaterEqual(plot.winfo_rooty(), window.winfo_rooty(), diagnostic)
+        self.assertLessEqual(plot.winfo_rooty() + plot.winfo_height(), window.winfo_rooty() + window.winfo_height(), diagnostic)
         self.assertGreaterEqual(window.plotAxes.get_window_extent(window.plotCanvas.get_renderer()).height, 120, diagnostic)
-        for control in (window.runButton, window.cancelButton, window.setupToggleButton,
-                        window.resultViewSelector, window.backButton):
+        for control in (window.stagePrimaryButton, window.stageBackButton, window.cancelButton, window.setupToggleButton,
+                        window.resultViewSelector, window.resultSaveGraphButton):
             self.assertTrue(control.winfo_ismapped(), diagnostic)
             self.assertGreaterEqual(control.winfo_rooty(), window.winfo_rooty(), diagnostic)
             self.assertLessEqual(control.winfo_rooty() + control.winfo_height(), window.winfo_rooty() + window.winfo_height(), diagnostic)
             self.assertLessEqual(control.winfo_rootx() + control.winfo_width(), window.winfo_rootx() + window.winfo_width(), diagnostic)
-        self.assertLessEqual(window.statusLabel.winfo_height() if not window._status_scroll.winfo_ismapped()
-                             else window._status_canvas.winfo_height(), tkfont.nametofont("TkDefaultFont").metrics("linespace") * 2 + 4)
+        self.assertLessEqual(window._status_canvas.winfo_height(), tkfont.nametofont("TkDefaultFont").metrics("linespace") * 2 + 4)
 
     def test_analysis_results_focused_layout_preserves_state(self):
         from main.core.sample_analysis import prepare_legacy_analysis, prepare_modern_analysis
@@ -831,7 +839,7 @@ class TestLiveSampleProjectGui(unittest.TestCase):
                             self.assertEqual(window.resultProvenanceVar.get(), provenance)
                             self.assertEqual(window._settings_signature(), signature)
                             self.assertEqual((legacy_calls.call_count, modern_calls.call_count), counts)
-                            window.runButton.focus_force()
+                            window.stagePrimaryButton.focus_force()
                             self.root.update()
                             reached = set()
                             for _ in range(12):
@@ -839,8 +847,8 @@ class TestLiveSampleProjectGui(unittest.TestCase):
                                 reached.add(focused)
                                 focused.event_generate("<Tab>")
                                 self.root.update()
-                            self.assertTrue({window.runButton, window.setupToggleButton, window.backButton,
-                                             window.resultViewSelector}.issubset(reached))
+                            self.assertTrue({window.stagePrimaryButton, window.stageBackButton, window.setupToggleButton,
+                                             window.resultViewSelector, window.resultSaveGraphButton}.issubset(reached))
                     for name, size in font_sizes.items():
                         tkfont.nametofont(name).configure(size=size)
         finally:
@@ -1757,6 +1765,148 @@ class TestLiveSampleProjectGui(unittest.TestCase):
         self.assertEqual(window.plotTypeVar.get(), sample_analysis.NA_PLOT)
         self.assertEqual(len(project.analysis_runs), before + 2)
         window._on_close()
+
+    def test_inputs_units_adjust_older_run_and_reopened_export(self):
+        import csv
+
+        from main.core.sample_project_io import open_project, save_project
+        from main.gui.analysis_inputs import MICROMETRES
+        from main.tests.test_sample_analysis import TestSampleAnalysisAdapters
+
+        project, _ = TestSampleAnalysisAdapters()._snapshot_with_three_images()
+        set_analysis_included(project.images[2], False)
+        for image in project.images[:2]:
+            set_calibration(image, 0.001, "mm")
+        science = ("prepare_legacy_analysis", "prepare_modern_analysis", "analyze_legacy_prepared", "analyze_modern_prepared")
+
+        def forbid_science(stack):
+            for function in science:
+                stack.enter_context(patch("main.gui.sample_analysis." + function, side_effect=AssertionError("presentation invoked science")))
+
+        def choose_unit(window, unit):
+            window.displayUnitSelector.set(unit)
+            window.displayUnitSelector.event_generate("<<ComboboxSelected>>")
+            self.root.update()
+
+        def calibration_cell(window, image_id):
+            row = next(row for row, owner in window._input_row_image_ids.items() if owner == image_id)
+            return window.inputsTable.item(row, "values")[3]
+
+        window = sample_analysis.SampleAnalysisWorkspace(self.root, project, create_analysis_snapshot(project))
+        self.root.update()
+        second = project.images[1].image_id
+        row = next(row for row, owner in window._input_row_image_ids.items() if owner == second)
+        window.inputsTable.selection_set(row)
+        self.root.update()
+        with contextlib.ExitStack() as mocks:
+            forbid_science(mocks)
+            self.assertEqual(calibration_cell(window, second), "0.001 mm/px")
+            choose_unit(window, MICROMETRES)
+            self.assertEqual(calibration_cell(window, second), f"1 {MICROMETRES}/px")
+            self.assertEqual(window._input_row_image_ids[window.inputsTable.selection()[0]], second)
+            choose_unit(window, "mm")
+            self.assertEqual(calibration_cell(window, second), "0.001 mm/px")
+            self.assertEqual(window._input_row_image_ids[window.inputsTable.selection()[0]], second)
+        self.assertFalse(project.analysis_runs)
+
+        window.stagePrimaryButton.invoke()
+        window.modeVar.set(sample_analysis.MODE_BINNED)
+        for detection, edges in (("0.001", "0.001,0.01,0.1"), ("0.002", "0.002,0.02,0.1")):
+            window.modernMinDetectableVar.set(detection)
+            window.modernEdgesVar.set(edges)
+            window.stageVar.set("Analysis")
+            window.stagePrimaryButton.invoke()
+            self._wait_until(lambda: not window._busy, self.root)
+            self.assertEqual(window.statusVar.get(), "Modern run complete", window.resultsText.get("1.0", "end"))
+        older, newer = project.analysis_runs
+        self.assertNotEqual(older.data()["draft_settings"]["modernEdgesVar"], newer.data()["draft_settings"]["modernEdgesVar"])
+        window._on_close()
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            save_project(project, root / "project")
+            restored = open_project(root / "project")
+            accepted = tuple(image.accepted_snapshot.snapshot_id for image in restored.images if image.analysis_included)
+            window = sample_analysis.SampleAnalysisWorkspace(self.root, restored, create_analysis_snapshot(restored))
+            self.root.update()
+            label_of = {saved.run_id: label for label, saved in window._saved_labels.items()}
+            self.assertIn(sample_analysis.MODE_BINNED, label_of[older.run_id])
+
+            def select(run_id, wait=True):
+                window.resultViewVar.set(label_of[run_id])
+                window.resultViewSelector.event_generate("<<ComboboxSelected>>")
+                if wait:
+                    self._wait_until(lambda: window._selected_saved_run is not None
+                                     and window._selected_saved_run.run_id == run_id and not window._history_loading, self.root)
+
+            with contextlib.ExitStack() as mocks:
+                forbid_science(mocks)
+                choose_unit(window, MICROMETRES)
+                select(older.run_id)
+                self.assertEqual(window.stageVar.get(), "Results")
+                select(newer.run_id, wait=False)
+                window.cancelButton.invoke()
+                idle_until = time.monotonic() + 0.3
+                self._wait_until(lambda: time.monotonic() >= idle_until, self.root)
+                self.assertEqual(window._selected_saved_run.run_id, older.run_id)
+                self.assertEqual(window.resultViewVar.get(), label_of[older.run_id])
+                with patch("main.gui.sample_analysis.run_tables", side_effect=RuntimeError("injected history failure")):
+                    select(newer.run_id, wait=False)
+                    self._wait_until(lambda: not window._history_loading, self.root)
+                self.assertIn("History load failed", window.statusVar.get())
+                self.assertEqual(window._selected_saved_run.run_id, older.run_id)
+                self.assertEqual(window.resultViewVar.get(), label_of[older.run_id])
+
+                window.resultsNotebook.select(window._plot_frame)
+                window.plotTypeVar.set(sample_analysis.NA_PLOT)
+                window.plotTypeSelector.event_generate("<<ComboboxSelected>>")
+                self.root.update()
+                self.assertEqual(window._plotted_metadata["run_id"], older.run_id)
+                self.assertEqual(window._plotted_metadata["display_units"]["length"], MICROMETRES)
+                self.assertIn(f"({MICROMETRES})", window.plotAxes.get_xlabel())
+                with patch("main.gui.sample_analysis.filedialog.askdirectory", return_value=str(root)):
+                    window.stagePrimaryButton.invoke()
+                    self._wait_until(lambda: not window._exporting, self.root)
+                self.assertIn("Export complete", window.statusVar.get())
+                with (root / ("run-" + older.run_id) / "distributions.csv").open(encoding="utf-8", newline="") as handle:
+                    exported = list(csv.DictReader(handle))
+                saved = {(row["run_id"], row["method_id"], row["row_ordinal"]): row for row in older.data()["tables"]["distributions"]}
+                csv_row = next(row for row in exported if row["method_id"] == "modern" and row["stage"] == "selected"
+                               and row["na_per_mm2"] and float(row["na_per_mm2"]) > 0)
+                self.assertEqual(csv_row["run_id"], older.run_id)
+                native = saved[(older.run_id, "modern", int(csv_row["row_ordinal"]))]
+                self.assertEqual(float(csv_row["na_per_mm2"]), native["na_per_mm2"])
+                self.assertEqual(float(csv_row["plot_diameter_mm"]), native["plot_diameter_mm"])
+                line = next(line for line in window.plotAxes.lines
+                            if line.get_label() == f"{sample_analysis.MODE_BINNED} {native['group_id']} selected")
+                index = next(i for i, x in enumerate(line.get_xdata()) if math.isclose(x, native["plot_diameter_mm"] * 1000))
+                self.assertEqual(line.get_ydata()[index], native["na_per_mm2"])
+                window.plotDensityUnitsVar.set("Match display units")
+                window._graph_option_changed("Density units")
+                line = next(line for line in window.plotAxes.lines
+                            if line.get_label() == f"{sample_analysis.MODE_BINNED} {native['group_id']} selected")
+                self.assertAlmostEqual(line.get_ydata()[index], native["na_per_mm2"] * 1e-6)
+                self.assertEqual(window._plotted_metadata["run_id"], older.run_id)
+                print("GRAPH_CSV_EXAMPLE: " + json.dumps({"run_id": older.run_id, "method_id": "modern",
+                    "row_ordinal": native["row_ordinal"], "csv_na_per_mm2": csv_row["na_per_mm2"],
+                    "csv_plot_diameter_mm": csv_row["plot_diameter_mm"], "displayed_diameter": line.get_xdata()[index],
+                    "displayed_diameter_unit": MICROMETRES, "displayed_na": line.get_ydata()[index],
+                    "displayed_na_unit": window._display_units()["N_A"]}), flush=True)
+                self.assertEqual(len(restored.analysis_runs), 2)
+
+                set_calibration(restored.images[0], 0.0011, "mm")
+                window.modernMinDetectableVar.set("0.005")
+                window.stageBackButton.invoke()
+                self.root.update()
+            self.assertEqual(window.stageVar.get(), "Analysis")
+            self.assertEqual(window.modeVar.get(), sample_analysis.MODE_BINNED)
+            self.assertEqual(window.modernMinDetectableVar.get(), "0.001")
+            self.assertEqual(window.modernEdgesVar.get(), "0.001,0.01,0.1")
+            self.assertEqual(window.displayUnitVar.get(), MICROMETRES)
+            self.assertIn("Current inputs differ", window.statusVar.get())
+            self.assertEqual(tuple(image.accepted_snapshot.snapshot_id for image in restored.images if image.analysis_included), accepted)
+            self.assertEqual(len(restored.analysis_runs), 2)
+            window._on_close()
 
     def _assert_workspace_controls_fit(self, width, height, artifact_dir, font_scale):
         self._request_geometry(self.root, width, height)

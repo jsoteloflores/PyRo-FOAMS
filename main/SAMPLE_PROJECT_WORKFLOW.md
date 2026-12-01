@@ -64,9 +64,11 @@ The stage selector is presentation state only. Switching stages does not run pre
 
 ### Inputs stage
 
-The Inputs table reports each image's included status, accepted status, calibration and actionable issues. If an image has a newer unaccepted draft, the stage explains that analysis still uses the accepted snapshot until replacement is explicitly accepted in preparation. No silent include/exclude/accept/calibration edits are made.
+The Inputs table reports each image's included status, accepted status, calibration and actionable issues. Calibration is shown per pixel in the selected display unit (for example 0.001 mm/px appears as 1 µm/px) and updates when the unit changes, keeping the selected image. If an image has a newer unaccepted draft, the stage explains that analysis still uses the accepted snapshot until replacement is explicitly accepted in preparation. No silent include/exclude/accept/calibration edits are made.
 
 Primary action is **Continue to analysis** and is disabled when required current inputs are invalid. Saved-run history remains available even when current inputs are invalid.
+
+The workflow bar at the top holds the stage selector, the stage's primary and back actions, **Cancel** and **Show/Hide setup**. It wraps onto a second line only when the window is too narrow. In Results the guidance text and the secondary Inputs/Setup/Saved-run action strip are hidden so the graph keeps its space; their Results equivalents are **Export results**, **Adjust analysis** and the plot toolbar.
 
 ### Analysis stage
 
@@ -105,7 +107,7 @@ Display names are centralized in `main/gui/sample_analysis.py` (`METHOD_LABELS`,
 
 Compare names both participants in its summary and per-method provenance. "Inverse Saltykov (Jeppsson et al.)" is reserved for the future implemented estimator and is not used. Saved setups and run records keep the stored preset token `Modern analysis`, so older projects, run payloads, scientific identifiers and canonical CSV headers are unchanged; the UI maps that token to the new display name.
 
-Exports remain tied to the selected record. Example (binned run, exported `distributions.csv`): run `bf61f83a…`, method `modern`, `row_ordinal` 3, group-1 bin 1, `plot_diameter_mm` 0.031622776601683798 and `na_per_mm2` 69.444444444444443 match the saved record exactly; with micrometre display and **Match display units**, the graph shows 31.62 µm and 6.944e-05 µm^-2.
+**Export results** exports the selected completed record, even when current settings or inputs differ. **Adjust analysis** on a saved or previous run restores that run's editable settings (method, values and source assignments) into the current display units, then opens Analysis. It does not change accepted inputs; if current inputs differ from the run, the status line says so. On the current request, Adjust analysis keeps the current draft.
 
 ## Current limitations
 
