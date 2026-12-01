@@ -1,0 +1,72 @@
+{
+  "purpose": "experimental synthetic PyRo reference; not validated for GUI or real samples",
+  "seeds": [
+    2901,
+    2902,
+    2903
+  ],
+  "cell_count": 500,
+  "population_number_density_per_mm3": 100.0,
+  "populations": {
+    "baseline_lognormal": [
+      [
+        1.0,
+        -2.8134107167600364,
+        0.4
+      ]
+    ],
+    "sparse_large_tail": [
+      [
+        0.94,
+        -2.900422093749666,
+        0.33
+      ],
+      [
+        0.06,
+        -1.6607312068216509,
+        0.25
+      ]
+    ]
+  },
+  "areas_mm2": {
+    "fine": 40.0,
+    "coarse": 200.0
+  },
+  "calibrations_mm_per_px": {
+    "fine": 0.001,
+    "coarse": 0.004
+  },
+  "lower_radius_limits_mm": {
+    "nominal": [
+      0.006,
+      0.018
+    ],
+    "shifted": [
+      0.008,
+      0.022
+    ]
+  },
+  "fine_upper_radius_mm": 0.09,
+  "crossover_policy": "predeclared 0.05 mm, nearest eligible shared-grid edge; no fitting or blending",
+  "matched_tail_radius_mm": 0.065,
+  "large_tail_radius_mm": 0.12,
+  "large_tail_policy": "separate coarse-owned combined support; not a fine/coarse matched-support comparison",
+  "bandwidth_policy": "independent Brief 27 automatic bandwidth per group and scenario",
+  "section_sampling": "independent Poisson counts by exposure, length-biased parent mixture, uniform plane offset",
+  "outer_edge": "1.5 times the largest retained radius across both groups",
+  "field_overlap": "non_overlapping",
+  "examples": {
+    "baseline_lognormal": {
+      "seed": 2901,
+      "scenario": "nominal",
+      "edge_index": 60
+    },
+    "sparse_large_tail": {
+      "seed": 2901,
+      "scenario": "nominal",
+      "edge_index": 39
+    }
+  },
+  "total_elapsed_seconds": 13.544632199918851,
+  "failures": []
+}

@@ -494,8 +494,37 @@ from .stereology import (
     measure_labels,
     save_props_csv,
 )
+from .two_resolution_saltykov import (
+    METHOD_VERSION as TWO_RESOLUTION_SALTYKOV_METHOD_VERSION,
+)
+from .two_resolution_saltykov import (
+    AcceptedResolutionGroup,
+    CrossoverSensitivity,
+    GroupOutcome,
+    PreparedResolutionGroup,
+    StitchedCurve,
+    TwoResolutionResult,
+    crossover_preview,
+    reconstruct_accepted_two_resolution,
+    reconstruct_prepared_two_resolution,
+    select_crossover,
+    stitch_reconstructed_curves,
+)
 
 __all__ = [
+    # experimental two-resolution inverse Saltykov
+    "TWO_RESOLUTION_SALTYKOV_METHOD_VERSION",
+    "AcceptedResolutionGroup",
+    "CrossoverSensitivity",
+    "GroupOutcome",
+    "PreparedResolutionGroup",
+    "StitchedCurve",
+    "TwoResolutionResult",
+    "crossover_preview",
+    "reconstruct_accepted_two_resolution",
+    "reconstruct_prepared_two_resolution",
+    "select_crossover",
+    "stitch_reconstructed_curves",
     # adaptive section-radius intensity
     "AREA_SEMANTICS",
     "BORDER_POLICY",
