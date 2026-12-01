@@ -13,7 +13,13 @@ from main.core.run_comparison import (
     integrate_inverse_diameter_interval,
     inverse_radius_density_for_diameter,
 )
-from main.examples.compare_saved_runs import _read_bundle, _verified_boundaries, _verify_common, compare
+from main.examples.compare_saved_runs import (
+    _original_selected_rows,
+    _read_bundle,
+    _verified_boundaries,
+    _verify_common,
+    compare,
+)
 from main.examples.compare_saved_runs_fixture import build_synthetic_exports
 from main.examples.prepare_matlab_reference import _saved_replay_check, prepare_catalog
 from main.reference_tools.workflow_compare import _valid_direct_measurement_shape
@@ -78,6 +84,12 @@ class TestSavedRunComparison(unittest.TestCase):
         changed["record"]["images"][0]["snapshot_id"] = "different-snapshot"
         with self.assertRaisesRegex(ValueError, "snapshot_id mismatch"):
             _verify_common(original, changed)
+        with (self.original / "distributions.csv").open(encoding="utf-8", newline="") as handle:
+            altered_rows = list(csv.DictReader(handle))
+        next(row for row in altered_rows if row["method_id"] == "legacy" and row["stage"] == "selected")["bin_index"] = "999"
+        with patch("main.examples.compare_saved_runs._csv_rows", return_value=altered_rows):
+            with self.assertRaisesRegex(ValueError, "native source row"):
+                _original_selected_rows(original)
         selected = [{"row_ordinal": "9", "label_mm": "0.01"}, {"row_ordinal": "10", "label_mm": "0.01"}]
         evidence = self.root / "synthetic-boundary-evidence.txt"
         evidence.write_text("Synthetic explicit edges; not inferred from labels.", encoding="utf-8")

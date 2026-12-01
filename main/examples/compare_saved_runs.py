@@ -66,6 +66,28 @@ def _csv_rows(bundle, name):
     return rows
 
 
+def _original_selected_rows(bundle):
+    rows = [row for row in _csv_rows(bundle, "distributions.csv") if row["method_id"] == "legacy" and row["stage"] == "selected"]
+    if not rows or len({row["row_ordinal"] for row in rows}) != len(rows):
+        raise ValueError("Original selected rows must have unique native ordinals")
+    native = bundle["method"]["native"]
+    source_rows = native["selected"]["rows"]
+    signed_values = native["conversion"]["signed_nv_per_mm3"]
+    if len(rows) != len(source_rows) or len(rows) != len(signed_values):
+        raise ValueError("Original selected CSV differs from captured native row count")
+    for row, source, signed in zip(rows, source_rows, signed_values):
+        if (_finite(row["label_mm"], "Original label") != source["label_mm"] or row["group_id"] != source["group_id"]
+                or int(row["source_slot"]) != source["source_slot"] or int(row["bin_index"]) != source["global_bin_index"]
+                or _finite(row["na_per_mm2"], "Original NA") != source["na_per_mm2"]):
+            raise ValueError("Original selected CSV differs from captured native source row")
+        if isinstance(signed, (int, float)):
+            if not row["signed_nv_per_mm3"] or _finite(row["signed_nv_per_mm3"], "Original NV") != signed:
+                raise ValueError("Original selected CSV differs from captured native signed abundance")
+        elif row["signed_nv_per_mm3"]:
+            raise ValueError("unavailable Original signed abundance must remain blank")
+    return rows
+
+
 def _images(bundle):
     images = bundle["record"]["images"]
     result = {image["image_id"]: image for image in images}
@@ -260,7 +282,7 @@ def _selection_comparison(original, alternative, images):
     if set(images) != set(_images(alternative)):
         raise ValueError("alternative Original image identities differ")
     def selected(bundle):
-        records = [row for row in _csv_rows(bundle, "distributions.csv") if row["method_id"] == "legacy" and row["stage"] == "selected"]
+        records = _original_selected_rows(bundle)
         result = {}
         for row in records:
             key = (row["group_id"], row["source_slot"], row["bin_index"])
@@ -343,17 +365,7 @@ def compare(original_directory, inverse_directory, output_directory, *, original
         raise ValueError("alternative Original directory and run ID must be supplied together")
     alternative = _read_bundle(alternative_original_directory, alternative_original_run_id, "legacy") if alternative_original_directory else None
     selection_rows = _selection_comparison(original, alternative, images) if alternative else []
-    original_rows = [row for row in _csv_rows(original, "distributions.csv") if row["method_id"] == "legacy" and row["stage"] == "selected"]
-    if not original_rows or len({row["row_ordinal"] for row in original_rows}) != len(original_rows):
-        raise ValueError("Original selected rows must have unique native ordinals")
-    native_original = original["method"]["native"]
-    if len(original_rows) != len(native_original["selected"]["rows"]):
-        raise ValueError("Original selected CSV differs from captured native row count")
-    for row, native_row, native_value in zip(original_rows, native_original["selected"]["rows"], native_original["conversion"]["signed_nv_per_mm3"]):
-        if _finite(row["label_mm"], "Original label") != native_row["label_mm"] or row["group_id"] != native_row["group_id"]:
-            raise ValueError("Original selected CSV differs from captured native row order")
-        if isinstance(native_value, (int, float)) and (not row["signed_nv_per_mm3"] or _finite(row["signed_nv_per_mm3"], "Original NV") != native_value):
-            raise ValueError("Original selected CSV differs from captured native signed abundance")
+    original_rows = _original_selected_rows(original)
     grid_rows = _csv_rows(inverse, "inverse_grid.csv")
     cells = _cells(grid_rows, inverse_run_id)
     population = _population_comparison(original, inverse, images)
