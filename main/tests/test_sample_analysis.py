@@ -1,15 +1,19 @@
 from __future__ import annotations
 
 import unittest
+from dataclasses import replace
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import numpy as np
 
 from main.core.sample_analysis import (
     CompareRunResult,
+    InverseRadiusConfig,
     LegacyRunConfig,
     ModernRunConfig,
     SampleAnalysisError,
+    analyze_inverse_radius,
     build_legacy_group_inputs,
     normalize_analysis_setup,
     prepare_modern_analysis,
@@ -30,6 +34,24 @@ from main.gui.sample_analysis import SampleAnalysisWorkspace
 
 
 class TestSampleAnalysisAdapters(unittest.TestCase):
+    def test_inverse_uses_exact_kde_and_preserves_partial_failure(self):
+        _, snapshot = self._snapshot_with_three_images()
+        snapshot = replace(snapshot, images=snapshot.images[:2])
+        config = InverseRadiusConfig(2.0, None, "um", True, True, True, 0.003)
+        with patch("main.core.sample_analysis.reconstruct_inverse_saltykov", side_effect=ValueError("too few supported centers")) as solver:
+            result = analyze_inverse_radius(snapshot, config)
+        self.assertIs(solver.call_args.args[0], result.kde)
+        self.assertIsNone(result.reconstruction)
+        self.assertIn("too few", str(result.reconstruction_error))
+        self.assertAlmostEqual(result.kde.reliable_lower_mm, 0.001)
+        self.assertEqual(len(result.kde.fields), 2)
+        with self.assertRaisesRegex(SampleAnalysisError, "spherical"):
+            analyze_inverse_radius(snapshot, replace(config, spherical_random_sections=False))
+        with self.assertRaisesRegex(ValueError, "independent_fields"):
+            analyze_inverse_radius(snapshot, replace(config, independent_fields=False))
+        with self.assertRaisesRegex(SampleAnalysisError, "No accepted pore sections"):
+            analyze_inverse_radius(snapshot, replace(config, min_detectable_diameter=1000))
+
     def test_schema1_null_inactive_methods_migrate_without_mutation(self):
         for mode, active, inactive in (("Modern analysis", "modern", "legacy"),
                                       ("Original FOAMS 1.0.5", "legacy", "modern")):

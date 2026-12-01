@@ -65,6 +65,21 @@ def run_tables(record):
                 "message": diagnostic.get("message"), "context": diagnostic.get("context", {})})
         if native is None:
             continue
+        if method_id == "inverse_radius":
+            kde = native["kde"]
+            group_id = kde["group_id"]
+            tables["groups"].append({**common, "group_id": group_id, "scale_px_per_mm": 1 / images[kde["fields"][0]["image_id"]]["mm_per_px"]})
+            for field in kde["fields"]:
+                tables["group_images"].append({**common, "group_id": group_id, "image_id": field["image_id"],
+                    "snapshot_id": field["snapshot_id"]})
+            retained = {(item["image_id"], item["snapshot_id"], item["object_id"]) for item in kde["retained"]}
+            for observation in kde["observations"]:
+                identity = (observation["image_id"], observation["snapshot_id"], observation["object_id"])
+                tables["objects"].append({**common, **observation, "group_id": group_id, "measured": True,
+                    "preparation_retained": identity in retained, "equivalent_diameter_mm": 2 * observation["radius_mm"],
+                    "length_unit": "mm", "area_unit": "mm^2"})
+                tables["objects"][-1].pop("radius_mm")
+            continue
         assignments = {item["image_id"]: item for item in native.get("assignments", [])}
         image_records = {item["image_index"]: item for item in native.get("image_records", [])}
         distribution_rows = tables["distributions"]
@@ -164,6 +179,54 @@ def _cell(value):
     return value
 
 
+def inverse_radius_tables(data):
+    method = next((item for item in data["methods"] if item["method_id"] == "inverse_radius"), None)
+    if method is None:
+        return {}
+    base = {"project_id": data["project_id"], "run_id": data["run_id"], "method_id": "inverse_radius"}
+    keys = ("project_id", "run_id", "method_id", "row_ordinal")
+    specs = {
+        "inverse_kde.csv": (keys + ("radius_mm", "intensity_per_mm2_per_mm_radius", "within_reliable_range"), []),
+        "inverse_grid.csv": (keys + ("lower_radius_mm", "upper_radius_mm", "center_radius_mm", "width_mm",
+            "observed_2d_per_mm2_per_mm_radius", "predicted_2d_per_mm2_per_mm_radius",
+            "signed_initial_3d_per_mm3_per_mm_radius", "final_3d_per_mm3_per_mm_radius", "trusted", "available",
+            "supported_cell_abundance_per_mm3"), []),
+        "inverse_objects.csv": (keys + ("image_id", "snapshot_id", "object_id", "radius_mm", "retained", "local_bandwidth_mm"), []),
+        "inverse_fields.csv": (keys + ("image_id", "snapshot_id", "group_id", "analyzed_area_mm2", "area_semantics"), []),
+    }
+    native = method["native"]
+    if native is None:
+        return specs
+    kde = native["kde"]
+    for index, (radius, intensity, trusted) in enumerate(zip(kde["grid_mm"], kde["intensity_per_mm2_per_mm"], kde["within_reliable_range"])):
+        specs["inverse_kde.csv"][1].append({**base, "row_ordinal": index, "radius_mm": radius,
+            "intensity_per_mm2_per_mm_radius": intensity, "within_reliable_range": trusted})
+    widths = {(item["image_id"], item["snapshot_id"], item["object_id"]): item["bandwidth_mm"]
+              for item in kde["bandwidths_by_identity"]}
+    for index, item in enumerate(kde["observations"]):
+        identity = (item["image_id"], item["snapshot_id"], item["object_id"])
+        specs["inverse_objects.csv"][1].append({**base, **item, "row_ordinal": index, "retained": identity in widths,
+                                                 "local_bandwidth_mm": widths.get(identity)})
+    for index, field in enumerate(kde["fields"]):
+        specs["inverse_fields.csv"][1].append({**base, "row_ordinal": index, "image_id": field["image_id"],
+            "snapshot_id": field["snapshot_id"], "group_id": field["group_id"], "analyzed_area_mm2": field["area_mm2"],
+            "area_semantics": field["area_semantics"]})
+    reconstruction = native["reconstruction"]
+    if reconstruction is not None:
+        for index, center in enumerate(reconstruction["centers_mm"]):
+            density = reconstruction["final_3d"][index]
+            width = reconstruction["widths_mm"][index]
+            specs["inverse_grid.csv"][1].append({**base, "row_ordinal": index,
+                "lower_radius_mm": reconstruction["edges_mm"][index], "upper_radius_mm": reconstruction["edges_mm"][index + 1],
+                "center_radius_mm": center, "width_mm": width,
+                "observed_2d_per_mm2_per_mm_radius": reconstruction["observed_2d"][index],
+                "predicted_2d_per_mm2_per_mm_radius": reconstruction["predicted_2d"][index],
+                "signed_initial_3d_per_mm3_per_mm_radius": reconstruction["signed_initial_3d"][index],
+                "final_3d_per_mm3_per_mm_radius": density, "trusted": reconstruction["trusted_mask"][index],
+                "available": density is not None, "supported_cell_abundance_per_mm3": None if density is None else density * width})
+    return specs
+
+
 def export_selected_run(record, assets, destination, cancel=None, presentation_errors=()):
     data = validate_run(record)
     destination = Path(destination).resolve()
@@ -232,6 +295,24 @@ def export_selected_run(record, assets, destination, cancel=None, presentation_e
                 "grain": TABLE_GRAINS[name], "nullable": "Empty with *_availability/*_reason; zero is numeric zero",
                 "foreign_keys": foreign_keys(name), "fields": {column: column_definition(column) for column in columns},
                 "units": {column: column_definition(column)["unit"] for column in columns}}
+        inverse_tables = inverse_radius_tables(data)
+        for name, (columns, rows) in inverse_tables.items():
+            stream = io.StringIO(newline="")
+            writer = csv.DictWriter(stream, fieldnames=columns, lineterminator="\n")
+            writer.writeheader()
+            for row in rows:
+                check_cancel()
+                writer.writerow({column: _cell(row.get(column)) for column in columns})
+            write(name, stream.getvalue().encode("utf-8"), len(rows))
+            units = {column: ("mm^-2/mm radius" if "per_mm2_per_mm_radius" in column else
+                              "mm^-3/mm radius" if "per_mm3_per_mm_radius" in column else
+                              "mm^-3" if column.endswith("per_mm3") else "mm^2" if column.endswith("_mm2") else
+                              "mm" if column.endswith("_mm") else "text or identifier") for column in columns}
+            dictionary[name] = {"primary_key": ["project_id", "run_id", "method_id", "row_ordinal"],
+                "columns": columns, "grain": "One native inverse method row in captured order.",
+                "nullable": "Empty means unavailable or not applicable; zero is numeric zero.",
+                "fields": {column: {"description": column.replace("_", " "), "unit": units[column]} for column in columns},
+                "units": units}
         settings_payload = {"run_id": record.run_id, "draft_settings": data["draft_settings"],
                     "methods": [{"method_id": method["method_id"], "settings": method["settings"]} for method in data["methods"]]}
         write("settings.json", json_bytes(settings_payload))
@@ -253,7 +334,8 @@ def export_selected_run(record, assets, destination, cancel=None, presentation_e
             "project_id": record.project_id, "run_id": record.run_id, "record_sha256": digest(record.payload),
             "source_run_schema": record.schema, "table_projection_schema": TABLE_PROJECTION_SCHEMA_VERSION,
             "application": data["application"], "presentation_errors": list(presentation_errors), "files": files,
-            "table_availability": {name: "available" if rows else "header-only; no supplied rows" for name, rows in tables.items()}}))
+            "table_availability": {**{name: "available" if rows else "header-only; no supplied rows" for name, rows in tables.items()},
+                **{name: "available" if rows else "header-only; no supplied rows" for name, (_columns, rows) in inverse_tables.items()}}}))
         check_cancel()
         if destination.exists():
             raise FileExistsError("Export directory appeared during staging")
@@ -280,6 +362,15 @@ summary, threshold/histogram and per-metric validity populations are distinct.
 For source run schema 1, tidy tables are reprojected from retained native data
 without running science; run.json and original_compatible remain unchanged.
 The manifest identifies both source_run_schema and table_projection_schema.
+Inverse Saltykov runs additionally export inverse_kde.csv (the original KDE
+evaluation grid), inverse_grid.csv (KDE reevaluated on the inverse grid and
+the inferred 3D curve), inverse_objects.csv (radii and local bandwidths by
+accepted identity), and inverse_fields.csv (full-field sampled exposure).
+All coordinates and intensities are canonical mm units. Unsupported parent
+cells and unavailable reconstructions are blank, not zero. Each supported 3D
+cell's abundance is its density times width; summing these cells reproduces
+the reported supported abundance. The inferred 3D curve is not a measured
+section distribution and is not interchangeable with native class totals.
 
 ## Join example (standard library only)
 

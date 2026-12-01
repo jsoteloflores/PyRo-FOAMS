@@ -83,6 +83,8 @@ jobs:
           PYRO_FOAMS_LIVE_TK: "1"
           PYRO_FOAMS_GUI_DISPLAY_MODE: available
           PYRO_FOAMS_GUI_ARTIFACTS: artifacts/gui-smoke
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
         run: python -m unittest -v main.tests.test_sample_project_gui
       - name: Upload GUI screenshots and display diagnostics
         if: always()
@@ -117,6 +119,8 @@ jobs:
           PYRO_FOAMS_GUI_DISPLAY_MODE: exact
           PYRO_FOAMS_GUI_REQUIRE_WM: "1"
           PYRO_FOAMS_GUI_ARTIFACTS: artifacts/gui-exact
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
         run: |
           xvfb-run -a -s "-screen 0 1920x1200x24 -dpi 96" bash -c 'openbox > /tmp/pyro-openbox.log 2>&1 & python -m unittest -v main.tests.test_sample_project_gui'
       - name: Upload exact-size screenshots and display diagnostics

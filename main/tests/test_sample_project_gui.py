@@ -1311,6 +1311,261 @@ class TestLiveSampleProjectGui(unittest.TestCase):
                     release.set()
         self.assertEqual(project.analysis_runs[0].run_id, run_a.run_id)
 
+    def test_jeppsson_run_graphs_save_reopen_and_export(self):
+        import csv
+
+        from main.core.sample_project_io import open_project, save_project
+        from main.tests.test_sample_analysis import TestSampleAnalysisAdapters
+
+        project, _ = TestSampleAnalysisAdapters()._snapshot_with_three_images()
+        set_analysis_included(project.images[2], False)
+        for image in project.images[:2]:
+            set_calibration(image, 3.0, "um")
+        mask = np.zeros((40, 40), dtype=np.uint8)
+        mask[2:6, 2:6] = 255
+        mask[10:16, 10:16] = 255
+        mask[23:32, 23:32] = 255
+        update_draft(project.images[0], mask=mask, labels=None, settings={})
+        accept_draft(project.images[0])
+        update_draft(project.images[1], mask=np.zeros((40, 40), dtype=np.uint8), labels=None, settings={})
+        accept_draft(project.images[1])
+        window = sample_analysis.SampleAnalysisWorkspace(self.root, project, create_analysis_snapshot(project))
+        window.modeVar.set(sample_analysis.MODE_INVERSE_RADIUS)
+        window.stageVar.set("Analysis")
+        window.inverseAdvancedButton.invoke()
+        self.root.update()
+        window.methodPresetSelector.focus_force()
+        reached = set()
+        for _ in range(100):
+            focused = self.root.focus_get()
+            if focused is not None:
+                reached.add(focused)
+                focused.event_generate("<Tab>")
+            self.root.update()
+        required = {window._committed_fields[key][1].entry for key in ("inverse_min", "inverse_max", "inverse_bandwidth")}
+        required.update(window.inverseConfirmations)
+        self.assertTrue(required.issubset(reached), str(required - reached))
+        window._setup_canvas.yview_moveto(0)
+        self.root.update()
+        self._capture_owned_window(window, "analysis-30-synthetic-settings.png")
+        for key, value in (("inverse_min", "2"), ("inverse_max", "80")):
+            number = window._committed_fields[key][1]
+            number.text.set(value)
+            self.assertTrue(number.commit())
+        for variable in (window.inverseIndependentVar, window.inverseExposureVar, window.inverseSpheresVar):
+            variable.set(True)
+        captured = []
+        real_analysis = sample_analysis.analyze_inverse_radius
+        def capture_analysis(snapshot, config):
+            result = real_analysis(snapshot, config)
+            captured.append((config, result))
+            return result
+        from main.core import sample_analysis as scientific_analysis
+        with patch("main.gui.sample_analysis.analyze_inverse_radius", side_effect=capture_analysis), \
+             patch("main.core.sample_analysis.estimate_accepted_snapshot", wraps=scientific_analysis.estimate_accepted_snapshot) as estimator, \
+             patch("main.core.sample_analysis.reconstruct_inverse_saltykov", wraps=scientific_analysis.reconstruct_inverse_saltykov) as solver:
+            window.runButton.invoke()
+            self._wait_until(lambda: not window._busy, self.root, timeout=90)
+            self.assertEqual(estimator.call_count, 1)
+            self.assertEqual(solver.call_count, 1)
+            self.assertIs(solver.call_args.args[0], captured[0][1].kde)
+        self.assertTrue(project.analysis_runs, window.statusVar.get())
+        first = project.analysis_runs[-1]
+        self.assertEqual(first.outcomes, ("success",), window.statusVar.get())
+        native = first.data()["methods"][0]["native"]
+        self.assertEqual(len(native["kde"]["fields"]), 2)
+        self.assertAlmostEqual(native["kde"]["reliable_lower_mm"], 0.001)
+        self.assertAlmostEqual(native["kde"]["reliable_upper_mm"], 0.04)
+        self.assertEqual(window.plotTypeVar.get(), sample_analysis.RADIUS_3D_PLOT)
+        self.assertEqual(len(native["reconstruction"]["centers_mm"]), 500)
+        self.assertAlmostEqual(captured[0][0].min_detectable_diameter, 0.002)
+        public = captured[0][1]
+        self.assertIs(public.reconstruction.input_result, public.kde)
+        line = window.plotAxes.lines[0]
+        np.testing.assert_allclose(line.get_xdata(), public.reconstruction.operator.centers_mm * 1000)
+        np.testing.assert_allclose(line.get_ydata(), [float("nan") if value is None else value * 0.001
+            for value in public.reconstruction.final_3d_per_mm3_per_mm_radius], equal_nan=True)
+        window.plotAxes.set_xlim(1, 20)
+        self.root.update()
+        self.assertEqual(window.plotAxes.get_xlim(), (1.0, 20.0))
+        sizes = self._review_sizes(window)
+        fonts = {name: tkfont.nametofont(name).cget("size") for name in tkfont.names()}
+        try:
+            for font_scale in (1, 2):
+                for name, size in fonts.items():
+                    tkfont.nametofont(name).configure(size=size * font_scale)
+                for width, height in sizes:
+                    self._request_geometry(window, width, height)
+                    self._assert_analysis_results_layout(window, width, height, font_scale, "30-synthetic-3d")
+        finally:
+            for name, size in fonts.items():
+                tkfont.nametofont(name).configure(size=size)
+        window.plotTypeVar.set(sample_analysis.RADIUS_FIT_PLOT)
+        window._refresh_graph()
+        self.assertEqual([line.get_label() for line in window.plotAxes.lines],
+                         ["Measured 2D KDE on inverse grid", "Predicted 2D sections"])
+        if public.reconstruction is not None:
+            np.testing.assert_allclose(window.plotAxes.lines[0].get_ydata(), np.asarray(public.reconstruction.observed_2d_per_mm2_per_mm_radius) * 0.001)
+            np.testing.assert_allclose(window.plotAxes.lines[1].get_ydata(), np.asarray(public.reconstruction.predicted_2d_per_mm2_per_mm_radius) * 0.001)
+        self._capture_owned_window(window, "analysis-30-synthetic-fit.png")
+        window.plotTypeVar.set(sample_analysis.RADIUS_2D_PLOT)
+        window.plotXAxisVar.set("Diameter")
+        window.plotDensityUnitsVar.set("Match display units")
+        window._refresh_graph()
+        point = window._plotted_metadata["series"][0]["displayed_points"][0]
+        self.assertAlmostEqual(point["coordinate"], native["kde"]["grid_mm"][0] * 2000)
+        self.assertAlmostEqual(point["density"], native["kde"]["intensity_per_mm2_per_mm"][0] * 0.001 ** 3 / 2)
+        np.testing.assert_allclose(window.plotAxes.lines[0].get_xdata(), np.asarray(public.kde.grid_mm) * 2000)
+        np.testing.assert_allclose(window.plotAxes.lines[0].get_ydata(), np.asarray(public.kde.intensity_per_mm2_per_mm) * 0.001 ** 3 / 2)
+        self._capture_owned_window(window, "analysis-30-synthetic-measured.png")
+        for unit in sample_analysis.LENGTH_UNITS:
+            scale = sample_analysis.unit_scale(unit)
+            window.displayUnitVar.set(unit)
+            for coordinate in ("Radius", "Diameter"):
+                factor = 2 if coordinate == "Diameter" else 1
+                window.plotXAxisVar.set(coordinate)
+                for denominator_mode in ("Canonical mm", "Match display units"):
+                    window.plotDensityUnitsVar.set(denominator_mode)
+                    window.plotTypeVar.set(sample_analysis.RADIUS_3D_PLOT)
+                    window._refresh_graph()
+                    values = window._plotted_metadata["series"][0]["displayed_points"]
+                    integral = sum(point["density"] * width * factor / scale for point, width in zip(values, public.reconstruction.operator.widths_mm) if point["density"] is not None)
+                    denominator_scale = scale if denominator_mode == "Match display units" else 1
+                    self.assertAlmostEqual(integral / denominator_scale ** 3, public.reconstruction.integrated_3d_abundance_per_mm3)
+                    window.plotTypeVar.set(sample_analysis.RADIUS_FIT_PLOT)
+                    window._refresh_graph()
+                    points = window._plotted_metadata["series"][0]["displayed_points"]
+                    integral_2d = sum(point["density"] * width * factor / scale for point, width in zip(points, public.reconstruction.operator.widths_mm))
+                    canonical_2d = sum(value * width for value, width in zip(public.reconstruction.observed_2d_per_mm2_per_mm_radius, public.reconstruction.operator.widths_mm))
+                    self.assertAlmostEqual(integral_2d / denominator_scale ** 2, canonical_2d)
+        window.displayUnitVar.set("µm")
+        window.plotDensityUnitsVar.set("Match display units")
+        window.plotXAxisVar.set("Diameter")
+        window.stageVar.set("Analysis")
+        number = window._committed_fields["inverse_min"][1]
+        number.text.set("4")
+        self.assertTrue(number.commit())
+        window.runButton.invoke()
+        self._wait_until(lambda: not window._busy, self.root, timeout=90)
+        self.assertEqual(len(project.analysis_runs), 2)
+        self.assertNotEqual(first.run_id, project.analysis_runs[-1].run_id)
+        from main.core.sample_analysis import prepare_legacy_analysis
+        labels = prepare_legacy_analysis(create_analysis_snapshot(project)).prepared.label_preparation_result.bin_labels_mm
+        window.modeVar.set(sample_analysis.MODE_ORIGINAL)
+        window.selectionModeVar.set("manual")
+        window.manualRangesVar.set(f"group-1:{labels[0]!r}:{labels[-1]!r}")
+        window.runButton.invoke()
+        self._wait_until(lambda: not window._busy, self.root, timeout=90)
+        original = project.analysis_runs[-1]
+        self.assertEqual(original.preset, sample_analysis.MODE_ORIGINAL)
+        self.assertEqual(original.outcomes, ("success",), window.statusVar.get())
+        self.assertEqual([(image["image_id"], image["snapshot_id"]) for image in first.data()["images"]],
+                 [(image["image_id"], image["snapshot_id"]) for image in original.data()["images"]])
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            save_project(project, root / "project")
+            restored = open_project(root / "project")
+            set_analysis_included(restored.images[0], False)
+            reopened = sample_analysis.SampleAnalysisWorkspace(self.root, restored, create_analysis_snapshot(restored))
+            self.root.update()
+            label = next(label for label, run in reopened._saved_labels.items() if run.run_id == first.run_id)
+            with patch("main.core.sample_analysis.estimate_accepted_snapshot", side_effect=AssertionError("KDE rerun")), \
+                 patch("main.core.sample_analysis.reconstruct_inverse_saltykov", side_effect=AssertionError("inverse rerun")):
+                reopened.resultViewVar.set(label)
+                reopened._select_result_view()
+                self._wait_until(lambda: not reopened._history_loading, self.root)
+                self.assertEqual(reopened._selected_saved_run.run_id, first.run_id)
+                reopened.plotTypeVar.set(sample_analysis.RADIUS_FIT_PLOT)
+                reopened._refresh_graph()
+                self.assertEqual(reopened._plotted_metadata["run_id"], first.run_id)
+                self.assertEqual(reopened._plotted_metadata["series"][0]["source_table"], "inverse_grid.csv")
+                with patch("main.gui.sample_analysis.filedialog.asksaveasfilename", return_value=str(root / "graph.png")):
+                    reopened._save_graph()
+                figure_metadata = json.loads((root / "graph.png.json").read_text(encoding="utf-8"))
+                self.assertEqual(figure_metadata["run_id"], first.run_id)
+                with patch("main.gui.sample_analysis.filedialog.askdirectory", return_value=str(root)):
+                    reopened._export_run()
+                    self._wait_until(lambda: not reopened._exporting, self.root)
+                output = root / ("run-" + first.run_id)
+            with (output / "inverse_grid.csv").open(encoding="utf-8", newline="") as handle:
+                rows = list(csv.DictReader(handle))
+            total = sum(float(row["supported_cell_abundance_per_mm3"]) for row in rows if row["supported_cell_abundance_per_mm3"])
+            self.assertAlmostEqual(total, native["reconstruction"]["integrated_3d_abundance_per_mm3"])
+            displayed = figure_metadata["series"][0]["displayed_points"][0]
+            self.assertEqual(displayed["row_ordinal"], int(rows[0]["row_ordinal"]))
+            self.assertAlmostEqual(displayed["coordinate"], float(rows[0]["center_radius_mm"]) * 1000)
+            self.assertTrue(all(row["run_id"] == first.run_id for row in rows))
+            sample_row = next(row for row in rows if row["final_3d_per_mm3_per_mm_radius"])
+            print("SYNTHETIC_30_EXAMPLE: " + json.dumps({"row": sample_row, "integral_per_mm3": total}), flush=True)
+
+    def test_jeppsson_invalid_partial_cancelled_and_stale(self):
+        from main.core.inverse_saltykov import RadiusInverseConvergenceError
+        from main.tests.test_sample_analysis import TestSampleAnalysisAdapters
+
+        project, snapshot = TestSampleAnalysisAdapters()._snapshot_with_three_images()
+        window = sample_analysis.SampleAnalysisWorkspace(self.root, project, snapshot)
+        window.modeVar.set(sample_analysis.MODE_INVERSE_RADIUS)
+        self.assertIn("one resolution", window._current_input_problem())
+        self.assertEqual(sum(image.analysis_included for image in project.images), 3)
+        set_analysis_included(project.images[2], False)
+        window.stageVar.set("Analysis")
+        window.runButton.invoke()
+        self.assertFalse(window._busy)
+        self.assertIn("diameter", window.statusVar.get().lower())
+        number = window._committed_fields["inverse_min"][1]
+        number.text.set("0")
+        number.commit()
+        window.runButton.invoke()
+        self.assertIn("confirm", window.statusVar.get().lower())
+        for variable in (window.inverseIndependentVar, window.inverseExposureVar, window.inverseSpheresVar):
+            variable.set(True)
+        window.runButton.invoke()
+        self._wait_until(lambda: not window._busy, self.root, timeout=90)
+        self.assertEqual(project.analysis_runs[-1].outcomes, ("failed",))
+        self.assertIn("explicit", window.statusVar.get().lower())
+        bandwidth = window._committed_fields["inverse_bandwidth"][1]
+        bandwidth.text.set("3")
+        bandwidth.commit()
+        failure = RadiusInverseConvergenceError("synthetic nonconvergence", last_iterate=[1], solver_status=0)
+        with patch("main.core.sample_analysis.reconstruct_inverse_saltykov", side_effect=failure):
+            window.runButton.invoke()
+            self._wait_until(lambda: not window._busy, self.root, timeout=90)
+        partial = project.analysis_runs[-1]
+        self.assertEqual(partial.outcomes, ("partial",))
+        self.assertEqual(window.plotTypeVar.get(), sample_analysis.RADIUS_2D_PLOT)
+        self.assertIsNone(partial.data()["methods"][0]["native"]["reconstruction"])
+        self.assertIn("nonconvergence", partial.data()["methods"][0]["diagnostics"][0]["message"])
+        with tempfile.TemporaryDirectory() as folder:
+            from main.core.run_exports import export_selected_run
+            output = export_selected_run(partial, project.analysis_assets, Path(folder) / "partial")
+            self.assertGreater((output / "inverse_kde.csv").stat().st_size, 200)
+            self.assertEqual(len((output / "inverse_grid.csv").read_text(encoding="utf-8").splitlines()), 1)
+            self.assertIn("nonconvergence", (output / "diagnostics.csv").read_text(encoding="utf-8"))
+        count = len(project.analysis_runs)
+        for cancel in (True, False):
+            entered, release = threading.Event(), threading.Event()
+            def blocked(*_args):
+                entered.set()
+                release.wait(10)
+                raise ValueError("synthetic delayed failure")
+            try:
+                with patch("main.gui.sample_analysis.analyze_inverse_radius", side_effect=blocked):
+                    window.runButton.invoke()
+                    self._wait_until(entered.is_set, self.root)
+                    if cancel:
+                        window._cancel_job()
+                    else:
+                        window.inverseMinVar.set("0.001")
+                    release.set()
+                    if not cancel:
+                        self._wait_until(lambda: not window._busy, self.root)
+                        self.assertIn("stale", window.statusVar.get().lower())
+                    else:
+                        self._wait_until(lambda: not window._worker.is_alive(), self.root)
+                    self.assertEqual(len(project.analysis_runs), count)
+            finally:
+                release.set()
+
     def test_inverse_graphs_method_controls_and_saved_figure_identity(self):
         from main.core.analysis_plots import NA_PLOT, NV_PLOT
         from main.core.sample_analysis import prepare_legacy_analysis

@@ -11,7 +11,13 @@ from typing import Any, Dict, Optional, Tuple
 import cv2
 import numpy as np
 
-from .analysis_runs import RUN_SCHEMA_VERSION, SavedAnalysisRun, digest, validate_historical_assets, validate_run
+from .analysis_runs import (
+    SUPPORTED_RUN_SCHEMA_VERSIONS,
+    SavedAnalysisRun,
+    digest,
+    validate_historical_assets,
+    validate_run,
+)
 from .sample_project import (
     PROJECT_SCHEMA_VERSION,
     SOURCE_FIDELITY_LEGACY_UNKNOWN,
@@ -518,7 +524,7 @@ def _load_run_history(project, root, index):
     seen = set()
     for entry in index:
         try:
-            if not isinstance(entry, dict) or type(entry.get("schema")) is not int or entry.get("schema") not in (1, RUN_SCHEMA_VERSION):
+            if not isinstance(entry, dict) or type(entry.get("schema")) is not int or entry.get("schema") not in SUPPORTED_RUN_SCHEMA_VERSIONS:
                 raise ValueError("Unsupported historical run schema")
             if entry.get("project_id") != project.project_id or entry.get("run_id") in seen:
                 raise ValueError("Historical run identity mismatch or duplicate")

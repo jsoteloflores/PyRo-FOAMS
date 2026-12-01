@@ -26,8 +26,10 @@ from main.core.run_export_schema import SHAPE_REDUCTIONS, TABLE_COLUMNS, summary
 from main.core.run_exports import TABLE_KEYS, _cell, export_selected_run, run_tables
 from main.core.sample_analysis import (
     CapturedAnalysisRequest,
+    InverseRadiusConfig,
     LegacyRunConfig,
     ModernRunConfig,
+    analyze_inverse_radius,
     analyze_legacy_prepared,
     analyze_modern_prepared,
     prepare_legacy_analysis,
@@ -38,6 +40,34 @@ from main.core.sample_project_io import SampleProjectIoError, open_project, save
 
 
 class TestSavedAnalysisRuns(unittest.TestCase):
+    def test_inverse_capture_round_trip_and_tidy_export(self):
+        from main.core.inverse_saltykov import reconstruct_inverse_saltykov
+        from main.tests.test_sample_analysis import TestSampleAnalysisAdapters
+        project, _ = TestSampleAnalysisAdapters()._snapshot_with_three_images()
+        set_analysis_included(project.images[2], False)
+        snapshot = create_analysis_snapshot(project)
+        config = InverseRadiusConfig(2, None, "um", True, True, True, 0.003)
+        with patch("main.core.sample_analysis.reconstruct_inverse_saltykov", side_effect=lambda kde: reconstruct_inverse_saltykov(kde, cell_count=32)):
+            result = analyze_inverse_radius(snapshot, config)
+        request = CapturedAnalysisRequest(uuid.uuid4().hex, "session", "Inverse Saltykov (Jeppsson et al.)",
+                                          "run", snapshot, (), (), (), None, None, config)
+        projection = create_run_projection(request, {"inverse_radius": result}, project.sample_name)
+        append_run(project, projection)
+        self.assertEqual(projection.record.schema, 3)
+        self.assertEqual(projection.record.data()["methods"][0]["outcome"], "success")
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            save_project(project, root / "project")
+            restored = open_project(root / "project")
+            with patch("main.core.sample_analysis.analyze_inverse_radius", side_effect=AssertionError("science during export")):
+                output = export_selected_run(restored.analysis_runs[0], restored.analysis_assets, root / "export")
+            with (output / "inverse_grid.csv").open(encoding="utf-8", newline="") as handle:
+                rows = list(csv.DictReader(handle))
+            self.assertEqual(len(rows), 32)
+            total = sum(float(row["supported_cell_abundance_per_mm3"]) for row in rows if row["supported_cell_abundance_per_mm3"])
+            self.assertAlmostEqual(total, result.reconstruction.integrated_3d_abundance_per_mm3)
+            self.assertIn("inverse_kde.csv", json.loads((output / "data_dictionary.json").read_text(encoding="utf-8")))
+
     def test_explicit_shape_reductions_and_membership_match_public_results(self):
         project, _, outcomes = self.completed()
         snapshot = create_analysis_snapshot(project)

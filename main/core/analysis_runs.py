@@ -18,6 +18,7 @@ from .legacy_exports import write_foams105_export_bundle
 from .sample_project import checksum_ndarray
 
 RUN_SCHEMA_VERSION = 2
+SUPPORTED_RUN_SCHEMA_VERSIONS = (1, RUN_SCHEMA_VERSION, 3)
 
 
 def json_bytes(value) -> bytes:
@@ -90,7 +91,7 @@ def validate_run(record):
     if not isinstance(record, SavedAnalysisRun):
         raise ValueError("Run must be a SavedAnalysisRun")
     data = record.data()
-    if data.get("schema") not in (1, RUN_SCHEMA_VERSION) or type(data.get("schema")) is not int:
+    if data.get("schema") not in SUPPORTED_RUN_SCHEMA_VERSIONS or type(data.get("schema")) is not int:
         raise ValueError("Unsupported analysis run schema")
     if type(data.get("table_projection_schema", 1)) is not int or data.get("table_projection_schema", 1) not in (1, 2):
         raise ValueError("Unsupported run table projection schema")
@@ -98,20 +99,24 @@ def validate_run(record):
         raise ValueError("Analysis run identity mismatch")
     if not record.run_id or any(char not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-" for char in record.run_id):
         raise ValueError("Unsafe analysis run ID")
-    if data.get("preset") not in ("Original FOAMS 1.0.5", "Modern analysis", "Compare methods"):
+    if data.get("preset") not in ("Original FOAMS 1.0.5", "Modern analysis", "Compare methods", "Inverse Saltykov (Jeppsson et al.)"):
         raise ValueError("Invalid recorded method preset")
+    if data["preset"] == "Inverse Saltykov (Jeppsson et al.)" and data["schema"] != 3:
+        raise ValueError("Inverse Saltykov requires run schema 3")
     datetime.fromisoformat(data["completed_at_utc"].replace("Z", "+00:00"))
     image_ids = [image["image_id"] for image in data["images"]]
     if len(image_ids) != len(set(image_ids)):
         raise ValueError("Duplicate captured image identities")
     expected_methods = {"legacy", "modern"} if data["preset"] == "Compare methods" else {
+        "inverse_radius" if data["preset"] == "Inverse Saltykov (Jeppsson et al.)" else
         "modern" if data["preset"] == "Modern analysis" else "legacy"}
     if {method["method_id"] for method in data["methods"]} != expected_methods:
         raise ValueError("Recorded method outcomes do not match preset")
     if len(data["methods"]) != len(expected_methods):
         raise ValueError("Duplicate recorded method outcomes")
     for method in data["methods"]:
-        if method["outcome"] not in ("success", "failed") or (method["outcome"] == "success") != (method["native"] is not None):
+        allowed = ("success", "partial", "failed") if method["method_id"] == "inverse_radius" else ("success", "failed")
+        if method["outcome"] not in allowed or (method["outcome"] != "failed") != (method["native"] is not None):
             raise ValueError("Recorded method outcome and native projection disagree")
     assets = data["assets"]
     if len({asset["sha256"] for asset in assets}) != len(assets):
@@ -212,6 +217,37 @@ def _modern_native(result, prepared):
             "diagnostics": structured(result.distribution_result.diagnostics)}
 
 
+def _inverse_radius_native(result):
+    reconstruction = result.reconstruction
+    native = {"method": "pyro_inverse_saltykov_radius_v1", "kde": structured(result.kde),
+              "reconstruction": None, "diagnostics": [
+                  {"stage": "adaptive_kde", "severity": "warning", "code": "kde_diagnostic", "message": message}
+                  for message in result.kde.diagnostics]}
+    if reconstruction is not None:
+        native["method"] = reconstruction.method_version
+        native["diagnostics"].extend({"stage": "inverse", "severity": "warning", "code": "inverse_diagnostic", "message": message}
+                                     for message in reconstruction.diagnostics)
+        native["reconstruction"] = {
+            "edges_mm": reconstruction.operator.edges_mm.tolist(),
+            "centers_mm": reconstruction.operator.centers_mm.tolist(),
+            "widths_mm": reconstruction.operator.widths_mm.tolist(),
+            "trusted_mask": structured(reconstruction.trusted_mask),
+            "observed_2d": structured(reconstruction.observed_2d_per_mm2_per_mm_radius),
+            "predicted_2d": structured(reconstruction.predicted_2d_per_mm2_per_mm_radius),
+            "signed_initial_3d": structured(reconstruction.signed_initial_3d_per_mm3_per_mm_radius),
+            "final_3d": structured(reconstruction.final_3d_per_mm3_per_mm_radius),
+            "integrated_3d_abundance_per_mm3": reconstruction.integrated_3d_abundance_per_mm3,
+            "supported_first_center_mm": reconstruction.supported_first_center_mm,
+            "supported_last_center_mm": reconstruction.supported_last_center_mm,
+            "outer_edge_is_default": reconstruction.outer_edge_is_default,
+            "largest_retained_radius_mm": reconstruction.largest_retained_radius_mm,
+            "outer_edge_to_largest_radius_ratio": reconstruction.outer_edge_to_largest_radius_ratio,
+            "full_grid_area_moment": reconstruction.full_grid_area_moment,
+            "full_grid_volume_moment": reconstruction.full_grid_volume_moment,
+            "solve": structured(reconstruction.solve), "diagnostics": structured(reconstruction.diagnostics)}
+    return native
+
+
 def create_run_projection(request, results, sample_name, source_arrays=()):
     if request.action != "run":
         raise ValueError("Only explicit Run analysis requests produce durable runs")
@@ -246,15 +282,20 @@ def create_run_projection(request, results, sample_name, source_arrays=()):
     methods = []
     canonical = []
     requested = ("legacy", "modern") if request.mode == "Compare methods" else (
+        "inverse_radius" if request.mode == "Inverse Saltykov (Jeppsson et al.)" else
         "modern" if request.mode == "Modern analysis" else "legacy",)
     for method in requested:
         result = results.get(method)
         error = results.get(f"{method}_error")
-        native = _legacy_native(result) if result is not None and method == "legacy" else (
-            _modern_native(result, results["modern_prepared"]) if result is not None else None)
+        native = (_legacy_native(result) if method == "legacy" else _modern_native(result, results["modern_prepared"])
+                  if method == "modern" else _inverse_radius_native(result)) if result is not None else None
+        if method == "inverse_radius" and result is not None and result.reconstruction_error is not None:
+            error = result.reconstruction_error
         diagnostics = [error_diagnostic(method, error)] if error is not None else []
-        methods.append({"method_id": method, "outcome": "success" if result is not None else "failed",
-                        "settings": structured(request.legacy_config if method == "legacy" else request.modern_config),
+        outcome = "failed" if result is None else "partial" if method == "inverse_radius" and error is not None else "success"
+        settings = request.legacy_config if method == "legacy" else request.modern_config if method == "modern" else request.inverse_config
+        methods.append({"method_id": method, "outcome": outcome,
+                        "settings": structured(settings),
                         "diagnostics": diagnostics, "native": native})
         if result is not None and method == "legacy":
             with tempfile.TemporaryDirectory() as folder:
@@ -262,7 +303,7 @@ def create_run_projection(request, results, sample_name, source_arrays=()):
                 write_foams105_export_bundle(result.analysis, output)
                 for path in sorted(output.iterdir()):
                     canonical.append({"filename": path.name, "sha256": asset(path.read_bytes(), "canonical-original")})
-    data = {"schema": RUN_SCHEMA_VERSION, "table_projection_schema": 2, "run_id": request.request_id, "project_id": request.snapshot.project_id,
+    data = {"schema": 3 if request.inverse_config is not None else RUN_SCHEMA_VERSION, "table_projection_schema": 2, "run_id": request.request_id, "project_id": request.snapshot.project_id,
             "sample_name": sample_name, "completed_at_utc": datetime.now(timezone.utc).isoformat(),
             "preset": request.mode, "session_id": request.session_id, "application": application_identity(),
             "draft_settings": structured(dict(request.draft_settings)), "method_settings": structured(dict(request.method_settings)),

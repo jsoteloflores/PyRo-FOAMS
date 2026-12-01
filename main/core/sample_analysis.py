@@ -7,7 +7,9 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
+from .adaptive_radius import BORDER_POLICY, INCLUSION_POLICY, estimate_accepted_snapshot
 from .distributions import calculate_2d_number_densities, create_diameter_bin_spec, geometric_diameter_bin_spec
+from .inverse_saltykov import reconstruct_inverse_saltykov
 from .legacy_perimeter import FOAMS105_PERIMETER_PROFILE_CURRENT
 from .legacy_pipeline import (
     FOAMS105_AREA_OUTPUT_SOURCE_KEYS,
@@ -63,7 +65,7 @@ def validate_analysis_setup(setup: object) -> None:
         return
     if type(setup.get("schema")) is not int or setup["schema"] not in (1, 2):
         raise SampleAnalysisError("Saved setup schema is unsupported")
-    if setup.get("mode") not in ("Original FOAMS 1.0.5", "Modern analysis", "Compare methods"):
+    if setup.get("mode") not in ("Original FOAMS 1.0.5", "Modern analysis", "Compare methods", "Inverse Saltykov (Jeppsson et al.)"):
         raise SampleAnalysisError("Saved method preset is unsupported")
     for method in ("legacy", "modern"):
         if not isinstance(setup.get(method, {}), dict):
@@ -161,6 +163,44 @@ class ModernRunConfig:
 
 
 @dataclass(frozen=True)
+class InverseRadiusConfig:
+    min_detectable_diameter: float
+    max_reliable_diameter: Optional[float]
+    limit_unit: str
+    independent_fields: bool
+    equal_exposure: bool
+    spherical_random_sections: bool
+    bandwidth_mm: Optional[float] = None
+
+
+@dataclass(frozen=True)
+class InverseRadiusRunResult:
+    kde: object
+    reconstruction: Optional[object]
+    reconstruction_error: Optional[Exception]
+
+
+def analyze_inverse_radius(snapshot: ProjectAnalysisSnapshot, config: InverseRadiusConfig) -> InverseRadiusRunResult:
+    if config.spherical_random_sections is not True:
+        raise SampleAnalysisError("Declare spherical parents in random thin sections before running inverse Saltykov")
+    try:
+        kde = estimate_accepted_snapshot(snapshot, min_detectable_diameter=config.min_detectable_diameter,
+            max_reliable_diameter=config.max_reliable_diameter, limit_unit=config.limit_unit,
+            inclusion_policy=INCLUSION_POLICY, border_policy=BORDER_POLICY,
+            independent_fields=config.independent_fields, equal_exposure=config.equal_exposure,
+            bandwidth_mm=config.bandwidth_mm)
+    except ValueError as exc:
+        if "no retained pores" in str(exc):
+            raise SampleAnalysisError("No accepted pore sections remain within the trusted diameter range; check the accepted masks and limits") from exc
+        raise
+    try:
+        reconstruction = reconstruct_inverse_saltykov(kde)
+    except (ValueError, RuntimeError) as exc:
+        return InverseRadiusRunResult(kde, None, exc)
+    return InverseRadiusRunResult(kde, reconstruction, None)
+
+
+@dataclass(frozen=True)
 class ModernPreparedResult:
     distribution_result: Optional[object]
     distribution_error: Optional[Exception]
@@ -182,6 +222,7 @@ class CapturedAnalysisRequest:
     method_settings: tuple
     legacy_config: Optional[LegacyRunConfig]
     modern_config: Optional[ModernRunConfig]
+    inverse_config: Optional[InverseRadiusConfig] = None
 
 
 @dataclass(frozen=True)

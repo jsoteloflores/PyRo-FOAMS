@@ -30,12 +30,14 @@ from ..core.run_exports import TABLE_PROJECTION_SCHEMA_VERSION, export_selected_
 from ..core.sample_analysis import (
     CapturedAnalysisRequest,
     CompareRunResult,
+    InverseRadiusConfig,
     LegacyPreparedContext,
     LegacyRunConfig,
     MethodResultEnvelope,
     ModernPreparedResult,
     ModernRunConfig,
     SampleAnalysisError,
+    analyze_inverse_radius,
     analyze_legacy_prepared,
     analyze_modern_prepared,
     build_legacy_group_inputs,
@@ -73,18 +75,24 @@ _PERIMETER_LABEL_TO_ID.update({label: profile for profile, label in _PERIMETER_I
 MODE_ORIGINAL = "Original FOAMS 1.0.5"
 MODE_BINNED = "PyRo binned spherical analysis"
 MODE_COMPARE = "Compare methods"
+MODE_INVERSE_RADIUS = "Inverse Saltykov (Jeppsson et al.)"
 MODE_LEGACY_BINNED = "Modern analysis"
+RADIUS_3D_PLOT = "Inferred 3D pore sizes"
+RADIUS_2D_PLOT = "Measured 2D pore sizes"
+RADIUS_FIT_PLOT = "Check fit to 2D measurements"
 
 _MODE_ALIASES = {
     MODE_ORIGINAL: MODE_ORIGINAL,
     MODE_BINNED: MODE_BINNED,
     MODE_COMPARE: MODE_COMPARE,
+    MODE_INVERSE_RADIUS: MODE_INVERSE_RADIUS,
     MODE_LEGACY_BINNED: MODE_BINNED,
 }
 
 METHOD_LABELS = {
     "legacy": MODE_ORIGINAL,
     "modern": MODE_BINNED,
+    "inverse_radius": MODE_INVERSE_RADIUS,
 }
 
 
@@ -181,6 +189,12 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self.modernGeometricStartVar = tk.StringVar(value="")
         self.modernGeometricCountVar = tk.StringVar(value="8")
         self.modernGeometricStepVar = tk.StringVar(value="0.1")
+        self.inverseMinVar = tk.StringVar(value="")
+        self.inverseMaxVar = tk.StringVar(value="")
+        self.inverseBandwidthVar = tk.StringVar(value="")
+        self.inverseIndependentVar = tk.BooleanVar(value=False)
+        self.inverseExposureVar = tk.BooleanVar(value=False)
+        self.inverseSpheresVar = tk.BooleanVar(value=False)
         setup = project.analysis_setup if isinstance(project.analysis_setup, dict) else {}
         presentation = setup.get("presentation", {})
         if not isinstance(presentation, dict):
@@ -255,7 +269,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self._method_header.grid(row=0, column=1, padx=6)
         ttk.Label(self._method_header, text="Method").pack(side="left", padx=3)
         self.methodPresetSelector = ttk.Combobox(self._method_header, textvariable=self.modeVar,
-            values=(MODE_ORIGINAL, MODE_BINNED, MODE_COMPARE), state="readonly", width=30)
+            values=(MODE_ORIGINAL, MODE_BINNED, MODE_INVERSE_RADIUS, MODE_COMPARE), state="readonly", width=36)
         self.methodPresetSelector.pack(side="left")
         self._units_header = ttk.Frame(summary)
         self._units_header.grid(row=0, column=2)
@@ -497,6 +511,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self.analysisStage = ttk.LabelFrame(self._stageHost, text="Analysis - method and outputs", padding=(6, 4))
         self.analysisStage.pack(fill="x", pady=(0, 6))
         intent = ttk.Frame(self.analysisStage)
+        self._output_intent_frame = intent
         intent.pack(fill="x")
         ttk.Radiobutton(intent, text="2D measurements and size distribution", value="2D measurements and size distribution",
             variable=self.outputIntentVar).pack(anchor="w")
@@ -512,6 +527,29 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self.modernSettingsToggle.pack(anchor="w")
         self.modernSettings = ttk.Frame(controls, padding=(0, 4))
         self.modernSettings.pack(fill="x")
+        self.inverseSettings = ttk.Frame(controls, padding=(0, 4))
+        self.inverseSettings.pack(fill="x")
+        self.inverseAdvanced = ttk.Frame(self.inverseSettings)
+        for key, label, variable in (("inverse_min", "Smallest reliably detectable pore diameter", self.inverseMinVar),
+                                     ("inverse_max", "Largest reliable pore diameter (optional)", self.inverseMaxVar),
+                                     ("inverse_bandwidth", "Radius bandwidth (optional)", self.inverseBandwidthVar)):
+            row = ttk.Frame(self.inverseAdvanced if key == "inverse_bandwidth" else self.inverseSettings)
+            row.pack(fill="x", pady=3)
+            ttk.Label(row, text=label).pack(anchor="w")
+            number = CommittedNumber(row, variable, self.displayUnitVar, physical=True)
+            number.pack(anchor="w")
+            self._committed_fields[key] = ("inverse_radius", number)
+        self.inverseAdvancedButton = ttk.Button(self.inverseSettings, text="Advanced", command=self._toggle_inverse_advanced)
+        self.inverseAdvancedButton.pack(anchor="w", pady=3)
+        self.inverseConfirmations = []
+        for text, variable in (("Fields are distinct and non-overlapping", self.inverseIndependentVar),
+                               ("Each full field has complete exposure over the trusted size range", self.inverseExposureVar),
+                               ("Parents are spherical and sections are random and thin", self.inverseSpheresVar)):
+            check = ttk.Checkbutton(self.inverseSettings, text=text, variable=variable)
+            check.pack(anchor="w")
+            self.inverseConfirmations.append(check)
+        ttk.Label(self.inverseSettings, justify="left", wraplength=660,
+            text="All accepted pore sections are counted, including boundary-touching sections. Gaussian smoothing is uncorrected near zero; the default grid assumes no parents beyond 1.5 times the largest retained radius.").pack(fill="x", pady=4)
         self._method_expanded = {"legacy": True, "modern": True}
         self._advanced_original_open = False
         self._advanced_modern_open = False
@@ -690,7 +728,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self._invalidate_pending_graph_history()
         self.displayUnitVar.set(self._display_unit)
         mode = self._mode_label(self.modeVar.get())
-        active = ("legacy", "modern") if mode == MODE_COMPARE else ("modern" if mode == MODE_BINNED else "legacy",)
+        active = ("legacy", "modern") if mode == MODE_COMPARE else ("inverse_radius" if mode == MODE_INVERSE_RADIUS else "modern" if mode == MODE_BINNED else "legacy",)
         numbers = [number for key, (method, number) in self._committed_fields.items() if method in active and self._field_applicable(key)]
         if "legacy" in active and self.selectionModeVar.get() == "manual":
             numbers += self.originalRangeEditor.numbers
@@ -759,10 +797,20 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self._advanced_modern_open = not self._advanced_modern_open
         self._settings_visibility()
 
+    def _toggle_inverse_advanced(self):
+        if self.inverseAdvanced.winfo_manager():
+            self.inverseAdvanced.pack_forget()
+        else:
+            self.inverseAdvanced.pack(fill="x")
+
     def _settings_visibility(self, *_args):
         mode = self._mode_label(self.modeVar.get())
         original = mode in (MODE_ORIGINAL, MODE_COMPARE)
         modern = mode in (MODE_BINNED, MODE_COMPARE)
+        inverse_radius = mode == MODE_INVERSE_RADIUS
+        self._output_intent_frame.pack_forget()
+        if not inverse_radius:
+            self._output_intent_frame.pack(fill="x", before=self.outputIntentHelp)
         self._syncing_output_intent = True
         try:
             if modern:
@@ -776,11 +824,15 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         elif mode == MODE_COMPARE:
             self.outputIntentHelp.configure(text=("Compare runs both methods independently. If Modern 3D is not requested, "
                 "Original FOAMS 3D conversion remains available but is not shown as a two-method 3D comparison."))
+        elif inverse_radius:
+            self.outputIntentHelp.configure(text="Independent adaptive 2D measurement and inferred 3D distribution with a 2D forward-fit check.")
         else:
             self.outputIntentHelp.configure(text=("3D maps to the existing PyRo binned spherical reconstruction setting and requires explicit upper-tail assumption consent. "
                 "No reconstruction runs until the required settings are valid."))
-        for widget in (self.originalSettings, self.modernSettings, self.originalSettingsToggle, self.modernSettingsToggle):
+        for widget in (self.originalSettings, self.modernSettings, self.inverseSettings, self.originalSettingsToggle, self.modernSettingsToggle):
             widget.pack_forget()
+        if inverse_radius:
+            self.inverseSettings.pack(fill="x")
         if original:
             if mode == MODE_COMPARE:
                 self.originalSettingsToggle.pack(fill="x")
@@ -823,6 +875,11 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             self.singleGroupHelp.pack(fill="x")
         self.suggestButton.pack_forget()
         self.shapeUpdateButton.pack_forget()
+        self.prepareButton.pack_forget()
+        self.previewButton.pack_forget()
+        if not inverse_radius:
+            self.prepareButton.pack(side="left", padx=8)
+            self.previewButton.pack(side="left")
         if original:
             self.suggestButton.pack(side="left", padx=8)
             self.shapeUpdateButton.pack(side="left", padx=8)
@@ -858,11 +915,11 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self._plot_toolbar_content = toolbar
         self._plot_controls = []
         for label, variable, values, width in (
-            ("Plot type", self.plotTypeVar, (NA_PLOT, NV_PLOT), 52),
+            ("Plot type", self.plotTypeVar, (NA_PLOT, NV_PLOT, RADIUS_3D_PLOT, RADIUS_2D_PLOT, RADIUS_FIT_PLOT), 52),
             ("Method", self.plotMethodVar, ("All methods", METHOD_LABELS["legacy"], METHOD_LABELS["modern"]), 30),
             ("Series", self.plotStageVar, ("All series", "Prepared", "Selected"), 12),
             ("Y axis", self.plotScaleVar, ("Linear Y", "Log Y"), 10),
-            ("Diameter", self.plotXAxisVar, ("Log diameter", "Linear diameter"), 16),
+            ("Coordinate", self.plotXAxisVar, ("Log diameter", "Linear diameter", "Radius", "Diameter"), 16),
             ("Density units", self.plotDensityUnitsVar, ("Canonical mm", "Match display units"), 20)):
             group = ttk.Frame(toolbar)
             ttk.Label(group, text=label).pack(anchor="w")
@@ -872,8 +929,12 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             self._plot_controls.append(group)
             if label == "Plot type":
                 self.plotTypeSelector = selector
+            elif label == "Method":
+                self.plotMethodSelector = selector
             elif label == "Series":
                 self.plotSeriesSelector = selector
+            elif label == "Coordinate":
+                self.plotCoordinateSelector = selector
         actions = ttk.Frame(toolbar)
         self._plot_controls.append(actions)
         self.panGraphButton = ttk.Button(actions, text="Pan", command=lambda: self.plotNavigation.pan())
@@ -958,9 +1019,19 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         try:
             data = self._graph_source()
             self._plot_data = data
-            if self.plotTypeVar.get() == NV_PLOT:
+            inverse_method = next((method for method in data["methods"] if method["method_id"] == "inverse_radius"), None) if data else None
+            if inverse_method is not None:
+                if self.plotTypeVar.get() not in (RADIUS_3D_PLOT, RADIUS_2D_PLOT, RADIUS_FIT_PLOT):
+                    native = inverse_method["native"]
+                    self.plotTypeVar.set(RADIUS_3D_PLOT if native and native["reconstruction"] else RADIUS_2D_PLOT)
+                    self.plotXAxisVar.set("Radius")
+                    self.plotScaleVar.set("Linear Y")
+                self._render_radius_graph(data, inverse_method)
+            elif self.plotTypeVar.get() == NV_PLOT:
                 self._render_inverse_graph(data)
             elif data is not None:
+                if self.plotTypeVar.get() in (RADIUS_3D_PLOT, RADIUS_2D_PLOT, RADIUS_FIT_PLOT):
+                    self.plotTypeVar.set(NA_PLOT)
                 self._plot_saved_rows(data=data)
             else:
                 self._plotted_metadata = {}
@@ -973,8 +1044,73 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         finally:
             self._graph_refreshing = False
 
+    def _render_radius_graph(self, data, method):
+        self.plotAxes.clear()
+        native = method["native"]
+        self.plotMethodSelector.configure(state="disabled")
+        self.plotCoordinateSelector.configure(values=("Radius", "Diameter"))
+        self.plotSeriesSelector.configure(state="disabled")
+        self.graphSettingsButton.pack_forget()
+        self.signedGraphButton.pack_forget()
+        if native is None:
+            self._plotted_metadata = {}
+            self.graphInfoLabel.configure(text="No measured 2D result is available for this run")
+            self.plotCanvas.draw_idle()
+            return
+        kde = native["kde"]
+        reconstruction = native["reconstruction"]
+        graph = self.plotTypeVar.get()
+        diameter = self.plotXAxisVar.get() in ("Diameter", "Linear diameter", "Log diameter")
+        coordinate_factor = 2 if diameter else 1
+        unit = self.displayUnitVar.get()
+        axis_scale = unit_scale(unit)
+        denominator_unit = self._density_unit()
+        dimension = 3 if graph == RADIUS_3D_PLOT else 2
+        density_factor = axis_scale / coordinate_factor * unit_scale(denominator_unit) ** dimension
+        series = []
+        if graph == RADIUS_2D_PLOT:
+            series.append(("Measured 2D KDE", kde["grid_mm"], kde["intensity_per_mm2_per_mm"], "inverse_kde.csv"))
+        elif reconstruction is not None and graph == RADIUS_FIT_PLOT:
+            series.extend((("Measured 2D KDE on inverse grid", reconstruction["centers_mm"], reconstruction["observed_2d"], "inverse_grid.csv"),
+                           ("Predicted 2D sections", reconstruction["centers_mm"], reconstruction["predicted_2d"], "inverse_grid.csv")))
+        elif reconstruction is not None and graph == RADIUS_3D_PLOT:
+            series.append(("Inferred 3D", reconstruction["centers_mm"], reconstruction["final_3d"], "inverse_grid.csv"))
+        plotted = []
+        log_y = self.plotScaleVar.get() == "Log Y"
+        for label, coordinates, values, source in series:
+            points = [{"row_ordinal": index, "coordinate": radius * coordinate_factor / axis_scale,
+                       "density": value * density_factor if value is not None else None}
+                      for index, (radius, value) in enumerate(zip(coordinates, values))]
+            self.plotAxes.plot([point["coordinate"] for point in points],
+                [float("nan") if point["density"] is None or (log_y and point["density"] <= 0) else point["density"] for point in points], label=label)
+            plotted.append({"label": label, "source_table": source, "displayed_points": points})
+        if series:
+            maximum = max(series[0][1]) * coordinate_factor / axis_scale
+            lower = kde["reliable_lower_mm"] * coordinate_factor / axis_scale
+            upper = kde["reliable_upper_mm"]
+            self.plotAxes.axvspan(0, lower, color="#888888", alpha=0.15)
+            if upper is not None and upper * coordinate_factor / axis_scale < maximum:
+                self.plotAxes.axvspan(upper * coordinate_factor / axis_scale, maximum, color="#888888", alpha=0.15)
+        self.plotAxes.set_xscale("linear")
+        self.plotAxes.set_yscale("log" if log_y and series else "linear")
+        self.plotAxes.set_xlabel(f"{'Diameter' if diameter else 'Radius'} ({unit})")
+        self.plotAxes.set_ylabel(f"Pores per {denominator_unit}^{dimension} per {unit} of {'diameter' if diameter else 'radius'}")
+        self.plotAxes.set_title(graph, fontsize=10)
+        if series:
+            self.plotAxes.legend(fontsize=8)
+        message = "Shaded: outside trusted range. 3D is an inference; small sections near detection limits affect abundance."
+        if not series:
+            message = "3D reconstruction unavailable; measured 2D remains available."
+        self.graphInfoLabel.configure(text=message)
+        self._plotted_metadata = {"run_id": data["run_id"], "project_id": data["project_id"], "sample_name": data["sample_name"],
+            "plot_type": graph, "coordinate_convention": "diameter" if diameter else "radius", "display_units": self._display_units(),
+            "series": plotted, "messages": [message], "caption": f"{data['sample_name'][:70]} | run {data['run_id'][:12]} | {graph}"}
+        self.plotCanvas.draw_idle()
+
     def _sync_graph_controls(self, messages=()):
         inverse = self.plotTypeVar.get() == NV_PLOT
+        self.plotMethodSelector.configure(state="readonly")
+        self.plotCoordinateSelector.configure(values=("Log diameter", "Linear diameter"))
         self.plotSeriesSelector.configure(state="disabled" if inverse else "readonly")
         self.graphSettingsButton.pack_forget()
         self.signedGraphButton.pack_forget()
@@ -1159,7 +1295,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             for key, (method, number) in self._committed_fields.items():
                 mode = self._mode_label(self.modeVar.get())
                 if self._field_applicable(key) and (mode == MODE_COMPARE or
-                        (method == "modern") == (mode == MODE_BINNED)):
+                    method == ("inverse_radius" if mode == MODE_INVERSE_RADIUS else "modern" if mode == MODE_BINNED else "legacy")):
                     number.commit()
             if not self._mode_has_original(self.modeVar.get()) and self.modernClassModeVar.get() == "Custom classes":
                 self.classEditor.commit()
@@ -1180,7 +1316,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             return
         mode = setup.get("mode")
         mode = self._mode_label(str(mode))
-        if mode in (MODE_ORIGINAL, MODE_BINNED, MODE_COMPARE):
+        if mode in (MODE_ORIGINAL, MODE_BINNED, MODE_INVERSE_RADIUS, MODE_COMPARE):
             self.modeVar.set(mode)
         legacy = setup.get("legacy", {}) if isinstance(setup.get("legacy"), dict) else {}
         modern = setup.get("modern", {}) if isinstance(setup.get("modern"), dict) else {}
@@ -1309,6 +1445,10 @@ class SampleAnalysisWorkspace(tk.Toplevel):
                 return f"{image.display_name}: accepted segmentation unavailable"
             if calibration_mm_per_px(image) is None:
                 return f"{image.display_name}: current calibration unavailable"
+        if self._mode_label(self.modeVar.get()) == MODE_INVERSE_RADIUS:
+            groups = self._group_choices()
+            if len(groups) > 1:
+                return "Inverse Saltykov requires one resolution; return to preparation to choose one: " + "; ".join(groups.values())
         return None
 
     def _stage_changed(self, *_args) -> None:
@@ -1475,6 +1615,19 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             source_keys=self._source_keys,
         )
 
+    def _parse_inverse_config(self) -> InverseRadiusConfig:
+        self._commit_method_inputs("inverse_radius")
+        minimum = self.inverseMinVar.get().strip()
+        maximum = self.inverseMaxVar.get().strip()
+        bandwidth = self.inverseBandwidthVar.get().strip()
+        if not minimum:
+            raise SampleAnalysisError("Enter the smallest reliably detectable pore diameter; zero must be explicit")
+        if not self.inverseIndependentVar.get() or not self.inverseExposureVar.get() or not self.inverseSpheresVar.get():
+            raise SampleAnalysisError("Confirm distinct fields, complete exposure, and spherical random thin sections")
+        return InverseRadiusConfig(float(minimum), float(maximum) if maximum else None, "mm",
+            self.inverseIndependentVar.get(), self.inverseExposureVar.get(), self.inverseSpheresVar.get(),
+            float(bandwidth) if bandwidth else None)
+
     def _parse_modern_config(self) -> ModernRunConfig:
         self._commit_method_inputs("modern")
         if self.modernClassModeVar.get() == "Generated classes":
@@ -1597,6 +1750,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         if hasattr(self, "readinessLabel"):
             modern = self._mode_has_binned(self.modeVar.get())
             text = self._current_input_problem() or ("Enter the smallest reliably detectable diameter" if modern and not self.modernMinDetectableVar.get().strip()
+                else "Enter the smallest reliably detectable pore diameter and confirm the sampling conditions" if self._mode_label(self.modeVar.get()) == MODE_INVERSE_RADIUS
                 else "Ready for explicit Run analysis; class edits change scientific inputs, display units do not")
             self.readinessLabel.configure(text=text)
 
@@ -1619,7 +1773,9 @@ class SampleAnalysisWorkspace(tk.Toplevel):
 
     def _method_settings_signature(self, method: str) -> tuple:
         return tuple((name, variable.get()) for name, variable in self._variables.items()
-            if name not in ("modeVar", "binGroupVar") and name.startswith("modern") == (method == "modern"))
+            if name not in ("modeVar", "binGroupVar") and (
+                name.startswith("inverse") if method == "inverse_radius" else
+                name.startswith("modern") if method == "modern" else not name.startswith(("modern", "inverse"))))
 
     def _view_settings_stale(self) -> bool:
         saved = dict(self._displayed_request.method_settings)
@@ -1627,7 +1783,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         if not methods:
             mode = self._mode_label(self._displayed_request.mode)
             methods = ("legacy", "modern") if mode == MODE_COMPARE else (
-                "modern" if mode == MODE_BINNED else "legacy",)
+                "inverse_radius" if mode == MODE_INVERSE_RADIUS else "modern" if mode == MODE_BINNED else "legacy",)
         return any(saved[method] != self._method_settings_signature(method) for method in methods)
 
     def _refresh_result_provenance(self) -> None:
@@ -1668,7 +1824,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             f"Captured request: {request.mode} / {request.action}",
             "Methods: Original FOAMS 3D conversion uses the retained FOAMS 1.0.5 histogram/conversion pipeline. "
             "PyRo binned spherical analysis uses spherical_upper_edge_triangular_v1 with native upper-edge sphere representatives. "
-            "Neither screen implements the Jeppsson et al. KDE estimator and iterative optimizer (10.1016/j.actamat.2010.09.046).",
+            "Inverse Saltykov uses the adaptive radius KDE and spherical section operator as a separate method.",
             f"Legacy settings: {request.legacy_config!r}", f"Modern settings: {request.modern_config!r}",
             f"Captured editable settings: {request.draft_settings!r}", f"Project: {request.snapshot.project_id}"]
             + [f"{item.image_id} snapshot={item.snapshot_id} calibration={item.mm_per_px!r} mm/px "
@@ -1695,6 +1851,9 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             self._render_legacy(result)
         elif kind == "modern":
             self._render_modern(result)
+        elif kind == "inverse_radius":
+            self._clear_distribution()
+            self._set_results([MODE_INVERSE_RADIUS, "Inferred 3D sizes are model-based estimates."])
         elif kind == "failed":
             self._clear_distribution()
             self._set_results([request.mode, "Analysis failed; no numerical result for this request"])
@@ -1708,8 +1867,8 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self._displayed_envelopes = envelopes
         self._displayed_outcomes = tuple((method, "success" if getattr(result, f"{method}_result") is not None else "failed")
                         for method in ("legacy", "modern")) if kind == "compare" else (
-                        (("modern" if self._mode_label(request.mode) == MODE_BINNED else "legacy"), "failed") if kind == "failed" else
-                        (kind, "prepared" if kind == "prepared" else "success"),)
+                        (("inverse_radius" if self._mode_label(request.mode) == MODE_INVERSE_RADIUS else "modern" if self._mode_label(request.mode) == MODE_BINNED else "legacy"), "failed") if kind == "failed" else
+                        (kind, "prepared" if kind == "prepared" else "partial" if kind == "inverse_radius" and result.reconstruction is None else "success"),)
         self._selected_view_label = self.resultViewVar.get()
         self._refresh_result_provenance()
         self._preview_classes()
@@ -1845,8 +2004,15 @@ class SampleAnalysisWorkspace(tk.Toplevel):
                 raise ValueError("Suggest cutoffs requires the Original method")
             snapshot = create_analysis_snapshot(self.project)
             self.snapshot = snapshot
-            legacy_cfg = modern_cfg = None
+            legacy_cfg = modern_cfg = inverse_cfg = None
             legacy_error = modern_error = None
+            if mode == MODE_INVERSE_RADIUS:
+                problem = self._current_input_problem()
+                if problem:
+                    raise SampleAnalysisError(problem)
+                if action != "run":
+                    raise SampleAnalysisError("Use Run analysis for inverse Saltykov")
+                inverse_cfg = self._parse_inverse_config()
             if self._mode_has_original(mode):
                 try:
                     if action in ("prepare", "suggest"):
@@ -1888,8 +2054,8 @@ class SampleAnalysisWorkspace(tk.Toplevel):
                        snapshot=snapshot, legacy=legacy_cfg, modern=modern_cfg)
         request["captured"] = CapturedAnalysisRequest(uuid.uuid4().hex, self._project_session or self._workspace_session,
             mode, action, snapshot, request["inputs"], request["settings"],
-            tuple((method, self._method_settings_signature(method)) for method in ("legacy", "modern")),
-            legacy_cfg, modern_cfg)
+            tuple((method, self._method_settings_signature(method)) for method in ("legacy", "modern", "inverse_radius")),
+            legacy_cfg, modern_cfg, inverse_cfg)
         self._active_request = request
         self._set_busy(True)
         self.statusVar.set(f"{action.capitalize()}: {self._mode_label(mode)}...")
@@ -1899,7 +2065,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         source_arrays = tuple((image.image_id, image.source_image) for image in self.project.images)
 
         def worker() -> None:
-            payload = dict(legacy=None, modern=None, legacy_error=legacy_error, modern_error=modern_error,
+            payload = dict(legacy=None, modern=None, inverse_radius=None, inverse_radius_error=None, legacy_error=legacy_error, modern_error=modern_error,
                            legacy_prepared=None, modern_prepared=None, suggestion=None, key=key)
             try:
                 if legacy_cfg is not None:
@@ -1924,6 +2090,11 @@ class SampleAnalysisWorkspace(tk.Toplevel):
                             payload["modern"] = analyze_modern_prepared(snapshot, prepared, modern_cfg)
                     except Exception as exc:
                         payload["modern_error"] = exc
+                if inverse_cfg is not None:
+                    try:
+                        payload["inverse_radius"] = analyze_inverse_radius(snapshot, inverse_cfg)
+                    except Exception as exc:
+                        payload["inverse_radius_error"] = exc
                 if action == "run":
                     try:
                         payload["run_projection"] = create_run_projection(request["captured"], payload, sample_name, source_arrays)
@@ -1976,7 +2147,7 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         try:
             captured = request["captured"]
             envelopes = tuple(MethodResultEnvelope(method, captured, result[method])
-                              for method in ("legacy", "modern") if result[method] is not None)
+                              for method in ("legacy", "modern", "inverse_radius") if result[method] is not None)
             new_view = None
             context = result["legacy_prepared"]
             if context is not None:
@@ -2009,6 +2180,11 @@ class SampleAnalysisWorkspace(tk.Toplevel):
                 new_view = ("modern", result["modern"], captured, envelopes)
                 self._present_result(*new_view)
                 self.statusVar.set("Modern run complete")
+            elif result["inverse_radius"] is not None:
+                new_view = ("inverse_radius", result["inverse_radius"], captured, envelopes)
+                self._present_result(*new_view)
+                self.statusVar.set("Inverse Saltykov complete" if result["inverse_radius"].reconstruction is not None
+                                   else f"Inverse reconstruction failed; measured 2D result retained: {result['inverse_radius'].reconstruction_error}")
             elif result["modern_prepared"] is not None or context is not None:
                 if self._last_completed_snapshot is None:
                     new_view = ("prepared", (context, result["modern_prepared"]), captured, ())
@@ -2020,6 +2196,8 @@ class SampleAnalysisWorkspace(tk.Toplevel):
                 self._current_view = new_view
                 self.resultViewVar.set("Current request")
                 for envelope in envelopes:
+                    if envelope.method == "inverse_radius" and envelope.result.reconstruction is None:
+                        continue
                     label = f"Previous successful result: {envelope.method} / {captured.request_id[:12]}"
                     self._successful_results[label] = envelope
                 self._update_result_choices()
@@ -2027,7 +2205,14 @@ class SampleAnalysisWorkspace(tk.Toplevel):
                 if projection is not None:
                     data = result["run_data"]
                     self._populate_saved_supplement(data, data["tables"])
-                if projection is not None and (result["legacy"] is not None or result["modern"] is not None):
+                if projection is not None and result["inverse_radius"] is not None:
+                    self.plotTypeVar.set(RADIUS_3D_PLOT if result["inverse_radius"].reconstruction is not None else RADIUS_2D_PLOT)
+                    self.plotXAxisVar.set("Radius")
+                    self.plotScaleVar.set("Linear Y")
+                    self.resultsNotebook.select(self._plot_frame)
+                    self.stageVar.set("Results")
+                    self._refresh_graph()
+                elif projection is not None and (result["legacy"] is not None or result["modern"] is not None):
                     modern_reconstruction = result["modern"] is not None and result["modern"].reconstruction_result is not None
                     include_3d = self.outputIntentVar.get() == "Include 3D size distribution"
                     open_inverse = include_3d and (result["legacy"] is not None or modern_reconstruction)
@@ -2044,12 +2229,12 @@ class SampleAnalysisWorkspace(tk.Toplevel):
                     self._latest_legacy = result["legacy"]
                 if result["modern"] is not None:
                     self._latest_modern = result["modern"]
-            if result["legacy"] is not None or result["modern"] is not None:
+            if result["legacy"] is not None or result["modern"] is not None or result["inverse_radius"] is not None:
                 self._last_completed_snapshot = snapshot
                 self._completed_inputs = request["inputs"]
                 self._completed_signature = request["settings"]
                 self._completed_request = request
-            for method in ("legacy", "modern"):
+            for method in ("legacy", "modern", "inverse_radius"):
                 if result[f"{method}_error"] is not None:
                     self._show_failure(method, result[f"{method}_error"])
             if result.get("projection_error") is not None:
@@ -2145,10 +2330,21 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             lines.append(f"{method['method_id']}: {method['outcome']}")
             if method["native"] is not None:
                 native = method["native"]
-                lines.append(f"Groups: {len(native['groups'])}; measured objects: {len(native['objects'])}")
+                if method["method_id"] == "inverse_radius":
+                    kde = native["kde"]
+                    lines.extend([f"Sampled area: {kde['sampled_area_mm2']} mm^2; observed: {kde['observed_count']}; retained: {kde['retained_count']}",
+                        f"Trusted radius: {kde['reliable_lower_mm']} to {kde['reliable_upper_mm']} mm; radius bandwidth: {kde['base_bandwidth_mm']} mm",
+                        f"Calibration: {data['images'][0]['mm_per_px']} mm/px", *kde["diagnostics"]])
+                    reconstruction = native["reconstruction"]
+                    if reconstruction is not None:
+                        lines.extend([f"Supported parent radius: {reconstruction['supported_first_center_mm']} to {reconstruction['supported_last_center_mm']} mm",
+                            f"Solve: {reconstruction['solve']['branch']}; forward relative RMS: {reconstruction['solve']['rms_relative_residual']}",
+                            f"Supported 3D abundance: {reconstruction['integrated_3d_abundance_per_mm3']} pores/mm^3", *reconstruction["diagnostics"]])
+                else:
+                    lines.append(f"Groups: {len(native['groups'])}; measured objects: {len(native['objects'])}")
                 if method["method_id"] == "legacy":
                     lines.append(f"Raw selected objects: {native['raw_selection']['selected_count']}")
-                else:
+                elif method["method_id"] == "modern":
                     lines.append(f"Selected bin counts: {native['selected']['counts']}")
             lines.extend(f"{diagnostic['stage']}: {diagnostic['message']}" for diagnostic in method["diagnostics"])
         lines.extend(["", "Native summaries:"])
@@ -2198,6 +2394,8 @@ class SampleAnalysisWorkspace(tk.Toplevel):
             self._render_inverse_graph(data)
             return
         self.plotSeriesSelector.configure(state="readonly")
+        self.plotMethodSelector.configure(state="readonly")
+        self.plotCoordinateSelector.configure(values=("Log diameter", "Linear diameter"))
         self.graphSettingsButton.pack_forget()
         self.signedGraphButton.pack_forget()
         self.plotAxes.clear()
@@ -2370,7 +2568,8 @@ class SampleAnalysisWorkspace(tk.Toplevel):
         self.resultsText.configure(state="disabled")
 
     def _show_failure(self, method, error) -> None:
-        self.statusVar.set(f"{method} failed; previous results retained")
+        detail = f": {error}" if self._mode_label(self.modeVar.get()) == MODE_INVERSE_RADIUS else ""
+        self.statusVar.set(f"{method} failed; previous results retained{detail}")
         self._diagnostic_inputs = self._input_signature()
         self._append_details([f"{method}: Analysis run failed", str(error),
             f"stage={getattr(error, 'stage', method)} context={getattr(error, 'context', {})}"])
